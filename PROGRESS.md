@@ -14,7 +14,12 @@
     Old builds: 0.5 `ae961a7`, 0.4 `13327d8`, 0.3 `b23bf6a`.
   - Source parts were in the session scratchpad (gone). Edit the single HTML file directly from now on.
   - Live (private): https://claude.ai/artifact/6puxcFWhZLe9X7qHnfbjq2
-  - NEXT: Rajat reviews 0.6 and edits the story copy (first draft in his voice). Then build-or-not into `frontend/`.
+  - 0.6 `c825db5`. Rajat: pace and first-person voice are right; build it as its own `/play` route (my
+    recommendation), the current site stays the read mode. Then "the build is still not complete, see if design
+    improvements can be done" → 0.7: drawing sheets on the ground (border, dimension line, title block), a pen
+    draw-in (orange scan line: ink below, blue plan above), glints over unlived moments, fading footprints, ink
+    birds, a site-plan map (M) with travel to drawn places.
+  - NEXT: Rajat reviews 0.7 and edits the story copy. Then build `/play` into `frontend/`.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:

@@ -1,4 +1,4 @@
-# Drafted: a walk through my work (prototype 0.6)
+# Drafted: a walk through my work (prototype 0.7)
 
 Prototype for review, not built into `frontend/` yet. It is one self-contained file, `drafted-game.html`: three.js
 r170 loaded from jsDelivr, with procedural art and synthesised audio. There are no model, texture or sound files.
@@ -12,7 +12,14 @@ History:
   screen, controls not refined, too annoying.
 - 0.6: a rebuild around Rajat's notes. "Like Elden Ring" meant the story, not the combat: the portfolio is the story,
   told as a world to walk through. His choices: no fighting, the clean paper world of the site, and the career as the
-  spine of the story. Stick figures, with real 3D depth.
+  spine of the story. Stick figures, with real 3D depth. Commit `c825db5`.
+- 0.7: a design pass on 0.6. Rajat confirmed the pace and the first-person voice.
+
+## Decision: build it as `/play`
+
+Rajat went with the recommendation (2026-11-28): build the walk as its own route, `/play`, linked from the home
+page. The current site stays the fast read mode for recruiters, search engines and slow devices. The walk loads
+three.js and its world only when someone chooses to play.
 
 ## What it is
 
@@ -41,6 +48,19 @@ History:
   - an item card for each moment, with a short description (Headset of the First Line, Kafka Ember, Row-Level Key…);
   - a chapter page after each moment: the story in first person, the real record (role, company, dates), and links
     to the case study or blog post.
+- **The drafting layer** (0.7). The world reads as a sheet set:
+  - every place sits on its own drawing sheet on the ground: a double border, a dimension line with its figure
+    ("33,000 cores", "6 developers", "800 live streams") and a title block (chapter, title, years, sheet A-01…A-09);
+  - the start has a north arrow, a scale bar and the title block of the whole set (sheet 00);
+  - faint registration crosses mark the empty plain.
+  All of it is blue until its place is drawn, then turns to ink.
+- **The pen** (0.7). When a place is drawn, an orange line rises through it like a plotter: ink below the line,
+  the blue plan above it.
+- **Glints** (0.7). A small orange diamond hangs over every moment you have not lived yet; the next one is larger.
+- **Footprints and birds** (0.7). Ink footprints fade behind you. Ink birds circle the tower and drift over the walk.
+- **Site plan (M)** (0.7). A drawn map of the route with every place, its state (drawn, next, a plan) and where
+  you stand. Travel to any place you have drawn, or back to the start. North is up on phones and to the right on
+  wide screens.
 - **Journal (J).** The chapters walked so far, the works, the items, how I work, skills, writing and contact. Locked
   entries show only their names. "Show everything without walking", "Read the whole file" on the title screen and
   "Skip to the portfolio" give a recruiter all of it with no walking.
@@ -48,7 +68,7 @@ History:
   small buttons bottom right (journal, sound, menu). Nothing else on screen.
 - **Controls.**
   - Keyboard and mouse: WASD to walk (Shift runs), click the ground to walk there, hold to keep walking toward the
-    pointer, drag to look, wheel to zoom, E or click a prompt to act, J journal, Esc menu.
+    pointer, drag to look, wheel to zoom, E or click a prompt to act, M site plan, J journal, Esc menu.
   - Phone: tap to walk, hold to keep walking, drag to look, pinch to zoom, tap a prompt. No on-screen stick.
   - Gamepad: left stick walks, right stick looks, A acts, Y journal, Start menu.
 - **Modes.** "Watch the story" walks the whole route on autopilot; any key or tap takes over. "Chapters" jumps to
@@ -66,8 +86,11 @@ the Red Education line about Labbuild ("the same labs, about 90% faster"), and t
 
 ## Verified (headless Chromium, software WebGL at about 6 fps; no page errors in any run)
 
-- **Watch the story**, from a fresh start: the prologue, then all seven chapters and the three works in order.
-  Every moment played, every landmark inked in, every page opened and continued, and the walk reached the tower door.
+- **Watch the story**, from a fresh start, in one sitting (0.7): the prologue, all seven chapters and the three
+  works, the tower, the narration and the brief. Every moment played, every place was drawn by the pen, every page
+  opened and continued.
+- **0.7 checks**: the pen draw-in mid-scan, the inked sheets and title blocks, glints, footprints, the site plan on
+  desktop (north right) and phone (north up), and travel back to the start.
 - **The ending**, through Chapters → The Architect's Tower: the climb, the roof, the pull-back over the drawn world,
   the narration, the brief, and "Keep exploring" back to the ground.
 - **Desktop by hand**: title, prologue, WASD walking, the area reveal, the chapter I prompt, page and journal.
@@ -78,8 +101,6 @@ the Red Education line about Labbuild ("the same labs, about 90% faster"), and t
 
 ## Open questions for review
 
-1. Is the pace right? About six minutes to walk; each moment takes 15–25 seconds.
-2. Is the story copy right, and is first person the right voice?
-3. Building it for real: a separate `/play` route with the current site as the read mode, or the game as the home
-   page?
-4. Name: "Drafted"?
+1. Name: "Drafted"?
+2. The story copy: Rajat's edits, especially the Red Education and chapter I lines.
+3. Next step: build `/play` into `frontend/` (lazy-loaded, the copy from the CMS rather than hardcoded).
