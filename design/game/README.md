@@ -1,4 +1,4 @@
-# Drafted: the portfolio as a third-person action RPG inside a motherboard (prototype 0.5)
+# Drafted: a walk through my work (prototype 0.6)
 
 Prototype for review, not built into `frontend/` yet. It is one self-contained file, `drafted-game.html`: three.js
 r170 loaded from jsDelivr, with procedural art and synthesised audio. There are no model, texture or sound files.
@@ -6,117 +6,80 @@ Live (private): https://claude.ai/artifact/6puxcFWhZLe9X7qHnfbjq2
 
 History:
 - 0.1–0.2 "Span": a one-button canvas game. Rejected as "not AAA".
-- 0.3: top-down three.js RPG, commit `b23bf6a`.
-- 0.4: the third-person pivot Rajat asked for ("like Elden Ring, the camera and the gameplay"), commit `13327d8`.
-  It borrows genre mechanics only: no names, characters, art or levels.
-- 0.5: "like we are inside the motherboard and we are fighting off bugs". Same game, new world: you are bug-sized on
-  a circuit board, and the enemies are insects. A Detail switch (high or low) lets you compare a busy board with a
-  calm one.
+- 0.3: top-down three.js action RPG, commit `b23bf6a`.
+- 0.4: third-person action RPG, commit `13327d8`.
+- 0.5: the same game inside a motherboard, fighting insect bugs, commit `ae961a7`. Rejected: too many things on
+  screen, controls not refined, too annoying.
+- 0.6: a rebuild around Rajat's notes. "Like Elden Ring" meant the story, not the combat: the portfolio is the story,
+  told as a world to walk through. His choices: no fighting, the clean paper world of the site, and the career as the
+  spine of the story. Stick figures, with real 3D depth.
 
 ## What it is
 
-- **World: inside a motherboard.**
-  - The floor is a white solder-mask board: blue and graphite trace bundles, copper pours, vias, part footprints
-    with reference marks (U12, C40, R7…), silk-screen text (DDR5_CH_A, PCIE_X16) and data pulses running the traces.
-  - Buildings are components: chips with pins and part numbers, capacitors with a polarity stripe, heat sinks with
-    fins, RAM sticks, inductors and small SMD parts. Giant capacitors stand on the horizon.
-  - A hub, "the chipset", with gates to four sectors, one per case study (PCIe, Memory, Display, Network). The CPU
-    socket opens when all four are patched.
-  - Legacy, a black monolith with orange cracks, sits on the northern horizon.
-  - Each sector is drawn as blue dashed plans and rises into real components when you win it.
-  - Rest points are debug headers (a JTAG pin header with a status light). The packet you escort in Sector 01 is a
-    glass data packet on rails.
-- **Bugs.** Every enemy is an insect: black shell, glowing orange spots, walking legs with a tripod gait.
-  - Swarmer: a beetle with mandibles. Firewall: an armoured rhino beetle behind a metal shield.
-  - Regression: a hovering wasp whose glowing proboscis is the sniper beam. Leak: a tick swollen with a glowing sac.
-  - Fork: a moth queen with eye-spot wings, circled by eggs that hatch into swarmers.
-  - The mini-bosses are giant stag beetles with pincers and an exposed core on the back.
-- **Detail switch** (title menu and pause): high draws the full board; low halves the trace and part density, drops
-  labels, pins and the smaller bug parts, and uses a smaller floor texture. Switching rebuilds the area.
-- **Camera.**
-  - Over the shoulder; the mouse looks (click to capture the mouse), and the right thumb looks on phones.
-  - Lock-on frames you and the target. It pulls in against walls, and cutscenes are letterboxed.
-- **Combat.**
-  - Stamina drives attacks, rolls and sprint.
-  - Strikes chain three hits. A heavy charges while held.
-  - Rolls have invulnerability frames. With no direction you backstep instead.
-  - Every enemy has poise. Breaking an elite's posture opens a finisher.
-  - Hotfix is a limited heal, refilled at debug headers.
-  - Skills unlock per sector: Load Test (ground slam), Extrude (a wall that blocks shots and stuns chargers),
-    Deploy (a turret), and Freeze Frame. Freeze Frame slows the world, turns it into a line drawing, and lands
-    every queued hit at once.
-- **Death and progress.**
-  - Bits are the currency bugs drop.
-  - When you fall you respawn at the last debug header, and your bits stay where you fell until you go back for it.
-  - Debug headers also level you up: you pay bits and pick one of three skill cards named after real tech
-    (Kafka, Redis, Row-Level Security…). Each card has a "used in" line from the portfolio.
-  - Each death also recovers one entry from the career record.
-- **Sectors.** Each one has its own objective and a mini-boss with a name card:
+- **A calm walk north**, about six minutes. A dashed blue route crosses a white paper plain with a faint blue grid.
+  The Architect's Tower stands on the horizon the whole time, drawn as a blue construction drawing.
+- **Prologue.** Three lines of narration over the empty sheet, then you are drawn in: an ink stick figure with an
+  orange scarf.
+- **Seven chapters, one per stretch of the career.** Each place is a blue dashed plan until you live its moment;
+  then it inks itself in as solid white architecture with black outlines.
 
-  | Sector | Objective | Mini-boss |
-  |---|---|---|
-  | Offpriced | escort the lot convoy | The Backlog |
-  | Staffing ops | close five portals before lockdown | Root Account |
-  | lucif3r | hold a live stage with pyro cues and a crowd meter | Dead Air |
-  | Tredye | break three nodes while data lanes surge | Flash Crash |
+  | Chapter | Years | The place | The moment |
+  |---|---|---|---|
+  | I · The First Line | 2017 – 2019 | telephone poles and a desk with a ringing phone | answer the phone |
+  | II · The Hall of 33,000 Cores | 2019 – 2021 | two rows of racks under an open frame | throw the main switch |
+  | III · The Gatehouse | 2021 – 2022 | three gates on the route | run the test plan |
+  | IV · The Lot House | 2022 – 2023 | a warehouse frame, crates, six people at desks | join the team |
+  | V · The Lab Foundry | 2023 – 2025 | twelve lab benches | run Labbuild 2.0 |
+  | VI · The Market That Never Sleeps | 2025 – 2026 | a plaza of 800 live bars (Tredye) | ring the opening bell |
+  | VII · The Independent Quarter | 2026 – now | the wholesale house, the five doors, the stage | publish by talking, wall off the tenants, go live |
 
-  The CPU socket holds Legacy, in three phases: beams and cones, then the floor collapses, then it hunts you, ending in a
-  forced Freeze Frame finisher. Winning ends on the contact brief.
-- **Content as reward.**
-  - Each won sector gives a case-file sheet (problem, built, result, stack) with a link to the real case study.
-  - The subject file is flashed to the hub's debug header.
-  - "Read the file" (menu, HUD, pause) shows everything without playing, and "Skip to the portfolio" is on the
-    title screen.
-- **Modes.**
-  - "Watch it play itself": an autopilot plays the whole run. Any key or tap takes over.
-  - "Sectors" jumps straight to any sector.
-- **Input.**
-  - Keyboard and mouse.
-  - Touch: a floating stick, look-drag and a button cluster.
-  - Gamepad (standard mapping).
-- **Accessibility.** Reduced motion cuts shake, flashes and slow-mo.
+  The tower gains one inked floor per chapter. Climbing it ends the walk: the camera pulls back over everything you
+  drew, two lines of narration, then the brief ("What's slowing your business down?"), the email and a contact link.
+- **How the story is told** (the Elden Ring part, borrowed as structure only):
+  - a place name with hairlines when you enter an area;
+  - people who speak a line as you pass (subtitles, never blocking);
+  - an item card for each moment, with a short description (Headset of the First Line, Kafka Ember, Row-Level Key…);
+  - a chapter page after each moment: the story in first person, the real record (role, company, dates), and links
+    to the case study or blog post.
+- **Journal (J).** The chapters walked so far, the works, the items, how I work, skills, writing and contact. Locked
+  entries show only their names. "Show everything without walking", "Read the whole file" on the title screen and
+  "Skip to the portfolio" give a recruiter all of it with no walking.
+- **HUD.** A compass at the top with the next stop in orange and its distance. The area name bottom left. Three
+  small buttons bottom right (journal, sound, menu). Nothing else on screen.
+- **Controls.**
+  - Keyboard and mouse: WASD to walk (Shift runs), click the ground to walk there, hold to keep walking toward the
+    pointer, drag to look, wheel to zoom, E or click a prompt to act, J journal, Esc menu.
+  - Phone: tap to walk, hold to keep walking, drag to look, pinch to zoom, tap a prompt. No on-screen stick.
+  - Gamepad: left stick walks, right stick looks, A acts, Y journal, Start menu.
+- **Modes.** "Watch the story" walks the whole route on autopilot; any key or tap takes over. "Chapters" jumps to
+  any chapter. Progress is kept in the browser, so a visitor can continue later.
+- **Accessibility.** Reduced motion skips camera moves and draw-in animations.
+- **Under the hood.** Fat ink lines (`LineSegments2`), dashed blue plans that become solid pieces rising in sequence,
+  then merge into a few meshes per landmark; a procedural stick-figure rig (walk, run, idle, typing, talking, phone,
+  wave, rest) with a verlet scarf; PCF soft shadows; a quiet synthesised score.
 
-## Verified (headless Chromium, software WebGL at about 6 fps)
+## The story copy is a first draft
 
-- **0.5 (motherboard), no page errors in any run:**
-  - Title, hub, walk and fight on desktop; the prompt reads "Rest at the debug header".
-  - A gallery of all six bugs, at high and low detail (low drops antennae, mandibles, labels and pins).
-  - The Detail switch on the title screen rebuilds the scene live.
-  - Watch mode: the tutorial ambush, then Sector 01 escort to the mini-boss.
-  - Sector 02: the autopilot used to fight the portal spawns and never stand in a circle. It now holds the circle
-    and rolls through attacks inside it: 3 of 5 portals in one slow software run, with progress kept over a death.
-  - Phone portrait (390×844): touch HUD, stick, look drag and all nine buttons.
-- **0.4 (same game code), still valid:** Offpriced, lucif3r and the Legacy boss (phases 1–2) runs; deaths drop
-  the currency and respawn at the rest point with checkpoint progress kept; phone landscape.
-- **Not checked:** a real phone or GPU (frame rate with many bugs on screen), and the full run end to end in one
-  sitting (too slow in software rendering).
+It is written in Rajat's voice, using only facts from the site's record and case studies. The spoken lines
+(the caller, the researcher, the trader…) are illustrative, not quotes. Everything needs Rajat's edit, especially:
+the Red Education line about Labbuild ("the same labs, about 90% faster"), and the chapter I call.
 
-## Research (two Fable agent reports, 2026-11-28)
+## Verified (headless Chromium, software WebGL at about 6 fps; no page errors in any run)
 
-- **Game design:**
-  - Hades (dash as the core verb; story advances on failure).
-  - Sifu (posture bar into a finisher).
-  - Hyper Light Drifter (dash doubles as dodge and gap-closer).
-  - Brawl Stars and Wild Rift (floating stick; tap a skill to auto-aim).
-  - Tunic (manual pages as the knowledge reward).
-  - Returnal (projectile readability).
-  - Feel numbers: hit-stop 3–12 frames, trauma-squared shake, a 150 ms input buffer.
-  - Sources: https://gdcvault.com/play/1023146/Math-for-Game-Programmers-Juicing ·
-    https://www.unrealengine.com/en-US/developer-interviews/old-boy-john-wick-sifu-the-design-of-a-pak-mei-master ·
-    https://gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death
-- **three.js:**
-  - The Lost Storm, an open-source isometric ARPG
-    (https://github.com/marginsystems/the-lost-storm): telegraph decals and a dithered camera cutaway.
-  - Bruno Simon's folio (instancing, mobile presets).
-  - Messenger and Igloo Inc (abeto).
-  - Recipe: r170 `EffectComposer` + `UnrealBloomPass` + `OutputPass` (Neutral tone mapping keeps the brand
-    orange), `EdgesGeometry` ink lines, PCFSoft shadows, and one combined grade pass.
+- **Watch the story**, from a fresh start: the prologue, then all seven chapters and the three works in order.
+  Every moment played, every landmark inked in, every page opened and continued, and the walk reached the tower door.
+- **The ending**, through Chapters → The Architect's Tower: the climb, the roof, the pull-back over the drawn world,
+  the narration, the brief, and "Keep exploring" back to the ground.
+- **Desktop by hand**: title, prologue, WASD walking, the area reveal, the chapter I prompt, page and journal.
+- **Phone portrait (390×844, touch)**: tap to walk, hold to keep walking, drag to look, tap a prompt, the chapter
+  page and the journal; no sideways scroll. (The page needed a viewport meta tag for this; it has one now.)
+- **Title** at 1100, 1280 and 1600 wide: the hero stands clear of the menu and the controls.
+- **Not checked:** a real phone or GPU (frame rate), and gamepad input.
 
 ## Open questions for review
 
-1. Is the third-person feel right: camera distance, lock-on, roll timing, difficulty?
-2. Hub-first, or open straight into the first sector?
+1. Is the pace right? About six minutes to walk; each moment takes 15–25 seconds.
+2. Is the story copy right, and is first person the right voice?
 3. Building it for real: a separate `/play` route with the current site as the read mode, or the game as the home
    page?
-4. Name: "Drafted"? (It now plays inside a motherboard.)
-5. Detail: high or low as the default? Or keep the switch?
+4. Name: "Drafted"?

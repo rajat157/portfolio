@@ -2,18 +2,19 @@
 
 ## Resume
 
-- NEWEST (2026-11-28, branch `ccr-f0071dc8-79s3lu`): "Drafted", a playable three.js game prototype of the portfolio.
-  - Rajat's asks, in order: a playable action-thriller game; "AAA"; rebuild in three.js with real depth in the
-    original Drafted colours; RPG-like with abilities; then a pivot to third person "like Elden Ring, the camera
-    and the gameplay"; then "inside the motherboard, fighting off bugs", with more or less detail.
-  - `design/game/drafted-game.html` (one file) and `design/game/README.md` (what it is, research, open questions).
-  - 0.5 (motherboard): PCB floor, components as buildings, insect enemies, a Detail high/low switch.
-    0.4 (third person, drafting-table look) is commit `13327d8`; the top-down 0.3 is `b23bf6a`. The 0.1–0.2 "Span"
-    canvas game was rejected and is in history only.
-  - Source is assembled from parts kept in the session scratchpad (gone with the session). Edit the single HTML file
-    directly from now on.
+- NEWEST (2026-11-28, branch `ccr-f0071dc8-79s3lu`): "Drafted", a playable three.js portfolio prototype.
+  - Rajat's asks, in order: a playable action-thriller game; "AAA"; three.js with real depth in the Drafted look;
+    an RPG; third person "like Elden Ring"; inside a motherboard fighting bugs (0.5, rejected: too busy, controls
+    not refined, annoying). Then: "like Elden Ring" means the STORY; the portfolio is the story, "an insight into
+    my world". His picks: no fighting, the clean paper world, the career journey as the spine.
+  - 0.6 = a calm story walk: prologue, seven career chapters (2017 support line → IISc supercomputer → HCL QA →
+    Offpriced team → Red Education Labbuild → Tredye → independent works), the Architect's Tower and the brief.
+    Places are blue plans that ink in when you live their moment. Ink stick figures, compass HUD, journal.
+  - `design/game/drafted-game.html` (one file) and `design/game/README.md` (what it is, open questions).
+    Old builds: 0.5 `ae961a7`, 0.4 `13327d8`, 0.3 `b23bf6a`.
+  - Source parts were in the session scratchpad (gone). Edit the single HTML file directly from now on.
   - Live (private): https://claude.ai/artifact/6puxcFWhZLe9X7qHnfbjq2
-  - NEXT: Rajat reviews 0.5 and picks a Detail level. Then he decides whether and how to build it into `frontend/`.
+  - NEXT: Rajat reviews 0.6 and edits the story copy (first draft in his voice). Then build-or-not into `frontend/`.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:
