@@ -2,7 +2,12 @@
 
 ## Resume
 
-- NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
+- NEWEST (2026-11-28, branch `ccr-f0071dc8-79s3lu`): "Span", a playable game prototype of the portfolio (Rajat
+  asked for "a complete playable game, like stick ninja", action thriller, AAA look, keyboard, mouse and touch).
+  - `design/game/span-prototype.html` (one file) and `design/game/README.md` (research, open questions).
+  - Live (private): https://claude.ai/artifact/6puxcFWhZLe9X7qHnfbjq2
+  - NEXT: Rajat reviews and asks for changes; then he decides whether and how to build it into `frontend/`.
+- (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:
     https://portfolio-git-proto-smooth-snap-rajats-projects-6181289d.vercel.app
