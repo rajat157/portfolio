@@ -2,11 +2,14 @@
 
 ## Resume
 
-- NEWEST (2026-11-28, branch `ccr-f0071dc8-79s3lu`): "Span", a playable game prototype of the portfolio (Rajat
-  asked for "a complete playable game, like stick ninja", action thriller, AAA look, keyboard, mouse and touch).
-  - `design/game/span-prototype.html` (one file) and `design/game/README.md` (research, open questions).
+- NEWEST (2026-11-28, branch `ccr-f0071dc8-79s3lu`): "Drafted", a playable three.js game prototype of the portfolio.
+  - Rajat's asks, in order: a playable action-thriller game; "AAA"; rebuild in three.js with real depth in the
+    original Drafted colours; RPG-like with abilities; then a pivot to third person "like Elden Ring, the camera
+    and the gameplay".
+  - `design/game/drafted-game.html` (one file) and `design/game/README.md` (what it is, research, open questions).
+  - The top-down 0.3 build is commit `b23bf6a`. The 0.1–0.2 "Span" canvas game was rejected and is in history only.
   - Live (private): https://claude.ai/artifact/6puxcFWhZLe9X7qHnfbjq2
-  - NEXT: Rajat reviews and asks for changes; then he decides whether and how to build it into `frontend/`.
+  - NEXT: Rajat reviews 0.4 (third person). Then he decides whether and how to build it into `frontend/`.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:
