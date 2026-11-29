@@ -1,0 +1,174 @@
+<title>Twenty Design Laws</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Doto:wght@800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+<style>
+/* VOICE a reference sheet: each design law, shown on Rajat's own site, before and after
+   COLOUR Drafted tokens: lab #E7E9EC, paper #F6F7F8, ink #0D0F12, graphite #4F5560, hair #C3C7CE, orange #FF4D12, blue #2448FF
+   LAYOUT a title block, then twenty plates in a grid; each plate: the law, what it means, before, after, and where the walk stands */
+:root{color-scheme:light;--lab:#E7E9EC;--panel:#F6F7F8;--ink:#0D0F12;--graphite:#4F5560;--hair:#C3C7CE;--or:#FF4D12;--dor:#C93400;--blue:#2448FF;--fd:'Instrument Sans',Arial,sans-serif;--fm:'Martian Mono',ui-monospace,Consolas,monospace;--fc:'Doto','Martian Mono',monospace;--fh:'Caveat',cursive;--gx:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--lab)}
+body{margin:0;background:var(--lab);color:var(--ink);font:16px/1.5 var(--fd)}
+.lab{font:500 11px/1.3 var(--fm);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header{max-width:1320px;margin:0 auto;padding:40px var(--gx) 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;border-bottom:1px solid var(--ink)}
+header h1{margin:8px 0 0;font:700 clamp(46px,8vw,104px)/.86 var(--fd);font-stretch:75%;letter-spacing:-.02em}
+header h1 i{display:inline-block;width:.15em;height:.15em;background:var(--or);margin-left:.04em}
+header p{margin:14px 0 0;max-width:62ch;font-size:17px;color:var(--graphite)}
+.view{display:flex;border:1px solid var(--ink);background:var(--panel)}
+.view button{font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:10px 12px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.tally{max-width:1320px;margin:0 auto;padding:12px var(--gx) 0;display:flex;gap:18px;flex-wrap:wrap}
+.tally span{display:inline-flex;gap:6px;align-items:center}
+.k{display:inline-block;width:9px;height:9px;border:1px solid var(--ink)}
+.k.y{background:var(--blue);border-color:var(--blue)}.k.p{background:linear-gradient(90deg,var(--blue) 50%,transparent 50%);border-color:var(--blue)}.k.n{background:transparent}
+main{max-width:1320px;margin:0 auto;padding:20px var(--gx) 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:18px}
+.plate{background:var(--panel);border:1px solid var(--ink);display:grid;grid-template-rows:auto auto 1fr auto;box-shadow:6px 6px 0 rgba(13,15,18,.06)}
+.ph{display:grid;grid-template-columns:62px minmax(0,1fr);border-bottom:1px solid var(--ink)}
+.ph .n{font:800 26px/1 var(--fc);color:var(--or);display:grid;place-items:center;border-right:1px solid var(--ink)}
+.ph div{padding:10px 14px}
+.ph h2{margin:0;font:700 24px/1.05 var(--fd);font-stretch:80%}
+.ph p{margin:4px 0 0;font-size:14.5px;line-height:1.45;color:var(--graphite)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}
+.ba>div{display:grid;gap:6px;align-content:start}
+.ba .lab b{font-weight:500;color:var(--or)}
+.ui{position:relative;height:178px;background:#fff;border:1px solid var(--hair);padding:12px;overflow:hidden;font-size:12px;line-height:1.35}
+.after .ui{border-color:var(--ink)}
+.foot{border-top:1px solid var(--hair);padding:9px 14px;display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.45}
+.foot .k{margin-top:5px;flex:0 0 auto}
+.foot b{font-weight:600}
+body.only-before .after,body.only-after .before{display:none}
+body.only-before .ba,body.only-after .ba{grid-template-columns:1fr}
+body.only-before .ui,body.only-after .ui{height:200px}
+/* the small parts the plates are built from */
+.t{font:700 15px/1.15 var(--fd);font-stretch:85%}
+.s{color:var(--graphite);font-size:11.5px}
+.m{font:500 10px/1.3 var(--fm);letter-spacing:.05em;text-transform:uppercase;color:var(--graphite)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 10px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn.o{background:#fff;color:var(--ink)}.btn.or{background:var(--or);border-color:var(--or);color:var(--ink)}
+.f{border:1px solid var(--hair);height:19px;margin-top:3px;font-size:10px;color:#9AA1AB;padding:3px 6px}
+.row{display:flex;gap:6px;align-items:center}
+.col{display:grid;gap:5px}
+.chip{font:500 9.5px/1 var(--fm);border:1px solid var(--hair);padding:4px 5px;display:inline-block}
+.box{border:1px solid var(--hair);padding:8px}
+.dot{width:8px;height:8px;background:var(--or);display:inline-block}
+.serif{font:400 13px/1.4 Georgia,serif}
+.plain-link{color:#3a6;text-decoration:underline;font-family:Georgia,serif}
+.card{border:1px solid var(--hair);padding:7px;display:grid;gap:3px;align-content:start}
+.price{font:700 18px/1 var(--fd);font-stretch:80%}
+.check{width:12px;height:12px;border:1px solid var(--ink);display:inline-grid;place-items:center;font-size:9px;flex:0 0 auto}
+.check.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bar{height:5px;background:var(--lab)}.bar i{display:block;height:100%;background:var(--blue)}
+.ok{color:var(--blue);font-weight:700}
+.icon{width:22px;height:22px;border:1px solid var(--hair);display:grid;place-items:center;font:500 9px/1 var(--fm);color:var(--graphite)}
+@media (max-width:640px){.ba{grid-template-columns:1fr}.ui{height:auto;min-height:150px}header{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header>
+  <div>
+    <span class="lab">Reference sheet · twenty laws, shown on Rajat's site</span>
+    <h1>Twenty design laws<i></i></h1>
+    <p>Each law from the reel, with a before and an after built from Rajat's own site and work. Under each plate, an honest note on whether Drafted (the walk) already follows it.</p>
+  </div>
+  <div class="view" role="group" aria-label="Show"><button aria-pressed="true" data-v="both">Both</button><button aria-pressed="false" data-v="before">Before</button><button aria-pressed="false" data-v="after">After</button></div>
+</header>
+<div class="tally lab" id="tally"></div>
+<main id="plates"></main>
+
+<script>
+// each plate: the law, what it means, a before, an after, and where the walk (Drafted 0.7) stands: y = follows it, p = partly, n = not yet
+const L=[
+['Aesthetic-usability effect','People believe a good-looking design is easier to use, and forgive its small flaws.',
+ `<div class="serif"><b>Your brief was sent</b><br><span style="color:#888">We will be in touch</span><br><a class="plain-link">Track it</a></div>`,
+ `<div class="col"><span class="m">Brief · sent just now</span><div class="t">Your brief is with Rajat<span class="dot" style="margin-left:4px"></span></div><span class="s">The four things that slow you down most, in your words.</span><span class="btn" style="justify-self:start;margin-top:6px">Read what you sent</span></div>`,
+ 'y','The whole walk is drawn in the site’s Drafted look: paper, ink, one orange accent.'],
+['Law of proximity','Things placed close together are read as a group.',
+ `<div class="col" style="gap:9px">${['Name','Email','Company','What is slowing you down?','Budget','Timeline'].map(f=>`<div class="f">${f}</div>`).join('')}</div>`,
+ `<div class="col" style="gap:3px"><span class="m">You</span><div class="f">Name</div><div class="f">Email</div><span class="m" style="margin-top:12px">The problem</span><div class="f">What is slowing you down?</div><div class="row"><div class="f" style="flex:1">Budget</div><div class="f" style="flex:1">Timeline</div></div></div>`,
+ 'y','The journal groups the walk, the works, the items and the contact into their own sections.'],
+['Von Restorff effect','Among similar things, the one that differs is the one people notice and remember.',
+ `<div class="row" style="gap:6px;align-items:stretch">${[['Audit','2 weeks'],['Build','6–12 weeks'],['Retainer','monthly']].map(([a,b])=>`<div class="card" style="flex:1"><span class="m">${a}</span><span class="price">${b}</span><span class="btn o" style="margin-top:20px">Choose</span></div>`).join('')}</div>`,
+ `<div class="row" style="gap:6px;align-items:stretch">${[['Audit','2 weeks'],['Build','6–12 weeks'],['Retainer','monthly']].map(([a,b],i)=>`<div class="card" style="flex:1;${i===1?'background:var(--or);border-color:var(--ink);transform:translateY(-6px)':''}"><span class="m" style="${i===1?'color:var(--ink)':''}">${a}${i===1?' · suggested':''}</span><span class="price">${b}</span><span class="btn ${i===1?'':'o'}" style="margin-top:20px">Choose</span></div>`).join('')}</div>`,
+ 'y','Only the next place on the compass and its glint are orange; everything else is ink or blue.'],
+['Zeigarnik effect','Unfinished tasks stick in the mind far more than finished ones.',
+ `<div class="col"><span class="t">Your brief</span>${['Your name','The problem','What you have tried','Budget','Timeline'].map(s=>`<span class="s">· ${s}</span>`).join('')}</div>`,
+ `<div class="col"><div class="row" style="justify-content:space-between"><span class="t">Your brief</span><span class="m">3 of 5</span></div><div class="bar"><i style="width:60%"></i></div>${['Your name','The problem','What you have tried','Budget','Timeline'].map((s,i)=>`<span class="row"><span class="check ${i<3?'on':''}">${i<3?'✓':''}</span><span class="s" style="${i<3?'text-decoration:line-through':''}">${s}</span></span>`).join('')}</div>`,
+ 'y','The compass always names the next unlived chapter, and the menu says how many of seven are drawn.'],
+['Tesler’s law','Some complexity can’t be removed, only moved, so the product should carry it, not the person.',
+ `<div class="col"><span class="m">Book a call · time zone</span><div class="f" style="color:var(--ink)">Select…</div><div class="box s" style="padding:4px 6px;line-height:1.6">(UTC−12:00) Baker Island<br>(UTC−11:00) Pago Pago<br>(UTC−10:00) Honolulu<br>(UTC−09:00) Anchorage<br>(UTC−08:00) Los Angeles…</div></div>`,
+ `<div class="col"><span class="m">Book a call</span>${[['Your time','Asia/Kolkata · IST'],['Rajat’s time','IST, same day'],['Language','English']].map(([a,b])=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--hair);padding:5px 0"><span class="s">${a}</span><span>${b} <span class="ok">✓</span></span></div>`).join('')}<span class="s" style="margin-top:4px">Detected from your browser. Change it if it’s wrong.</span></div>`,
+ 'y','Click or tap the ground to walk, and the walk finds the way; Watch mode carries the whole route.'],
+['Law of Prägnanz','People read complex images as the simplest shape they can.',
+ `<div style="height:100%;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center"><div style="width:110px;height:110px;border-radius:50%;background:conic-gradient(#e44 0 30%,#fb3 0 56.7%,#3c6 0 76.7%,#39f 0 90%,#a5f 0);transform:perspective(160px) rotateX(48deg);box-shadow:0 14px 0 #8883"></div><div class="col" style="gap:2px"><span class="s" style="color:#e44">Languages</span><span class="s" style="color:#c90">DevOps and cloud</span><span class="s" style="color:#3a6">Data</span><span class="s" style="color:#39f">Practice</span><span class="s" style="color:#a5f">Testing</span></div></div>`,
+ `<div style="height:100%;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center"><div style="width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--ink) 0 56.7%,var(--blue) 0 76.7%,var(--or) 0);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%);mask:radial-gradient(circle,transparent 58%,#000 59%)"></div><div class="col"><span class="m">Skills on the site, 30</span><span class="s">■ Building · 17</span><span class="s" style="color:var(--blue)">■ Data · 6</span><span class="s" style="color:var(--dor)">■ Practice and testing · 7</span></div></div>`,
+ 'y','People are stick figures and places are plain boxes with outlines; nothing needs decoding.'],
+['Serial position effect','People remember the first and the last items in a list best.',
+ `<div class="row" style="flex-wrap:wrap;gap:12px"><span class="s">About</span><span class="s">Writing</span><span class="s">Send a brief</span><span class="s">Work</span><span class="s">Uses</span><span class="s">Now</span></div>`,
+ `<div class="row" style="flex-wrap:wrap;gap:12px;align-items:center"><span style="font-weight:700">Work</span><span class="s">About</span><span class="s">Writing</span><span class="s">Now</span><span class="btn or">Send a brief</span></div><p class="s" style="margin-top:22px">The work first, the ask last: the two spots people remember.</p>`,
+ 'p','The title menu opens on Begin (good) but ends on Sound; the brief only appears at the very end of the walk.'],
+['Progressive disclosure','Show the essentials first; reveal the rest only when someone asks.',
+ `<div class="col" style="gap:2px">${['Name','Email','Company','Role','Problem','Budget','Timeline','Stack','How did you hear'].map(f=>`<div class="f" style="height:15px;margin:0;font-size:9px">${f}</div>`).join('')}</div>`,
+ `<div class="col"><div class="f">Name</div><div class="f">Email</div><div class="f" style="height:40px">What is slowing you down?</div><span class="s" style="color:var(--blue);margin-top:4px">More options ›</span></div>`,
+ 'y','The journal shows only what you have walked; "Show everything without walking" opens the rest on request.'],
+['Law of common region','Things inside the same box or background are read as a group.',
+ `<div class="col" style="gap:7px"><span class="t">Offpriced</span><span class="s">B2B wholesale platform</span><span class="s">Next.js · Payload · PostgreSQL</span><span class="s">2026 · Montréal</span><span class="t" style="margin-top:6px">Tredye</span><span class="s">Real-time market monitoring</span></div>`,
+ `<div class="col" style="gap:8px">${[['Offpriced','B2B wholesale platform','Next.js · Payload · PostgreSQL'],['Tredye','Real-time market monitoring','Kafka · Redis · PostgreSQL']].map(([a,b,c])=>`<div class="box" style="background:var(--panel)"><span class="t">${a}</span><br><span class="s">${b}</span><br><span class="m">${c}</span></div>`).join('')}</div>`,
+ 'y','Since 0.7 every place sits on its own drawing sheet: one border, one title block per chapter.'],
+['Goal-gradient effect','The closer people are to a goal, the harder they push to finish.',
+ `<div class="col"><span class="t">The walk</span><span class="s">Chapters drawn: 6</span><span class="s">Keep walking to see more.</span></div>`,
+ `<div class="col"><div class="row" style="justify-content:space-between"><span class="t">The Architect’s Tower</span><span class="m">6 / 7</span></div><div class="row" style="gap:5px;margin-top:6px">${[0,1,2,3,4,5,6].map(i=>`<span style="width:22px;height:22px;border:1px solid var(--ink);background:${i<6?'var(--blue)':'transparent'}"></span>`).join('')}</div><span class="s" style="color:var(--dor);margin-top:8px">One more chapter and the tower is finished.</span></div>`,
+ 'y','The tower on the horizon gains a floor for each chapter, so you can see the goal getting closer.'],
+['Law of similarity','Things that look alike are read as related and expected to work alike.',
+ `<div class="row" style="flex-wrap:wrap;gap:8px"><span class="btn">Open</span><span class="btn or" style="border-radius:20px">Share</span><span class="plain-link">Copy link</span><span class="btn o" style="border-style:dashed">Archive</span></div>`,
+ `<div class="col" style="gap:10px"><div class="row" style="gap:8px"><span class="btn">Open case study</span><span class="btn o">Share</span></div><div class="row" style="gap:8px"><span class="btn o">Copy link</span><span class="btn o">Archive</span></div><span class="s">One look for the main action, one look for everything else.</span></div>`,
+ 'y','Every button in the walk is the same Drafted button: ink for the main action, outlined for the rest.'],
+['Recognition over recall','Picking from what is on screen is easier than remembering it.',
+ `<div class="col"><div class="f">Search the work…</div><div style="display:grid;place-items:center;height:100px" class="s">Type a project name</div></div>`,
+ `<div class="col"><div class="f">Search the work…</div><span class="m" style="margin-top:6px">Recent</span><span class="s">↺ Tredye</span><span class="s">↺ Offpriced</span><span class="m" style="margin-top:6px">Try</span><div class="row" style="gap:4px"><span class="chip">Kafka</span><span class="chip">Row-level security</span><span class="chip">MCP</span></div></div>`,
+ 'y','The site plan (M) shows every place and lets you travel to any you have drawn; nothing to remember.'],
+['Pareto principle','Roughly 80% of the use comes from 20% of the features.',
+ `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px">${['Map','Journal','Sound','Zoom','Speed','Theme','Photo','Share','Help','Keys'].map(t=>`<div class="icon" style="width:auto;height:40px">${t}</div>`).join('')}</div>`,
+ `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%"><div class="box" style="display:grid;place-items:center;border-color:var(--ink)"><span class="t">Map</span><span class="m">most used</span></div><div class="box" style="display:grid;place-items:center;border-color:var(--ink)"><span class="t">Journal</span><span class="m">next most used</span></div><span class="s" style="grid-column:span 2">Sound and menu sit small beside them.</span></div>`,
+ 'y','The HUD keeps four small buttons and a compass; everything else lives in the menu.'],
+['Occam’s razor','When two options work equally well, choose the one with fewer parts.',
+ `<div class="col" style="gap:4px"><div class="row"><span class="chip" style="background:#eef">New · AI-powered</span><span class="chip">10+ years</span></div><span class="t" style="font-size:17px;color:#7a3cff">Architect · Developer · Consultant · Lead</span><span class="s">✓ Python ✓ Next.js ✓ Cloud ✓ Kafka ✓ 24/7</span><div class="row"><span class="btn or">Hire me</span><span class="btn o">Résumé</span><span class="btn o">Calendar</span></div><span class="s">★★★★★ trusted by teams</span></div>`,
+ `<div class="col" style="gap:8px;padding-top:10px"><span class="t" style="font-size:22px">Rajat<span class="dot" style="margin-left:3px"></span></span><span class="s" style="font-size:13px">I design and build the software businesses run on.</span><span class="btn" style="justify-self:start">Send a brief</span></div>`,
+ 'y','The walk dropped fighting, the motherboard and the busy HUD; it keeps walking, one action and the story.'],
+['Parkinson’s law','A task stretches to fill the time it is given, so make it quicker than people expect.',
+ `<div class="col"><span class="t">Tell us about your project</span><div class="f" style="height:110px">Please describe your requirements in detail…</div></div>`,
+ `<div class="col"><div class="row" style="justify-content:space-between"><span class="t">One sentence is enough</span><span class="chip" style="border-color:var(--blue);color:var(--blue)">~60 seconds</span></div><div class="f" style="height:40px">What is slowing your business down?</div><span class="btn" style="justify-self:start;margin-top:6px">Send</span></div>`,
+ 'p','The title promises "about six minutes"; nothing on the brief itself says how short it is.'],
+['Uniform connectedness','Things joined by a line or a frame read as more related than things that are not.',
+ `<div class="row" style="justify-content:space-around;height:100%;align-items:center">${['Understand','Build','Hand over'].map(t=>`<div style="display:grid;justify-items:center;gap:6px"><span style="width:34px;height:34px;border:1px solid var(--hair);border-radius:50%"></span><span class="s">${t}</span></div>`).join('')}</div>`,
+ `<div style="position:relative;height:100%;display:flex;justify-content:space-around;align-items:center"><span style="position:absolute;left:16%;right:16%;top:calc(50% - 11px);height:2px;background:var(--blue)"></span>${['Understand','Build','Hand over'].map((t,i)=>`<div style="display:grid;justify-items:center;gap:6px;position:relative"><span style="width:34px;height:34px;border:2px solid var(--blue);border-radius:50%;background:${i<2?'var(--blue)':'#fff'};display:grid;place-items:center;color:#fff">${i<2?'✓':''}</span><span class="s">${t}</span></div>`).join('')}</div>`,
+ 'y','One dashed blue route joins every chapter, from the blank sheet to the tower.'],
+['Paradox of the active user','Nobody reads the manual; people start using it, so teach in context.',
+ `<div style="position:relative;height:100%;background:#f1f1f1;display:grid;place-items:center"><div class="box" style="background:#fff;width:80%;text-align:center"><span class="t">Quick tour</span><br><span class="s">Step 1 of 5: Welcome to the walk!</span><br><span class="btn" style="margin-top:8px">Next</span></div></div>`,
+ `<div style="position:relative;height:100%;background:var(--panel)"><span class="m" style="position:absolute;left:10px;top:10px">Prologue</span><span style="position:absolute;left:50%;top:44%;width:10px;height:30px;background:var(--ink);transform:translateX(-50%)"></span><span class="s" style="position:absolute;left:0;right:0;bottom:12px;text-align:center"><b>Tap the ground</b> to walk · <b>drag</b> to look</span></div>`,
+ 'y','No tutorial screens: a one-line hint appears in place and fades once you start walking.'],
+['Cognitive load','Every screen costs mental effort, so cut anything that costs effort without helping.',
+ `<div class="col"><svg viewBox="0 0 220 90" style="width:100%;height:110px"><polyline points="0,70 40,60 80,64 120,40 160,46 220,20" fill="none" stroke="#39f" stroke-width="2"/><polyline points="0,80 40,72 80,50 120,58 160,30 220,34" fill="none" stroke="#f6a" stroke-width="2"/><polyline points="0,50 40,55 80,42 120,48 160,52 220,44" fill="none" stroke="#3c6" stroke-width="2"/></svg><div class="row" style="gap:10px"><span class="s">■ NIFTY</span><span class="s">■ BANKNIFTY</span><span class="s">■ RELIANCE</span></div></div>`,
+ `<div class="col"><svg viewBox="0 0 240 90" style="width:100%;height:130px;font:9px monospace"><polyline points="0,70 40,60 80,64 120,40 160,46 190,20" fill="none" stroke="#2448FF" stroke-width="2"/><text x="194" y="23" fill="#2448FF">NIFTY</text><polyline points="0,80 40,72 80,50 120,58 160,30 190,34" fill="none" stroke="#FF4D12" stroke-width="2"/><text x="194" y="37" fill="#C93400">RSI div.</text><polyline points="0,50 40,55 80,42 120,48 160,52 190,44" fill="none" stroke="#9AA1AB" stroke-width="2"/><text x="194" y="47" fill="#4F5560">others</text></svg></div>`,
+ 'p','The HUD is bare, but the chapter pages are long; they could open on two lines and expand.'],
+['Default effect','Most people keep whatever is already selected.',
+ `<div class="col">${['15-minute intro','30-minute call','60-minute workshop'].map(t=>`<div class="row" style="border:1px solid var(--hair);padding:6px"><span style="width:11px;height:11px;border:1px solid var(--ink);border-radius:50%"></span><span>${t}</span></div>`).join('')}<span class="btn o" style="opacity:.4;margin-top:4px">Continue</span></div>`,
+ `<div class="col">${['15-minute intro','30-minute call','60-minute workshop'].map((t,i)=>`<div class="row" style="border:1px solid ${i===1?'var(--blue)':'var(--hair)'};padding:6px;${i===1?'background:#EEF1FF':''}"><span style="width:11px;height:11px;border:${i===1?'4px solid var(--blue)':'1px solid var(--ink)'};border-radius:50%"></span><span>${t}</span>${i===1?'<span class="m" style="margin-left:auto">suggested</span>':''}</div>`).join('')}<span class="btn" style="margin-top:4px">Continue</span></div>`,
+ 'n','The walk has no choices with a preset yet; a brief or booking form would be the place for one.'],
+['Peak-end rule','People judge an experience by its best moment and its end, not by the average.',
+ `<div class="col" style="padding-top:20px"><span class="serif">Form submitted.</span><a class="plain-link">Done</a></div>`,
+ `<div style="height:100%;display:grid;place-items:center;text-align:center"><div><span style="width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font-size:22px">✓</span><div class="t" style="font-size:20px;margin-top:6px">Brief sent</div><span class="s">It’s with Rajat now. You’ll hear back by email.</span></div></div>`,
+ 'y','The walk ends on its peak: the camera pulls back over everything you drew, then the brief.']
+];
+const plates=document.getElementById('plates');
+plates.innerHTML=L.map(([name,mean,before,after,st,note],i)=>`<article class="plate" aria-labelledby="l${i}">
+  <div class="ph"><span class="n">${String(i+1).padStart(2,'0')}</span><div><h2 id="l${i}">${name}</h2><p>${mean}</p></div></div>
+  <div class="ba"><div class="before"><span class="lab">Before</span><div class="ui" aria-hidden="true">${before}</div></div><div class="after"><span class="lab"><b>After</b></span><div class="ui" aria-hidden="true">${after}</div></div></div>
+  <div></div>
+  <div class="foot"><span class="k ${st}" aria-hidden="true"></span><span><b>${st==='y'?'The walk follows it.':st==='p'?'The walk partly follows it.':'Not used in the walk yet.'}</b> ${note}</span></div></article>`).join('');
+const c={y:0,p:0,n:0};L.forEach(l=>c[l[4]]++);
+document.getElementById('tally').innerHTML=`<span><i class="k y"></i>${c.y} the walk follows</span><span><i class="k p"></i>${c.p} partly</span><span><i class="k n"></i>${c.n} not yet</span>`;
+document.querySelector('.view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.view button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.body.className=b.dataset.v==='both'?'':'only-'+b.dataset.v});
+</script>

@@ -239,7 +239,7 @@ body.cine .lb{height:min(8vh,64px)}
   <a class="btn skip" id="bSkip" href="#">Skip to the portfolio</a>
   <span class="lab meta">Prototype 0.7</span>
   <div>
-    <span class="lab kick">A walk through the work of Rajat Kumar R</span>
+    <span class="lab kick">A walk through the work of Rajat</span>
     <h1 id="ttlH">DRAFTED<span class="dot"></span></h1>
     <p class="tag">An insight into my world: ten years of work, from the first support call to the architect's tower. Walk it at your own pace.</p>
     <nav class="menu" aria-label="Main menu">
@@ -274,7 +274,7 @@ body.cine .lb{height:min(8vh,64px)}
   <div class="pwrap"><div class="psvg" id="mSvg"></div><ol class="pleg" id="mLeg"></ol></div>
 </div></section>
 <div class="fade" id="fade"></div>
-<div class="boot" id="boot"><div><span class="lab">Rajat Kumar R</span><b>Drawing the world</b><div class="bar"><i id="bootI"></i></div><span class="lab" id="bootL">Loading the engine</span></div></div>
+<div class="boot" id="boot"><div><span class="lab">Rajat</span><b>Drawing the world</b><div class="bar"><i id="bootI"></i></div><span class="lab" id="bootL">Loading the engine</span></div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -294,7 +294,7 @@ const SITE='https://www.rajatkumarr.com';
 
 /* ======================= content: the live site's copy ======================= */
 const D={
-  name:'Rajat Kumar R',role:'Software Architect & Developer',base:'Bangalore, India',email:'rajat.kumar.r@outlook.com',
+  name:'Rajat',role:'Software Architect & Developer',base:'Bangalore, India',email:'rajat.kumar.r@outlook.com',
   bio:"I design and build the software businesses run on: portals and platforms, internal tools, real-time data systems, and sites a team can update themselves. 10+ years in, across Python, cloud infrastructure and modern web stacks, with AI tools like Claude and Gemini where they speed the work up. Along the way I managed SahasraT, India's fastest supercomputer, at IISc.",
   ways:[['Understand the work first','I start with how the work actually flows, not with a framework.'],['Build the whole thing','Database to screen, by one person who knows why each part exists.'],['Leave it runnable','Your team can change it after I hand it over, and the notes say why.']],
   projects:[
@@ -831,7 +831,7 @@ function decorWorld(){
   // the sheet you start on: a north arrow, a scale bar, the title block of the whole set
   {const na=textPlane(3,3,256,256,(c,w,h)=>{c.strokeStyle='#fff';c.fillStyle='#fff';c.lineWidth=6;c.beginPath();c.arc(128,140,90,0,7);c.stroke();c.beginPath();c.moveTo(128,30);c.lineTo(160,170);c.lineTo(128,150);c.lineTo(96,170);c.closePath();c.fill();c.font='700 54px "Instrument Sans", sans-serif';c.textAlign='center';c.fillText('N',128,236)},INK,.7);na.position.set(6,.04,-1);world.add(na);
     const sb=textPlane(6,1.1,1024,192,(c,w,h)=>{c.fillStyle='#fff';c.strokeStyle='#fff';c.lineWidth=4;for(let i=0;i<4;i++){if(i%2===0)c.fillRect(20+i*240,60,240,34);c.strokeRect(20+i*240,60,240,34)}c.font='500 34px "Martian Mono", monospace';['0','5','10','15','20 M'].forEach((t,i)=>c.fillText(t,14+i*240,150))},INK,.7);sb.position.set(-7,.04,1);world.add(sb);
-    const tb=textPlane(9,2.5,1024,280,titleBlock('Drafted · the whole set','A walk through my work','2017 – now','Rajat Kumar R','00'),INK,.72);tb.position.set(6.5,.04,9.5);world.add(tb)}
+    const tb=textPlane(9,2.5,1024,280,titleBlock('Drafted · the whole set','A walk through my work','2017 – now','Rajat','00'),INK,.72);tb.position.set(6.5,.04,9.5);world.add(tb)}
   // registration crosses across the plain, one draw call
   {const s=[];for(let x=-96;x<=96;x+=24)for(let z=-408;z<=24;z+=24){if(PATH.some(p=>Math.hypot(p.x-x,p.z-z)<5))continue;s.push(x-.45,.03,z,x+.45,.03,z,x,.03,z-.45,x,.03,z+.45)}const m=regLM(new LineMaterial({color:BLUE,worldUnits:false,transparent:true,opacity:.35}),1);m.fog=true;world.add(new LineSegments2(new LineSegmentsGeometry().setPositions(s),m))}
   // glints: an orange mark over every moment you have not lived yet
@@ -1016,7 +1016,7 @@ async function climbTower(I){
   await fadeP(()=>{HERO.p.set(0,56.45,-344.6);HERO.yaw=0;HERO.F.act='rest';placeHero(true);setCine({look:V3(0,57.4,-344),dist:5.5,pitch:.18,yaw:.7,snap:true})});
   for(const L of LIVE.floors)drawIn(L,true);ST.done.add('tower');I.done=true;save();SND.draw();drawIn(LIVE.roof);await wait(2000);
   setCine({look:V3(0,6,-190),dist:250,pitch:.55,yaw:.18,k:.5});
-  await narrate(NARR.end,'Rajat Kumar R');
+  await narrate(NARR.end,'Rajat');
   const mins=Math.max(1,Math.round((clock-GAME.t0)/60));HERO.auto=false;
   await page({tb:['Sheet Z-99',{t:'Drawn',on:1},'The end of the route'],dim:1,body:`<h2 id="shT">The sheet is still open</h2><p class="ln">That is the work so far: listen first, build the whole thing, leave it runnable. If something in your business is slowing it down, tell me what it is.</p><div class="stats"><div><b>${chaptersDone()}/7</b><span class="lab">Chapters</span></div><div><b>${ST.items.size}</b><span class="lab">Items found</span></div><div><b>${mins}m</b><span class="lab">Walked</span></div></div><p class="mail">${esc(D.email)}</p>`,
     actions:[{label:'Send a brief ↗',pri:1,href:`${SITE}/contact`},{label:'Read the whole file',fn:()=>openJournal(true)},{label:'Walk again',fn:restart},{label:'Keep exploring',cont:1}]});
@@ -1154,10 +1154,10 @@ async function startWalk(o={}){
 }
 async function prologue(){ST.busy=true;HERO.lock=true;document.body.classList.add('cine');HERO.F.root.scale.set(1,.001,1);SCARF.mesh.visible=false;
   setCine({look:V3(0,10,-80),dist:92,pitch:.24,yaw:0,snap:true,k:.5});setTimeout(()=>{if(CAM.cine)setCine({look:V3(0,4,-24),dist:42,pitch:.2,yaw:.12,k:.32})},60);
-  await narrate(NARR.intro,'Rajat Kumar R');
+  await narrate(NARR.intro,'Rajat');
   setCine({look:V3(HERO.p.x,1.05,HERO.p.z),dist:4.6,pitch:.14,yaw:.6,k:1.7});await wait(1000);
   SND.draw();const t0=clock;await new Promise(r=>{const st=()=>{const k=clamp((clock-t0)/1.4,0,1);HERO.F.root.scale.y=Math.max(.001,easeOut(k));if(k<1)requestAnimationFrame(st);else r()};st()});
-  SCARF.mesh.visible=true;placeHero(true);await wait(400);reveal('Prologue','The Blank Sheet','Rajat Kumar R · Software Architect & Developer');ST.seen.add(PRO.t);
+  SCARF.mesh.visible=true;placeHero(true);await wait(400);reveal('Prologue','The Blank Sheet','Rajat · Software Architect & Developer');ST.seen.add(PRO.t);
   await wait(1600);setCine(null);document.body.classList.remove('cine');HERO.lock=false;ST.busy=false}
 
 /* ======================= keys ======================= */

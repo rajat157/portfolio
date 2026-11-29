@@ -25,6 +25,10 @@
     (liquid reveal, page flythrough, click momentum, particle figure, genie scroll, product flip, hyperspace tunnel,
     clip-path reveal, cylinder carousel, agentic build). Live (private): https://claude.ai/artifact/17ucxYgcj2oMdZNo1s4u8j
     NEXT: he picks which effects (if any) go into the site or the game.
+  - Then a second reel, "20 Design Laws to Give Claude": `design/laws/design-laws.html` shows each law as a
+    before/after on his site, with whether the walk follows it (16 yes, 3 partly, 1 not yet).
+  - Rajat: don't use his full name, just "Rajat". Done in the walk, the lab and the laws page (his email and domain
+    stay as contact details). The live site still shows the full name: ask before changing it.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:
