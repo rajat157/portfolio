@@ -20,6 +20,11 @@
     draw-in (orange scan line: ink below, blue plan above), glints over unlived moments, fading footprints, ink
     birds, a site-plan map (M) with travel to drawn places.
   - NEXT: Rajat reviews 0.7 and edits the story copy. Then build `/play` into `frontend/`.
+  - 2026-11-29: Rajat sent Charles Liu's reel "10 website effects that don't feel like AI slop" and asked to see each
+    one. `design/effects/effects-lab.html` (+ README): all ten rebuilt in the Drafted language with his content
+    (liquid reveal, page flythrough, click momentum, particle figure, genie scroll, product flip, hyperspace tunnel,
+    clip-path reveal, cylinder carousel, agentic build). Live (private): https://claude.ai/artifact/17ucxYgcj2oMdZNo1s4u8j
+    NEXT: he picks which effects (if any) go into the site or the game.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:
