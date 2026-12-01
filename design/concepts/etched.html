@@ -12,7 +12,7 @@
 } }
 </script>
 <style>
-/* VOICE occasion: a comic book of ten years of work, read by scrolling, one page at a time; three colourings to compare
+/* VOICE occasion: a comic book of ten years of work, read by scrolling, one page at a time; colour, with a noir alternative
    IDEA an engraver's book of plates: every scene is a real 3D set drawn live in hatched ink, with one spot colour
    PICTURE the full-screen plate itself; comic panels cut between plates; the reader's hold presses the moment into orange
    COLOUR plate paper #F4F4F1, ink #0D0F12, spot orange #FF4D12 (the only colour; it marks what you made happen)
@@ -20,7 +20,7 @@
    LAYOUT the plate fills the screen inside a printed border; narrator box top left, title bottom left, hold button bottom centre, plate rail right; on a phone the same, stacked */
 :root{color-scheme:light;--paper:#F4F4F1;--ink:#0D0F12;--graphite:#4F5560;--hair:#C9CBC6;--or:#FF4D12;--dor:#C93400;--fd:'Instrument Sans',Arial,sans-serif;--fs:'Instrument Serif',Georgia,serif;--fm:'Martian Mono',ui-monospace,monospace;--fc:'Doto',monospace;--fb:'Bangers','Instrument Sans',Impact,sans-serif;--fl:'Comic Neue','Instrument Sans',sans-serif;--cap:#F6E3A8;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--g:max(3vw,16px)}
 :root[data-theme=dark]{color-scheme:light}
-html[data-style=colour]{--paper:#F6EEDB;--cap:#FBE08A}
+html[data-style=colour]{--paper:#F6EEDB;--cap:#FBE08A;--ink:#15161C}
 html[data-style=noir]{--paper:#F2EEE4;--ink:#0B0B0D;--cap:#F2EEE4}
 .styles{top:calc(var(--st) + 22px);left:50%;transform:translateX(-50%);display:flex;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--paper);pointer-events:auto}
 .styles button{font:400 15px/1 var(--fb);letter-spacing:.08em;text-transform:uppercase;border:0;border-left:1px solid var(--ink);background:transparent;color:var(--ink);padding:0 11px;min-height:34px;cursor:pointer;white-space:nowrap}
@@ -138,7 +138,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 <div class="ui hold off" id="hold"><button id="hBtn" aria-label="Hold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg><b>Hold</b></button><span class="lab" id="hL"></span></div>
 <nav class="ui rail" id="rail" aria-label="Plates"></nav>
 <div class="ui end off" id="end" role="dialog" aria-labelledby="endT"><span class="lab">Page VIII · the end</span><h3 id="endT">The sheet is still open</h3><p>Ten years of lines, from a support queue to an architect's desk. What is slowing your business down? That is where the next plate goes.</p><div class="acts"><a class="btn pri" href="https://www.rajatkumarr.com/contact" target="_blank" rel="noopener">Send a brief</a><a class="btn" href="https://www.rajatkumarr.com/projects" target="_blank" rel="noopener">The work</a><button class="btn" id="bAgain">Read again</button></div><p class="mail" id="mail"></p></div>
-<p class="ui hint" id="hint">Scroll to turn the pages · keys 1–3 change the colouring</p>
+<p class="ui hint" id="hint">Scroll to turn the pages · keys 1–2 change the colouring</p>
 <div class="boot" id="boot"><b>Inking the pages…</b></div>
 <div class="sfx" id="sfx" aria-hidden="true"></div>
 <script type="module">
@@ -180,11 +180,6 @@ vec3 shade(vec3 paper,vec3 inkc,vec3 mid,vec3 base,float tone,float D,vec3 wp,ve
   vec3 an=abs(n);vec2 p=an.y>an.x&&an.y>an.z?wp.xz:an.x>an.z?wp.zy:wp.xy;
   float nz=vn(p*.6)*.7+vn(p*2.2)*.3;float t=D+(nz-.5)*.012;
   float e1=smoothstep(.36,.39,t),e2=smoothstep(.63,.66,t),e3=smoothstep(.85,.875,t);
-  if(uStyle<.5){ // ink-wash comic: paper and blue-grey washes, dots in the first shade, ink for the deepest
-    vec3 lit=mix(paper,mix(paper,mid,.5),tone*.55);
-    vec3 s1=mix(lit,mix(paper,mid,.62),.55);vec3 s2=mix(paper,mid,.9);
-    vec3 c=mix(lit,s1,e1);c=mix(c,mix(s1,mid,.55),e1*(1.-e2)*ben(.42,1.25,.8)*.8);c=mix(c,s2,e2);c=mix(c,inkc,e3);
-    return c;}
   if(uStyle<1.5){ // full colour: the object's own colour, a cooler shade with dots, then black
     vec3 lit=base;vec3 s1=base*vec3(.8,.84,.95);vec3 s2=base*vec3(.5,.54,.72);
     vec3 c=mix(lit,s1,e1);c=mix(c,s2,e1*(1.-e2)*ben(.5,1.2,.8)*.9);c=mix(c,s2,e2);c=mix(c,inkc,e3);
@@ -257,10 +252,7 @@ const COMP=new THREE.ShaderMaterial({uniforms:{uStyle,uMid,tCol:{value:null},tND
     if(nd.a>.997){ // the sky: engraved horizontal rules, darker toward the top, and the sun if this plate has one
       float y=px.y/uPx;float t=clamp((vUv.y-.35)/.65,0.,1.);float D=uSky*(.08+t*.75);
       vec2 q=mat2(.966,-.259,.259,.966)*px/(uPx*6.);vec2 f=fract(q)-.5;
-      if(uStyle<.5){float nz=vnoise(px/(uPx*110.))*.6+vnoise(px/(uPx*28.))*.4;float w=smoothstep(.1,.9,t+(nz-.5)*.35)*uSky;
-        col=mix(uPaper,mix(uPaper,uMid,.5),smoothstep(.3,.33,w));col=mix(col,mix(uPaper,uMid,.78),smoothstep(.62,.65,w));
-        float r=sqrt(clamp((.36-abs(w-.3))*1.1,0.,.5))*.7;col=mix(col,mix(uPaper,uMid,.5),(1.-smoothstep(r-.08,r+.08,length(f)))*.6);}
-      else if(uStyle<1.5){vec3 hi=vec3(.94,.88,.74),mi=vec3(.62,.77,.9),lo=vec3(.38,.56,.8);float w=t*(.55+uSky*.6);
+      if(uStyle<1.5){vec3 hi=vec3(.94,.88,.74),mi=vec3(.62,.77,.9),lo=vec3(.38,.56,.8);float w=t*(.55+uSky*.6);
         col=mix(hi,mi,smoothstep(.25,.27,w));col=mix(col,lo,smoothstep(.55,.57,w));float r=sqrt(clamp(.25-abs(w-.26)*1.4,0.,.4))*.8;col=mix(col,mi,(1.-smoothstep(r-.08,r+.08,length(f))));}
       else{float w=t*(.5+uSky*.7);col=mix(uPaper,uInk,smoothstep(.55,.57,w));float r=sqrt(clamp((w-.2)*1.3,0.,.7))*.72;col=mix(col,uInk,(1.-smoothstep(.55,.57,w))*(1.-smoothstep(r-.08,r+.08,length(f))));}
       if(uSun.z>0.){float r=length((px-uSun.xy*uRes)/uPx);float s=1.-smoothstep(uSun.z-1.,uSun.z+1.,r);col=mix(col,uOr,s);col=mix(col,uInk,1.-smoothstep(1.,2.2,abs(r-uSun.z-.6)));
@@ -522,15 +514,15 @@ function setSound(on){AU.on=on;$('bSnd').setAttribute('aria-pressed',on);if(on)a
 $('bSnd').addEventListener('click',()=>setSound(!AU.on));
 
 /* ======================= five ways to print the same plates ======================= */
-const STYLES=[{k:'wash',n:'Ink wash',paper:'#F4F1EA',ink:'#14161B',or:'#F0521C',mid:'#4F5D78'},{k:'colour',n:'Full colour',paper:'#F6EEDB',ink:'#15161C',or:'#FF5A1F',mid:'#3D63B8'},{k:'noir',n:'Noir',paper:'#F2EEE4',ink:'#0B0B0D',or:'#FF4D12',mid:'#555A63'}];
+const STYLES=[{k:'colour',u:1,n:'Colour',paper:'#F6EEDB',ink:'#15161C',or:'#FF5A1F',mid:'#3D63B8'},{k:'noir',u:2,n:'Noir',paper:'#F2EEE4',ink:'#0B0B0D',or:'#FF4D12',mid:'#555A63'}];
 let styleI=0;
 $('styles').innerHTML=STYLES.map((s,i)=>`<button role="radio" data-i="${i}" aria-checked="false"><kbd>${i+1}</kbd>${s.n}</button>`).join('');
-function setStyle(i){styleI=(i+STYLES.length)%STYLES.length;const s=STYLES[styleI];uStyle.value=styleI;uPaper.value.set(s.paper);uInk.value.set(s.ink);uOr.value.set(s.or);uMid.value.set(s.mid);
+function setStyle(i){styleI=(i+STYLES.length)%STYLES.length;const s=STYLES[styleI];uStyle.value=s.u;uPaper.value.set(s.paper);uInk.value.set(s.ink);uOr.value.set(s.or);uMid.value.set(s.mid);
   document.documentElement.dataset.style=s.k;[...$('styles').children].forEach((b,k)=>b.setAttribute('aria-checked',k===styleI));$('bStyle').textContent='Style: '+s.n;frozenFor=-1;
   try{localStorage.setItem('etched.style',s.k)}catch(e){}try{history.replaceState(null,'','#'+s.k)}catch(e){}}
 $('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStyle(+b.dataset.i)});
 $('bStyle').addEventListener('click',()=>setStyle(styleI+1));
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(/^[1-3]$/.test(e.key))setStyle(+e.key-1)});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(/^[1-2]$/.test(e.key))setStyle(+e.key-1)});
 {let k=location.hash.slice(1);if(!STYLES.some(s=>s.k===k)){try{k=localStorage.getItem('etched.style')||''}catch(e){k=''}}const i=STYLES.findIndex(s=>s.k===k);setStyle(i<0?0:i)}
 
 /* ======================= read aloud, in a Claude voice, when the viewer asks ======================= */
@@ -594,7 +586,12 @@ function updBubble(p,cams,dt){const B=p.bubble;if(!B||!dwell()){bub.style.opacit
 const camPool=[0,1,2].map(()=>new THREE.PerspectiveCamera(42,1,.08,400));
 function camsFor(p,drift,push){const asp=W/H;return p.cams(asp).map((c,i)=>{const cam=camPool[i],o=p.g.position;const pw=c.r[2]*W,ph=c.r[3]*H;cam.aspect=pw/ph;cam.fov=c.fov*(asp<.8&&c.r[2]>.9?1.3:1);
   const pos=V3(...c.pos),look=V3(...c.look),d=pos.clone().sub(look);d.multiplyScalar(push);d.applyAxisAngle(V3(0,1,0),drift*(i?0:1));cam.position.copy(look).add(d).add(o);cam.lookAt(look.add(o));cam.updateProjectionMatrix();return{cam,r:c.r}})}
-function renderPlate(p,target,drift,push){
+// each page has its own colours, like a colourist's palette per scene: paper, light, mid, dark, ground
+const PAGE_PAL={cover:['#F1E4C8','#E8C07A','#C77B4A','#5A3E5D','#E2C99A'],line:['#F3E6C9','#D9B48A','#9C6B4E','#4B3A3A','#E7D3A8'],cores:['#E6F0EE','#9FD0C7','#3E8E8A','#1F4E5A','#CFE0DA'],
+  gate:['#F1E2D0','#E2A27F','#B85C3F','#5B2E2B','#E6D2B8'],lot:['#F4E7C6','#F0C75E','#B98A3E','#4A3B2A','#E8D9B0'],lab:['#EAF2E4','#BFE0B4','#6FA88A','#2E4E45','#DDE8D2'],
+  market:['#EFE6F2','#C9B6E4','#7C68B8','#3B2E66','#E1D8EA'],free:['#F3E9D6','#F2C6A8','#5C88C9','#2E3E6B','#E6DCC4'],end:['#F6E8C8','#F2B66B','#B8735C','#4A3550','#EAD3A6']};
+function pagePal(p){const c=PAGE_PAL[p.id];if(!c)return;[M.paper,M.light,M.grey,M.dark,M.ground].forEach((m,i)=>m.userData.u.uBase.value.set(c[i]))}
+function renderPlate(p,target,drift,push){pagePal(p);
   PL.forEach(q=>q.g.visible=q===p);const o=p.g.position,sd=V3(...p.sunDir).normalize();const sc=sun.shadow.camera,S=p.sunSize;sun.target.position.set(o.x,0,o.z);sun.position.copy(sun.target.position).addScaledVector(sd,60);sc.left=sc.bottom=-S;sc.right=sc.top=S;sc.near=1;sc.far=160;sc.updateProjectionMatrix();
   const cams=camsFor(p,drift,push);const w=rtCol.width,h=rtCol.height;
   for(const [rt,ov,cc] of[[rtCol,null,0xffffff],[rtND,ND,0x8080ff]]){renderer.setClearColor(cc,1);scene.overrideMaterial=ov;renderer.setRenderTarget(rt);renderer.setScissorTest(false);renderer.clear();

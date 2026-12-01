@@ -37,8 +37,8 @@
     Etched now has solid tone fills, solid ink people, walled towers, and five print styles (engraving, woodcut,
     risograph, ink wash, scratchboard; keys 1–5, `#woodcut` links). He picked ink wash, "almost comic book, make it fully
     comic" → Etched is now a comic (outlines, flat bands, Ben-Day dots, Bangers/Comic Neue lettering, caption boxes,
-    sound effects, action lines, inset panels), in three colourings: ink wash (default), full colour, noir.
-    NEXT: his review of the comic.
+    sound effects, action lines, inset panels). Then "remove the ink wash, keep the comic book style" → colour
+    comic with a palette per page (default) + noir. NEXT: his review of the colour comic.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:

@@ -59,9 +59,11 @@ SahasraT, the gatehouse, the team of six, the lab foundry, the market, the indep
   - The action: holding a moment draws focus lines toward it. Letting go fires a burst of action lines and a sound
     effect at the thing that made the noise: CLICK!, KA-CHUNK!, PASS! PASS! PASS!, MORNING!, WHIRRR!, DONNNG!, LIVE!
   - More panels: close-up insets on SahasraT (the switch), the Lab Foundry (the clock) and the Market (the bell).
-  - Three colourings, switched with keys 1–3 (`#wash`, `#colour`, `#noir`):
-    - **Ink wash**: the default, the one Rajat picked.
-    - **Full colour**: flat comic colours.
+  - Rajat then asked to remove the ink wash and keep the comic style. Two colourings remain (keys 1–2,
+    `#colour`, `#noir`):
+    - **Colour** (the default): each page has its own colourist's palette. Wood and sand for the first line, teal
+      for the server hall, brick for the gatehouse, mustard for the warehouse, mint for the lab, lavender for the
+      market, and peach and blue for the independent quarter.
     - **Noir**: black and white with orange.
 
 **B · Studio** (reels 1, 2, 5, 7). The portfolio as a design tool.
