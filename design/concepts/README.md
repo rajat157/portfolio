@@ -6,7 +6,7 @@ record, and call him just "Rajat".
 
 | | Concept | File | Live (private) |
 |---|---|---|---|
-| A | **Etched**: the career as an engraved graphic novel | `etched.html` | https://claude.ai/artifact/6fBvrQ7fE9h2ZKGBHsw9xN |
+| A | **The Comic** (first called Etched): the career as a comic book | `comic.html` | https://claude.ai/artifact/6fBvrQ7fE9h2ZKGBHsw9xN |
 | B | **Studio**: the work as seven generative posters you operate | `studio.html` | https://claude.ai/artifact/3BDrMaV4WqDQ17Tmm9fu1X |
 | C | **Theatre**: a night gallery seen through a window | `theatre.html` | https://claude.ai/artifact/6pnN36rn2jkjzX5YNDkon6 |
 
@@ -97,3 +97,24 @@ SahasraT, the gatehouse, the team of six, the lab foundry, the market, the indep
   file downloads don't run outside claude.ai), the pairing dialog, and the phone layout.
 - **Theatre**: the door, all seven exhibits, "look closer" on four, and the phone.
 - **Not checked**: a real GPU or phone (frame rates), the Claude voice, the phone remote between two real devices.
+
+## Concept A, latest (2026-12-01)
+
+Rajat: "don't make it etched. Make it solid, with proper lines and shapes and objects." The file is now
+`comic.html` (it was `etched.html`; same link).
+- **Clean line, no etching.** Even, crisp outlines with no wobble: heavier on silhouettes, finer on inner edges.
+  Colour is solid and flat, with no hatching, dots or grain.
+- **Proper objects, built from parts:**
+  - desks with drawer pedestals, office chairs with five-star bases, monitors on stands;
+  - a desk phone with keypad, handset and cord, and a desk lamp;
+  - telephone poles with crossarms and insulators;
+  - server racks with doors, vents and LED rows, and an electrical panel with its lever;
+  - security gates with beacons and turnstiles, fences, traffic cones;
+  - pallet racking with pallets and slatted crates;
+  - lab benches with PC towers, a whiteboard, a proper wall clock;
+  - a cast bell on a timber stand;
+  - a brick shop with a gable roof, an awning and a shop window; doors with frames, handles and steps; a stage with
+    a truss, speakers and lamps;
+  - a city of buildings with window grids, trees, a rooftop with a water tank, and the tower with its crown.
+- Shadows keep each object's own colour (slightly cooler), with black only in the deepest shadow.
+
