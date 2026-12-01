@@ -65,6 +65,9 @@ SahasraT, the gatehouse, the team of six, the lab foundry, the market, the indep
       for the server hall, brick for the gatehouse, mustard for the warehouse, mint for the lab, lavender for the
       market, and peach and blue for the independent quarter.
     - **Noir**: black and white with orange.
+  - Rajat: "why are there dots, almost pixelated? Can't it be smooth?" The Ben-Day dots and the paper grain are
+    gone. The colour now sits in flat, anti-aliased bands (light, shade, deep shade, black). Skies are smooth
+    gradients, and the scene renders with multisampling for cleaner edges.
 
 **B · Studio** (reels 1, 2, 5, 7). The portfolio as a design tool.
 - Seven posters, each a generative system drawn from one piece of work:
