@@ -71,8 +71,15 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 .ttl .w span{background:var(--paper);padding:2px 6px;border:1px solid var(--ink)}
 /* the count that lands when a moment is pressed */
 .count{right:calc(var(--sr) + 28px);bottom:calc(var(--sb) + 168px);text-align:right;opacity:0;transition:opacity .4s}
-.count.on{opacity:1}
-.count b{display:block;font:400 clamp(52px,6.4vw,104px)/.9 var(--fb);letter-spacing:.02em;color:var(--or);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+.count.on{opacity:1;animation:stampIn .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn{from{transform:scale(1.6) rotate(-6deg);opacity:0}}
+.lessons{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:4px 14px}
+@media (max-width:520px){.lessons{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.lessons li{font-size:17px}}
+.lessons li{font:400 19px/1.1 var(--fb);letter-spacing:.03em;color:var(--ink);opacity:.32;display:flex;gap:8px;align-items:baseline}
+.lessons li span{font:400 13px/1 var(--fb);color:var(--dor);min-width:24px}
+.lessons li.got{opacity:1}
+#lesN{margin:0 0 12px}
+.count b{display:block;max-width:min(460px,62vw);margin-left:auto;font:400 clamp(34px,4vw,64px)/.92 var(--fb);letter-spacing:.02em;color:var(--or);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
 .count span{background:var(--cap);padding:3px 7px;border:2px solid var(--ink);color:var(--ink);font:700 12px/1.2 var(--fl);text-transform:uppercase}
 /* hold to make the moment happen */
 .hold{right:calc(var(--sr) + 30px);bottom:calc(var(--sb) + 30px);pointer-events:auto;display:grid;justify-items:center;gap:8px;transition:opacity .4s}
@@ -119,7 +126,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 .hold{right:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 22px)}
 .hold button{width:72px;height:72px}
 .count{right:calc(var(--sr) + 22px);top:auto;bottom:calc(var(--sb) + 250px)}
-.count b{font-size:40px}
+.count b{font-size:30px}
 .rail{display:none}
 .hint{top:auto;bottom:calc(var(--sb) + 118px);white-space:normal;text-align:center;max-width:80vw}
 .tools .tb{padding:7px 8px}
@@ -137,7 +144,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 <div class="ui count" id="count"><b id="cN"></b><span class="lab" id="cL"></span></div>
 <div class="ui hold off" id="hold"><button id="hBtn" aria-label="Hold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg><b>Hold</b></button><span class="lab" id="hL"></span></div>
 <nav class="ui rail" id="rail" aria-label="Plates"></nav>
-<div class="ui end off" id="end" role="dialog" aria-labelledby="endT"><span class="lab">Page VIII · the end</span><h3 id="endT">The sheet is still open</h3><p>Ten years of lines, from a support queue to an architect's desk. What is slowing your business down? That is where the next plate goes.</p><div class="acts"><a class="btn pri" href="https://www.rajatkumarr.com/contact" target="_blank" rel="noopener">Send a brief</a><a class="btn" href="https://www.rajatkumarr.com/projects" target="_blank" rel="noopener">The work</a><button class="btn" id="bAgain">Read again</button></div><p class="mail" id="mail"></p></div>
+<div class="ui end off" id="end" role="dialog" aria-labelledby="endT"><span class="lab">Page VIII · the end</span><h3 id="endT">The next page is yours</h3><p>Seven lessons, one way of working. What’s slowing you down? Tell me, and we’ll draw the next page together.</p><ol class="lessons" id="lessons"></ol><p class="lab" id="lesN"></p><div class="acts"><a class="btn pri" href="https://www.rajatkumarr.com/contact" target="_blank" rel="noopener">Send a brief</a><a class="btn" href="https://www.rajatkumarr.com" target="_blank" rel="noopener">The portfolio</a><button class="btn" id="bAgain">Read again</button></div><p class="mail" id="mail"></p></div>
 <p class="ui hint" id="hint">Scroll to turn the pages · keys 1–2 change the colouring</p>
 <div class="boot" id="boot"><b>Inking the pages…</b></div>
 <div class="sfx" id="sfx" aria-hidden="true"></div>
@@ -361,15 +368,15 @@ const PL=[];let PX=0;
 function plate(o){const g=new THREE.Group();g.position.set(PX,0,0);PX+=600;g.visible=false;scene.add(g);o.g=g;o.e=0;o.done=false;o.st={};o.build(g,o);PL.push(o);return o}
 const P=(x,y,z)=>[x,y,z];
 const STORY={
-  cover:["Every system I have built started on a blank sheet.","This is the comic of ten years of them. Turn the pages slowly."],
-  line:["My first job in this field was the phone: AT&T line-one support, through TEKsystems for HPE.","A network goes down, someone is waiting, and the fix has to come before they give up on you."],
-  cores:["At the Supercomputer Education and Research Centre, IISc, I looked after SahasraT: at the time, India's fastest supercomputer.","Nothing is a small problem once it is multiplied by thirty-three thousand."],
-  gate:["Lead engineer for quality at HCL Technologies, working with Palo Alto Networks.","Security software gets no second chance, so nothing shipped until it had been tried every way it could fail."],
-  lot:["Senior developer at Offpriced Canada, a stocklot house in Montréal, leading a team of six.","Leading taught me to write things down. The work has to move when you are not in the room."],
-  lab:["Team lead at Red Education. I rebuilt Labbuild, the system that builds every lab before a class starts.","Version 2.0 was about 90% faster. When a class is waiting, speed is the whole job."],
-  market:["As a freelance architect for Voltvave I built Tredye: real-time monitoring for the National Stock Exchange.","About 800 live streams, computed as the market moves. More than anyone could watch, so the watching moved into a system."],
-  free:["Today I work independently, end to end: a wholesale platform that its owner updates by talking, an ERP with five doors and one login, a booking site that feels like a live broadcast.","Each one started the way the first call did: listening to how the work actually flows."],
-  end:["Ten years of lines, and the sheet is still open."]
+  cover:["This isn\u2019t a list of jobs. It\u2019s what they taught me.","Every road I\u2019ve taken started the same way: someone had a problem, and I listened. Turn the pages slowly."],
+  line:["The first thing I learned wasn\u2019t code. It was a voice on the other end of a line, waiting for me to make their day work again.","You can\u2019t fix what you haven\u2019t heard. So I learned to listen before I touched anything."],
+  cores:["Then came a room that hummed. Something so large that a small slip was never small.","I learned to stay calm. When everything depends on you, panic is the one thing you can\u2019t afford."],
+  gate:["I learned to doubt my own work, kindly and thoroughly. Not because it was bad, but because someone was going to trust it.","Every way a thing can fail is a door. You knock on all of them before anyone else has to."],
+  lot:["One day I looked up and there were others beside me. What I knew couldn\u2019t live only in my head any more.","So I wrote it down. The work kept moving, even when I wasn\u2019t in the room."],
+  lab:["Behind every slow system there\u2019s a person waiting. Sometimes a whole room of them, watching a clock.","Making it faster was never about speed. It was about giving them their morning back."],
+  market:["Some problems are too wide for any pair of eyes: a thousand things moving at once, and the one that matters hiding among them.","So I stopped watching and built something that watches, and speaks up only while it still matters."],
+  free:["Now I build whole things, from the first conversation to the hand-over, so the people who own them never need me to change them.","And every one still begins the way the first call did: by listening."],
+  end:["Seven pages, seven lessons. Put together, they\u2019re how I work."]
 };
 
 
@@ -430,7 +437,7 @@ function tower(g,x,z,y0,h,W){building(g,x,z,6.6,6.6,h,{y:y0,c:'#EDE7DC',trim:'#F
   for(const a of[-1,1])for(const b of[-1,1])box(g,.42,h,.42,x+a*3.3,y0,z+b*3.3,C('#F7F2E8'));const bc=box(g,1.1,1,1.1,x,y0+h+2.15,z,M.or);return bc}
 
 /* PAGE 0 · the cover: a rooftop, a city, the tower on the hill */
-plate({id:'cover',n:'',k:'A walk through ten years of work',t:'Rajat',when:'2017 – now',sky:.62,sun:[.76,.64,24],wipe:0,
+plate({id:'cover',n:'',k:'A journey between the lines',t:'Rajat',when:'Turn the pages slowly',sky:.62,sun:[.76,.64,24],wipe:0,
   sunDir:P(.7,.42,-1),sunSize:42,story:STORY.cover,
   cams:(asp)=>[{r:[0,0,1,1],pos:P(-7.6,3.5,8.6),look:P(9,5.6,-30),fov:asp>1?40:56}],
   build(g,o){ground(g);const W=[];
@@ -442,9 +449,9 @@ plate({id:'cover',n:'',k:'A walk through ten years of work',t:'Rajat',when:'2017
     cityBlock(g,W,5,{n:36,x0:-45,x1:58,z0:-14,z1:-86,h0:3,h1:11,trees:18,skip:(x,z)=>{const ax=-7.6,az=8.6,bx=24,bz=-44,t=clamp(((x-ax)*(bx-ax)+(z-az)*(bz-az))/((bx-ax)**2+(bz-az)**2),0,1),d=Math.hypot(x-ax-t*(bx-ax),z-az-t*(bz-az));return (Math.abs(x-24)<12&&z<-30)||(x<-6&&z>-16)||(d<7&&t<.85)}});
     flushWin(g,W)}
 });
-/* PAGE I · The First Line: a desk, a ringing phone, telephone poles to the horizon */
-plate({id:'line',n:'I',k:'Page I · 2017 – 2019',t:'The First Line',when:'Network Support Engineer · TEKsystems for HPE',sky:.5,wipe:0,sunDir:P(-.6,.85,.75),sunSize:16,story:STORY.line,
-  hold:'Hold to answer the phone',count:['2','years on the first line'],
+/* PAGE I · The Call: a desk, a ringing phone, poles to the horizon */
+plate({id:'line',n:'I',k:'Page I',t:'The Call',when:'In which a stranger needs help',sky:.5,wipe:0,sunDir:P(-.6,.85,.75),sunSize:16,story:STORY.line,
+  hold:'Hold to answer',count:['Listen first','Lesson I'],
   cams:(asp)=>[{r:[0,0,1,1],pos:asp>.8?P(3.5,1.8,3.4):P(2.4,2.1,4.6),look:asp>.8?P(-1.3,1.05,-2.6):P(-.5,.95,-.6),fov:42},{r:asp>1?[.64,.5,.31,.38]:[.44,.55,.52,.17],pos:P(-1.25,1.3,.5),look:P(-.4,.92,-.06),fov:38}],
   build(g,o){ground(g);desk(g,0,0,0,{w:1.8,d:.9,h:.8});chair(g,0,.85,0);
     const ph=deskPhone(g,-.42,.8,-.06,.15,M.or);o.phone=ph.q;o.hand=ph.hs;deskLamp(g,.62,.8,-.28,-.5);o.mon=monitor(g,.14,.8,-.22,0,1);
@@ -452,13 +459,13 @@ plate({id:'line',n:'I',k:'Page I · 2017 – 2019',t:'The First Line',when:'Netw
     o.hero=fig(g,0,.72,Math.PI,'sit',{scarf:1});
     o.wires=[];const pts=[];for(let i=0;i<13;i++){const t=i/12;const x=lerp(-2.6,-34,Math.pow(t,1.2)),z=lerp(-2.4,-70,t);pts.push([x,z]);tpole(g,x,z,.42)}
     o.wireM=C(COL.black);for(let i=0;i<12;i++)for(const off of[-.7,0,.7]){const [x0,z0]=pts[i],[x1,z1]=pts[i+1];const c=Math.cos(.42),s=-Math.sin(.42);const P0=V3(x0+c*off,6.25,z0+s*off),P1=V3(x1+c*off,6.25,z1+s*off);const mid=P0.clone().lerp(P1,.5);mid.y-=.55;o.wires.push({m:tube(g,[P0,mid,P1],.025,o.wireM),i})}
-    o.sfx=['CLICK!',()=>o.phone,0];o.bubble={F:()=>o.phone,lines:[['The phone','Ring… ring…']],after:[['A caller','Hello? The network is down again, and the store opens in an hour.'],['You','Okay. Read me the lights on the router, from the left.']]}},
+    o.sfx=['CLICK!',()=>o.phone,0];o.bubble={F:()=>o.phone,lines:[['The phone','Ring… ring…']],after:[['A voice','Hello? Everything\u2019s down, and we open in an hour.'],['You','Okay. Tell me what you see. Slowly.']]}},
   update(o,dt,t){if(!o.done){o.phone.rotation.z=Math.sin(t*40)*.05*(Math.sin(t*2)>0?1:0);o.hand.visible=true}else{o.phone.rotation.z=0;o.hand.visible=false;o.hero.act='phone'}
     for(const w of o.wires)w.m.material=o.e*12.4>w.i?M.glow:o.wireM}
 });
-/* PAGE II · The Hall of 33,000 Cores */
-plate({id:'cores',n:'II',k:'Page II · 2019 – 2021',t:'The Hall of 33,000 Cores',when:'System Engineer · SERC, IISc',sky:.35,wipe:1,sunDir:P(.35,1,.55),sunSize:26,story:STORY.cores,
-  hold:'Hold to throw the main switch',count:['33,000','cores in SahasraT'],
+/* PAGE II · The Hum: a hall of machines bigger than you */
+plate({id:'cores',n:'II',k:'Page II',t:'The Hum',when:'In which the machine is bigger than you',sky:.35,wipe:1,sunDir:P(.35,1,.55),sunSize:26,story:STORY.cores,
+  hold:'Hold to bring it back',count:['Nothing is small','Lesson II'],
   cams:(asp)=>[{r:[0,0,1,1],pos:P(.35,1.6,6.2),look:P(-.1,1.35,-22),fov:44},{r:asp>1?[.64,.5,.31,.36]:[.44,.55,.52,.17],pos:P(-2.4,1.75,4.4),look:P(-1.05,1.25,2.55),fov:38}],
   build(g,o){ground(g);o.leds=[];
     for(let i=0;i<16;i++){const z=-i*2.3;for(const s of[-1,1])rack(g,s*2.4,z,-s,o.leds,i)}
@@ -468,12 +475,12 @@ plate({id:'cores',n:'II',k:'Page II · 2019 – 2021',t:'The Hall of 33,000 Core
     box(g,.62,1.45,.42,-1.15,0,2.4,C(COL.steel));box(g,.54,1.1,.03,-1.15,.2,2.62,C(COL.metal));box(g,.22,.14,.01,-1.15,.95,2.64,C(COL.yellow));
     o.lever=new THREE.Group();o.lever.position.set(-1.15,1.2,2.62);g.add(o.lever);box(o.lever,.16,.1,.08,0,-.05,0,C(COL.black));cyl(o.lever,.03,.03,.42,0,0,.02,M.or,12);sph(o.lever,.06,0,.44,.02,C(COL.black));
     o.hero=fig(g,-.55,2.95,Math.PI-.5,null,{scarf:1});o.npc=fig(g,1.35,1.6,-2.4,'watch');
-    o.sfx=['KA-CHUNK!',()=>o.lever,0];o.bubble={F:()=>headOf(o.npc),lines:[['A researcher','My simulation has been waiting in the queue since Monday.']],after:[['A researcher','There it goes. Every rack, at once.']]}},
+    o.sfx=['KA-CHUNK!',()=>o.lever,0];o.bubble={F:()=>headOf(o.npc),lines:[['A stranger','Something this big can\u2019t break, can it?']],after:[['A stranger','There. All of it, breathing again.']]}},
   update(o,dt,t){o.lever.rotation.x=o.done?-1.1:0;o.hero.act=o.done&&o.e<.3?'reach':null;for(const l of o.leds)l.m.material=o.e*17>l.i?((l.i+Math.floor(t*6))%7?M.glow:M.or):M.ink}
 });
-/* PAGE III · The Gatehouse */
-plate({id:'gate',n:'III',k:'Page III · 2021 – 2022',t:'The Gatehouse',when:'Lead Engineer SQA · HCL Technologies',sky:.55,wipe:1,sunDir:P(-1,.48,.32),sunSize:30,story:STORY.gate,
-  hold:'Hold to run the test plan',count:['3/3','gates passed · 0 shortcuts'],
+/* PAGE III · The Gate */
+plate({id:'gate',n:'III',k:'Page III',t:'The Gate',when:'In which nothing passes untested',sky:.55,wipe:1,sunDir:P(-1,.48,.32),sunSize:30,story:STORY.gate,
+  hold:'Hold to try every door',count:['Trust is earned','Lesson III'],
   cams:()=>[{r:[0,0,1,1],pos:P(9.5,3.1,13.5),look:P(-1.2,2.2,-8),fov:40}],
   build(g,o){ground(g);box(g,3.4,.04,64,0,0,-20,C('#D9CBB3'));for(const s of[-1,1])box(g,.12,.06,64,s*1.76,0,-20,C(COL.plastic));o.keys=[];
     [0,-9,-18].forEach(z=>{for(const x of[-2.1,2.1]){box(g,.9,3.5,1.1,x,0,z,C(COL.plastic));box(g,.93,.22,1.13,x,1.3,z,C(COL.steel));box(g,.5,.7,.03,x,1.8,z+.56,C(COL.navy))}
@@ -482,12 +489,12 @@ plate({id:'gate',n:'III',k:'Page III · 2021 – 2022',t:'The Gatehouse',when:'L
       for(const s of[-1,1])fence(g,s*2.7,s*11.5,z)});
     for(let i=0;i<12;i++){const z=6-i*2.1;if([0,-9,-18].some(q=>Math.abs(z-q)<1.3))continue;cone(g,(i%2?1:-1)*1.98,z)}
     o.hero=fig(g,1.1,3.2,Math.PI-.25,'clip',{scarf:1});o.npc=fig(g,-1.2,1.6,2.6,'watch');
-    o.sfx=['PASS! PASS! PASS!',()=>o.keys[1],0];o.bubble={F:()=>headOf(o.npc),lines:[['A tester','Nothing passes this gate until it has been tried every way it can fail.']],after:[['A tester','Three gates. Three passes. Let it through.']]}},
+    o.sfx=['PASS! PASS! PASS!',()=>o.keys[1],0];o.bubble={F:()=>headOf(o.npc),lines:[['The gatekeeper','Who says it works?']],after:[['The gatekeeper','Now it\u2019s earned it. Let it through.']]}},
   update(o,dt,t){o.keys.forEach((k,i)=>k.material=o.e*3.3>i+.2?M.glow:M.ink)}
 });
-/* PAGE IV · The Lot House */
-plate({id:'lot',n:'IV',k:'Page IV · 2022 – 2023',t:'A Team of Six',when:'Senior Developer · Offpriced Canada, Montréal',sky:.5,wipe:2,sunDir:P(-.45,1,.85),sunSize:22,story:STORY.lot,
-  hold:'Hold to call the stand-up',count:['6','developers, one warehouse'],
+/* PAGE IV · The Crew */
+plate({id:'lot',n:'IV',k:'Page IV',t:'The Crew',when:'In which you stop working alone',sky:.5,wipe:2,sunDir:P(-.45,1,.85),sunSize:22,story:STORY.lot,
+  hold:'Hold to bring them in',count:['Write it down','Lesson IV'],
   cams:()=>[{r:[0,0,1,1],pos:P(8,3.9,9),look:P(-.6,1.3,-1.6),fov:42}],
   build(g,o){ground(g);box(g,24,3,.4,0,0,-8,M.light);box(g,24,1.2,.4,0,6,-8,M.light);for(let i=0;i<13;i++)box(g,.35,3,.4,-12+i*2,3,-8,M.light);for(let i=0;i<12;i++){box(g,1.65,2.95,.06,-11+i*2,3.02,-8,C(COL.glass));box(g,1.65,.06,.1,-11+i*2,4.5,-8,C(COL.plastic))}
     box(g,.4,7.2,17,-12,0,0,M.light);for(const z of[-6,-2,2])box(g,24,.3,.3,0,7,z,M.paper);
@@ -496,12 +503,12 @@ plate({id:'lot',n:'IV',k:'Page IV · 2022 – 2023',t:'A Team of Six',when:'Seni
       for(const y of[0,1.49,2.89]){pallet(g,x0-.62,y,-6.6,1.1,.9);pallet(g,x0+.62,y,-6.6,1.1,.9);for(const s of[-1,1]){if(r()>.85&&!(b===2&&y>2&&s>0))continue;const cr=crate(g,x0+s*.62,y+.14,-6.6,.9+r()*.1,COL.woodL,(r()-.5)*.12);if(b===2&&y>2&&s>0)cr.children[0].material=M.or}}}
     o.team=[];[[-3.2,-1.8],[0,-1.8],[3.2,-1.8],[-3.2,1.4],[0,1.4],[3.2,1.4]].forEach(([x,z])=>{desk(g,x,z,0,{w:1.7,d:.85});monitor(g,x-.1,.78,z-.2,0,.95);box(g,.44,.02,.14,x-.1,.78,z+.12,C(COL.black));cyl(g,.04,.035,.1,x+.5,.78,z+.05,C(COL.mug),14);chair(g,x,z+.8,0);o.team.push(fig(g,x,z+.72,Math.PI,'sitType'))});
     o.hero=fig(g,5.6,3.4,-2.25,null,{scarf:1});
-    o.sfx=['MORNING!',()=>o.team[4].J.head,0];o.bubble={F:()=>headOf(o.hero),lines:[['You','Six of us, a warehouse full of stock, and the software to move it.']],after:[['The team','Morning. Stand-up in five?']]}},
+    o.sfx=['MORNING!',()=>o.team[4].J.head,0];o.bubble={F:()=>headOf(o.hero),lines:[['You','If it only lives in my head, it stops when I leave the room.']],after:[['The crew','Morning. We\u2019ve got this.']]}},
   update(o,dt,t){o.team.forEach((F,i)=>{F.act=o.done&&o.e<.98?'wave':null});o.hero.act=o.done&&o.e<.98?'wave':null}
 });
-/* PAGE V · The Lab Foundry */
-plate({id:'lab',n:'V',k:'Page V · 2023 – 2025',t:'The Lab Foundry',when:'Team Lead · Red Education',sky:.45,wipe:3,sunDir:P(.5,1,.7),sunSize:22,story:STORY.lab,
-  hold:'Hold to run Labbuild 2.0',count:['~90%','faster to build every lab'],
+/* PAGE V · The Clock */
+plate({id:'lab',n:'V',k:'Page V',t:'The Clock',when:'In which someone is always waiting',sky:.45,wipe:3,sunDir:P(.5,1,.7),sunSize:22,story:STORY.lab,
+  hold:'Hold to beat the clock',count:['Someone is waiting','Lesson V'],
   cams:(asp)=>[{r:[0,0,1,1],pos:P(-6.5,3.4,7.4),look:P(1,2,-3),fov:42},{r:asp>1?[.64,.5,.31,.36]:[.44,.55,.52,.17],pos:P(2,4.1,-2.3),look:P(2,4.1,-6.2),fov:36}],
   build(g,o){ground(g);box(g,18,6.5,.4,0,0,-6.5,M.light);box(g,.4,6.5,14,-9,0,0,M.light);box(g,18,.3,.42,0,0,-6.5,M.dark);
     box(g,4.4,2.4,.04,-4.6,1.6,-6.28,C(COL.metal));box(g,4.2,2.2,.04,-4.6,1.7,-6.25,C(COL.sheet));box(g,4.2,.06,.14,-4.6,1.62,-6.2,C(COL.metal));
@@ -511,12 +518,12 @@ plate({id:'lab',n:'V',k:'Page V · 2023 – 2025',t:'The Lab Foundry',when:'Team
     const ring=new THREE.Mesh(new THREE.TorusGeometry(1.38,.09,12,64),C(COL.black));cl.add(ring);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const t2=new THREE.Mesh(BX(i%3?.05:.08,i%3?.16:.26,.04),C(COL.black));t2.position.set(Math.sin(a)*1.12,Math.cos(a)*1.12-(i%3?.08:.13),.1);t2.rotation.z=-a;cl.add(t2)}
     o.hH=new THREE.Group();o.hM=new THREE.Group();cl.add(o.hH,o.hM);o.hH.position.z=o.hM.position.z=.13;const hh=new THREE.Mesh(BX(.09,.66,.04),C(COL.black)),hm=new THREE.Mesh(BX(.05,1,.04),M.or);o.hH.add(hh);o.hM.add(hm);const pin=new THREE.Mesh(CY(.07,.07,.06,16),C(COL.black));pin.rotation.x=Math.PI/2;pin.position.z=.17;cl.add(pin);o.ang=0;
     o.hero=fig(g,-1.4,-.2,Math.PI,'sitType',{scarf:1});o.npc=fig(g,-6.6,1.2,1.9,'watch');
-    o.sfx=['WHIRRR!',()=>o.hH,0];o.bubble={F:()=>headOf(o.npc),lines:[['An instructor','The class starts in ten minutes. Are the labs ready?']],after:[['An instructor','Already? That used to take most of the morning.']]}},
+    o.sfx=['WHIRRR!',()=>o.hH,0];o.bubble={F:()=>headOf(o.npc),lines:[['Someone waiting','They start in ten minutes. Is it ready?']],after:[['Someone waiting','Already? That used to take the whole morning.']]}},
   update(o,dt,t){const sp=o.done?lerp(28,.4,easeOut(o.e)):.25;o.ang+=dt*sp;o.hM.rotation.z=-o.ang;o.hH.rotation.z=-o.ang/12;o.scr.forEach((s,i)=>s.material=o.e*13>i?M.glow:o.scrM)}
 });
-/* PAGE VI · The Market That Never Sleeps: 800 bars and a bell */
-plate({id:'market',n:'VI',k:'Page VI · 2025 – 2026',t:'The Market That Never Sleeps',when:'Freelance Architect · Tredye for Voltvave',sky:.6,sun:[.2,.7,20],wipe:0,sunDir:P(-.85,.42,-.6),sunSize:34,story:STORY.market,
-  hold:'Hold to ring the opening bell',count:['800','live streams, all watched'],
+/* PAGE VI · The Flood: more than anyone can watch, and a bell */
+plate({id:'market',n:'VI',k:'Page VI',t:'The Flood',when:'In which there is too much to watch',sky:.6,sun:[.2,.7,20],wipe:0,sunDir:P(-.85,.42,-.6),sunSize:34,story:STORY.market,
+  hold:'Hold to let it watch',count:['Build what watches','Lesson VI'],
   cams:(asp)=>[{r:[0,0,1,1],pos:P(8.8,3.4,10),look:P(-2.6,1.7,-12),fov:42},{r:asp>1?[.64,.5,.31,.36]:[.44,.55,.52,.17],pos:P(5.2,3.2,4.6),look:P(7.6,3.6,1),fov:38}],
   build(g,o){ground(g);box(g,33,.12,18,0,0,-15.5,C('#D9D2E6'));const n=800,bm=new THREE.InstancedMesh(BX(.52,1,.52),etchMat({tone:.2,base:'#8E7FC8'}),n);bm.castShadow=true;bm.receiveShadow=true;g.add(bm);o.bars={m:bm,n,seed:Array.from({length:n},(_,i)=>Math.sin(i*12.9898)*43758.5453%1),al:new Float32Array(n)};
     const c=new THREE.Color(1,1,1);for(let i=0;i<n;i++)bm.setColorAt(i,c);
@@ -524,15 +531,15 @@ plate({id:'market',n:'VI',k:'Page VI · 2025 – 2026',t:'The Market That Never 
     o.bell=new THREE.Group();o.bell.position.set(0,4.3,0);bt.add(o.bell);box(o.bell,.5,.18,.3,0,-.18,0,C(COL.black));
     const prof=[[0,0],[.16,0],[.22,-.08],[.26,-.3],[.32,-.6],[.44,-.82],[.5,-.9],[.47,-.93],[0,-.91]].map(([x,y])=>new THREE.Vector2(x,y));const b=new THREE.Mesh(new THREE.LatheGeometry(prof,40),C('#C99A3B',{side:THREE.DoubleSide}));b.position.y=-.18;b.scale.setScalar(1.25);b.castShadow=true;o.bell.add(b);sph(o.bell,.1,0,-1.38,0,M.or);
     o.hero=fig(g,6.3,2.7,1.1,null,{scarf:1});o.npc=fig(g,2.8,4.4,2.5,'watch');
-    o.sfx=['DONNNG!',()=>o.bell,0];o.bubble={F:()=>headOf(o.npc),lines:[['A trader','Eight hundred charts. Nobody can watch them all.']],after:[['A trader','Divergence on three already. It caught them before I did.']]}},
+    o.sfx=['DONNNG!',()=>o.bell,0];o.bubble={F:()=>headOf(o.npc),lines:[['A watcher','Too much to watch. Something will slip past.']],after:[['A watcher','It caught it before any of us did.']]}},
   update(o,dt,t){const B=o.bars,m=B.m,M4=new THREE.Matrix4(),c=new THREE.Color();for(let i=0;i<B.n;i++){const cx=i%40,rz=Math.floor(i/40),sd=B.seed[i];const x=(cx-19.5)*.78,z=-7-rz*.85;
       let h=.4+Math.abs(sd)*2.2+Math.sin(cx*.4+rz*.7)*.6;if(o.done){h=.4+(Math.sin(t*.9+sd*40)*.5+.5)*(1.6+Math.abs(sd)*2.4)*Math.min(1,o.e*1.5)+h*(1-Math.min(1,o.e*1.5));if(Math.random()<dt*.02)B.al[i]=2;}
       B.al[i]=Math.max(0,B.al[i]-dt);M4.makeScale(1,Math.max(.1,h),1).setPosition(x,.12,z);m.setMatrixAt(i,M4);c.setRGB(1,B.al[i]>0?0:1,1);m.setColorAt(i,c)}m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;
     o.bell.rotation.z=o.done?Math.sin(t*7)*.45*(1-Math.min(1,o.e)):0;o.hero.act=o.done&&o.e<.35?'pull':null}
 });
-/* PAGE VII · The Independent Quarter: three works in three panels */
-plate({id:'free',n:'VII',k:'Page VII · 2026 – now',t:'The Independent Quarter',when:'Offpriced · Staffing ops · lucif3r',sky:.5,wipe:1,sunDir:P(-.6,.9,.7),sunSize:60,story:STORY.free,
-  hold:'Hold to launch all three',count:['3','works, each built end to end'],
+/* PAGE VII · The Workshop: three things, built whole */
+plate({id:'free',n:'VII',k:'Page VII',t:'The Workshop',when:'In which you build the whole thing',sky:.5,wipe:1,sunDir:P(-.6,.9,.7),sunSize:60,story:STORY.free,
+  hold:'Hold to hand it over',count:['Build the whole thing','Lesson VII'],
   cams:(asp)=>{const g=.008,a=asp>1;const R=i=>a?[i/3+g,g*asp,1/3-g*2,1-g*asp*2]:[g,(2-i)/3+g/asp*1.2,1-g*2,1/3-g/asp*2.4];
     return[{r:R(0),pos:P(-30+8,3.4,10.5),look:P(-29.4,1.7,-.4),fov:a?44:38},{r:R(1),pos:P(0,6.4,8.4),look:P(0,.8,0),fov:a?44:36},{r:R(2),pos:P(30-4.6,2.3,7.6),look:P(30,2.1,0),fov:a?44:38}]},
   build(g,o){ground(g);o.scrM=C(COL.navy);
@@ -550,12 +557,12 @@ plate({id:'free',n:'VII',k:'Page VII · 2026 – now',t:'The Independent Quarter
     for(const x of[-4.4,4.4]){box(Cg,.85,1.5,.7,x,0,.6,C(COL.black));for(const y of[.45,1.1]){const wf=new THREE.Mesh(CY(.22,.22,.04,24),C(COL.steel));wf.rotation.x=Math.PI/2;wf.position.set(x,y,.96);Cg.add(wf)}}
     o.lampM=C(COL.black);o.lamps=[];for(const x of[-2.2,2.2]){const L=new THREE.Group();L.position.set(x,5,-2.2);L.rotation.x=.75;Cg.add(L);cyl(L,.22,.32,.6,0,-.6,0,C(COL.black),18);o.lamps.push(cyl(L,.21,.21,.04,0,-.64,0,o.lampM,18))}
     o.caster=fig(Cg,.3,0,0,'talk',{y:.8});for(let i=0;i<9;i++)fig(Cg,-3.6+i*.9,3.2+(i%2)*.5,Math.PI,null,{mat:M.figD});
-    o.sfx=['LIVE!',()=>o.key,1];o.bubble={F:()=>headOf(o.caster),cam:2,lines:[['The caster',"A generic talent site doesn't sell a broadcaster."]],after:[['The caster','We are live. And I can change all of this myself.']]}},
+    o.sfx=['ALL YOURS!',()=>o.key,1];o.bubble={F:()=>headOf(o.caster),cam:2,lines:[['The owner','I need something I can run myself.']],after:[['The owner','It\u2019s mine now. I can change all of it.']]}},
   update(o,dt,t){const e=o.e;o.sign.material=e>.15?M.glow:o.scrM;o.walls.forEach((w,i)=>w.position.y=lerp(-2.4,0,easeOut(clamp(e*2.2-i*.18,0,1))));o.key.rotation.y+=dt*.9;o.key.position.y=1.4+Math.sin(t*1.6)*.08;
     o.screen.material=e>.6?M.glow:o.scrM;o.lamps.forEach(l=>l.material=e>.5?M.glow:o.lampM)}
 });
 /* PAGE VIII · the end: the tower, finished, at dawn */
-plate({id:'end',n:'VIII',k:'Page VIII · now',t:'The Tower',when:'Architect & developer',sky:.72,sun:[.5,.36,30],wipe:2,sunDir:P(0,.35,-1),sunSize:40,story:STORY.end,
+plate({id:'end',n:'VIII',k:'Page VIII',t:'The Next Page',when:'In which the sheet is still open',sky:.72,sun:[.5,.36,30],wipe:2,sunDir:P(0,.35,-1),sunSize:40,story:STORY.end,
   cams:(asp)=>[{r:[0,0,1,1],pos:P(-27,7,52),look:asp>1?P(-17,15,-6):P(0,15,-6),fov:asp>1?40:52}],
   build(g,o){ground(g);const W=[];cyl(g,9,20,5,0,0,-6,C('#C9D7B4'),48);tower(g,0,-6,5,30,W);o.hero=fig(g,2.65,-3.15,.7,null,{y:35.35,scarf:1});
     cityBlock(g,W,3,{n:40,x0:-60,x1:60,z0:28,z1:-90,h0:2.5,h1:8,trees:22,skip:(x,z)=>Math.hypot(x,z+6)<24||(x<-14&&z>20)});flushWin(g,W)}
@@ -621,8 +628,7 @@ function holdEnd(){holding=false;$('hBtn').classList.remove('on')}
 const hb=$('hBtn');hb.addEventListener('pointerdown',e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}holdStart()});['pointerup','pointercancel','pointerleave'].forEach(k=>hb.addEventListener(k,holdEnd));
 hb.addEventListener('contextmenu',e=>e.preventDefault());
 function complete(p){p.done=true;p.e=0;holdV=0;holding=false;SND.press();burst=1;if(p.sfx)popSfx(p);if(p.id==='market')SND.bell();$('hBtn').classList.add('done');showCount(p);p.bub=null;p.bubI=0;p.bubT=0;$('rail').children[PL.indexOf(p)].classList.add('dn')}
-function showCount(p){if(!p.count)return;const el=$('count');$('cL').textContent=p.count[1];el.classList.add('on');const target=p.count[0],num=parseFloat(target.replace(/[^0-9.]/g,'')),pre=target.match(/^[^0-9]*/)[0],suf=target.replace(/^[^0-9]*[0-9.,]*/,'');
-  const t0=performance.now(),comma=target.includes(',');const f=()=>{const k=Math.min(1,(performance.now()-t0)/900),v=Math.round(num*easeOut(k));if(target.includes('/'))$('cN').textContent=target;else $('cN').textContent=pre+(comma?v.toLocaleString('en'):v)+suf;if(k<1)requestAnimationFrame(f)};f()}
+function showCount(p){if(!p.count)return;const el=$('count');$('cN').textContent=p.count[0];$('cL').textContent=p.count[1];el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
 
 /* ======================= the plate's words: kicker, title stamped in, the narrator, the balloon ======================= */
 function setUI(i){if(i===uiIdx)return;uiIdx=i;const p=PL[i];
@@ -631,8 +637,9 @@ function setUI(i){if(i===uiIdx)return;uiIdx=i;const p=PL[i];
   $('hL').textContent=p.hold||'';$('hold').classList.toggle('off',!p.hold);$('hBtn').classList.toggle('done',!!p.done);$('hBtn').setAttribute('aria-label',p.hold||'Hold');
   $('count').classList.toggle('on',!!p.done&&!!p.count);if(p.done&&p.count){$('cN').textContent=p.count[0];$('cL').textContent=p.count[1]}
   [...$('rail').children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
-  $('end').classList.toggle('off',p.id!=='end');$('ttl').style.opacity=p.id==='end'?0:1;
+  $('end').classList.toggle('off',p.id!=='end');if(p.id==='end')renderLessons();$('ttl').style.opacity=p.id==='end'?0:1;
   if(i>0)SND.turn();speak(p.story.join(' '));p.bubT=0;p.bubI=0}
+function renderLessons(){const got=PL.filter(q=>q.count);$('lessons').innerHTML=got.map(q=>`<li class="${q.done?'got':''}"><span>${q.n}</span>${q.count[0]}</li>`).join('');const n=got.filter(q=>q.done).length;$('lesN').textContent=n===got.length?'All seven, earned':`${n} of ${got.length} earned · scroll back to hold the rest`}
 $('mail').textContent=EMAIL;$('bAgain').addEventListener('click',()=>{PL.forEach(p=>{p.done=false;p.e=0});[...$('rail').children].forEach(b=>b.classList.remove('dn'));goPlate(0)});
 // sound effects and action lines, pinned to the thing that made the noise
 let burst=0,sfxP=null;const sfxEl=$('sfx');

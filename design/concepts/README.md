@@ -118,3 +118,25 @@ Rajat: "don't make it etched. Make it solid, with proper lines and shapes and ob
   - a city of buildings with window grids, trees, a rooftop with a water tank, and the tower with its crown.
 - Shadows keep each object's own colour (slightly cooler), with black only in the deepest shadow.
 
+## The story, rewritten as a journey (2026-12-01)
+
+Rajat: "You used my exact resume… I want you to read between the lines and take the users on a journey which is my
+journey… without once referring to any of my work experience." The story layer now never names a company, a job
+title, a year or a résumé number. Each page is a chapter named for what it felt like, with an "In which…" line.
+Holding the button earns that chapter's lesson.
+
+| Page | Chapter | In which… | Lesson |
+|---|---|---|---|
+| I | The Call | a stranger needs help | Listen first |
+| II | The Hum | the machine is bigger than you | Nothing is small |
+| III | The Gate | nothing passes untested | Trust is earned |
+| IV | The Crew | you stop working alone | Write it down |
+| V | The Clock | someone is always waiting | Someone is waiting |
+| VI | The Flood | there is too much to watch | Build what watches |
+| VII | The Workshop | you build the whole thing | Build the whole thing |
+| VIII | The Next Page | the sheet is still open | (the seven lessons gathered; the brief) |
+
+The captions are first person, about what each stretch taught. The people in the balloons speak to the moment
+("Something this big can't break, can it?"), not the job. The end page lists the lessons the reader earned and
+invites the brief. The work itself stays one click away ("The portfolio").
+
