@@ -50,6 +50,19 @@ SahasraT, the gatehouse, the team of six, the lab foundry, the market, the indep
     - **Risograph**: paper, a blue halftone and deep blue-ink shadows, with orange as a second ink.
     - **Ink wash**: soft grey-blue washes in steps, with ink for the darkest parts.
     - **Scratchboard**: a black board with the light scratched out of it in white.
+- Update 2 (Rajat: "Ink wash is the closest. It's almost like comic book style. Why not fully make it like comic
+  book style"). Etched is now a comic book; the five print styles are in git history (`f2e3d22`).
+  - The art: thick, slightly wobbly ink outlines; flat colour in hard bands with Ben-Day dots in the half-tones;
+    spotted solid blacks; comic skies; thick panel borders and paper gutters.
+  - The lettering: Bangers for titles, sound effects and page marks; Comic Neue for yellow caption boxes and oval
+    speech balloons. Plates are now pages.
+  - The action: holding a moment draws focus lines toward it. Letting go fires a burst of action lines and a sound
+    effect at the thing that made the noise: CLICK!, KA-CHUNK!, PASS! PASS! PASS!, MORNING!, WHIRRR!, DONNNG!, LIVE!
+  - More panels: close-up insets on SahasraT (the switch), the Lab Foundry (the clock) and the Market (the bell).
+  - Three colourings, switched with keys 1–3 (`#wash`, `#colour`, `#noir`):
+    - **Ink wash**: the default, the one Rajat picked.
+    - **Full colour**: flat comic colours.
+    - **Noir**: black and white with orange.
 
 **B · Studio** (reels 1, 2, 5, 7). The portfolio as a design tool.
 - Seven posters, each a generative system drawn from one piece of work:

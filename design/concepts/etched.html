@@ -1,9 +1,10 @@
+<meta charset="utf-8">
 <title>Etched</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,700;1,700&family=Doto:wght@800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -11,26 +12,27 @@
 } }
 </script>
 <style>
-/* VOICE occasion: a printed graphic novel of ten years of work, read by scrolling, one plate at a time; five print styles to compare
+/* VOICE occasion: a comic book of ten years of work, read by scrolling, one page at a time; three colourings to compare
    IDEA an engraver's book of plates: every scene is a real 3D set drawn live in hatched ink, with one spot colour
    PICTURE the full-screen plate itself; comic panels cut between plates; the reader's hold presses the moment into orange
    COLOUR plate paper #F4F4F1, ink #0D0F12, spot orange #FF4D12 (the only colour; it marks what you made happen)
    TYPE Instrument Sans 700 condensed for plate titles, Instrument Serif italic for the narrator, Martian Mono for plate marks
    LAYOUT the plate fills the screen inside a printed border; narrator box top left, title bottom left, hold button bottom centre, plate rail right; on a phone the same, stacked */
-:root{color-scheme:light;--paper:#F4F4F1;--ink:#0D0F12;--graphite:#4F5560;--hair:#C9CBC6;--or:#FF4D12;--dor:#C93400;--fd:'Instrument Sans',Arial,sans-serif;--fs:'Instrument Serif',Georgia,serif;--fm:'Martian Mono',ui-monospace,monospace;--fc:'Doto',monospace;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--g:max(3vw,16px)}
+:root{color-scheme:light;--paper:#F4F4F1;--ink:#0D0F12;--graphite:#4F5560;--hair:#C9CBC6;--or:#FF4D12;--dor:#C93400;--fd:'Instrument Sans',Arial,sans-serif;--fs:'Instrument Serif',Georgia,serif;--fm:'Martian Mono',ui-monospace,monospace;--fc:'Doto',monospace;--fb:'Bangers','Instrument Sans',Impact,sans-serif;--fl:'Comic Neue','Instrument Sans',sans-serif;--cap:#F6E3A8;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--g:max(3vw,16px)}
 :root[data-theme=dark]{color-scheme:light}
-html[data-style=woodcut]{--paper:#EFEAE0}
-html[data-style=riso]{--paper:#F3EFE6;--ink:#1B2A80;--graphite:#4A5487;--dor:#E2471A}
-html[data-style=wash]{--paper:#F4F2ED;--graphite:#556178}
-html[data-style=scratch]{--paper:#0D0E11;--ink:#EDE9E0;--graphite:#9A9EA6;--hair:#3A3D44;--dor:#FF6A33}
-.styles{top:calc(var(--st) + 22px);left:50%;transform:translateX(-50%);display:flex;border:1px solid var(--ink);background:var(--paper);pointer-events:auto}
-.styles button{font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;border:0;border-left:1px solid var(--ink);background:transparent;color:var(--ink);padding:0 11px;min-height:34px;cursor:pointer;white-space:nowrap}
+html[data-style=colour]{--paper:#F6EEDB;--cap:#FBE08A}
+html[data-style=noir]{--paper:#F2EEE4;--ink:#0B0B0D;--cap:#F2EEE4}
+.styles{top:calc(var(--st) + 22px);left:50%;transform:translateX(-50%);display:flex;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--paper);pointer-events:auto}
+.styles button{font:400 15px/1 var(--fb);letter-spacing:.08em;text-transform:uppercase;border:0;border-left:1px solid var(--ink);background:transparent;color:var(--ink);padding:0 11px;min-height:34px;cursor:pointer;white-space:nowrap}
 .styles button:first-child{border-left:0}
 .styles button kbd{font:inherit;opacity:.5;margin-right:6px}
 .styles button[aria-checked=true]{background:var(--ink);color:var(--paper)}
 .styles button[aria-checked=true] kbd{opacity:.7}
 #bStyle{display:none}
-@media (max-width:1180px){.styles{display:none}#bStyle{display:inline-flex}}
+@media (max-width:860px){.styles{display:none}#bStyle{display:inline-flex}}
+.sfx{position:fixed;left:0;top:0;z-index:3;pointer-events:none;font:400 clamp(44px,6.2vw,96px)/.9 var(--fb);letter-spacing:.03em;color:var(--or);-webkit-text-stroke:3px #0D0F12;paint-order:stroke fill;text-shadow:5px 5px 0 #0D0F12;white-space:nowrap;opacity:0;will-change:transform}
+.sfx.pop{animation:sfx 1.9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes sfx{0%{opacity:0;scale:.2}12%{opacity:1;scale:1.12}22%{scale:1}82%{opacity:1}100%{opacity:0;scale:1.06}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--paper)}
@@ -40,11 +42,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 .lab{font:500 11px/1.3 var(--fm);font-stretch:87.5%;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite)}
 :focus-visible{outline:2px solid var(--or);outline-offset:3px}
 /* the printed plate: a double rule inset from the edge, marks in the corners */
-.plate{position:fixed;inset:calc(var(--st) + 10px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px);border:1.5px solid var(--ink);pointer-events:none;z-index:2}
-.plate::after{content:'';position:absolute;inset:4px;border:.75px solid var(--ink)}
+.plate{position:fixed;inset:calc(var(--st) + 10px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px);border:3.5px solid var(--ink);pointer-events:none;z-index:2;box-shadow:0 0 0 12px var(--paper)}
 .ui{position:fixed;z-index:3;pointer-events:none}
 .brand{top:calc(var(--st) + 26px);left:calc(var(--sl) + 28px);display:flex;align-items:baseline;gap:12px}
-.brand b{font:700 22px/1 var(--fd);font-stretch:75%;letter-spacing:-.01em;background:var(--paper);padding:3px 7px;border:1px solid var(--ink)}
+.brand b{font:400 26px/1 var(--fb);letter-spacing:.04em;background:var(--paper);padding:4px 9px 2px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
 .brand b i{display:inline-block;width:.2em;height:.2em;background:var(--or);margin-left:.06em}
 .brand span{background:var(--paper);padding:2px 6px}
 .tools{top:calc(var(--st) + 22px);right:calc(var(--sr) + 28px);display:flex;gap:6px;pointer-events:auto}
@@ -52,17 +53,17 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 .tb[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .tb:hover{background:var(--ink);color:var(--paper)}
 /* the narrator's box */
-.cap{top:calc(var(--st) + 74px);left:calc(var(--sl) + 28px);width:min(420px,calc(100vw - 56px));background:var(--paper);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 14px 13px;transition:opacity .35s,transform .45s cubic-bezier(.2,0,0,1)}
+.cap{top:calc(var(--st) + 80px);left:calc(var(--sl) + 28px);width:min(400px,calc(100vw - 56px));background:var(--cap);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 14px 13px;transition:opacity .35s,transform .45s cubic-bezier(.2,0,0,1)}
 .cap.off{opacity:0;transform:translateY(-8px)}
-.cap .lab{display:block;margin-bottom:6px;color:var(--dor)}
-.cap p{margin:0;font:400 clamp(17px,1.45vw,20px)/1.38 var(--fs);font-style:italic}
+.cap .lab{display:block;margin-bottom:6px;color:var(--ink);font:400 15px/1 var(--fb);letter-spacing:.08em}
+.cap p{margin:0;font:700 clamp(14px,1.08vw,15.5px)/1.4 var(--fl);text-transform:uppercase;letter-spacing:.01em}
 .cap p+p{margin-top:8px}
 /* the plate title, set in big condensed type that stamps in letter by letter */
 .ttl{left:calc(var(--sl) + 28px);bottom:calc(var(--sb) + 26px);max-width:min(72vw,980px)}
 .ttl .k{display:flex;gap:12px;align-items:center}
 .ttl .k i{display:inline-block;height:1px;width:56px;background:var(--ink)}
-.ttl .k span{background:var(--paper);padding:2px 6px}
-.ttl h2{margin:6px 0 0;font:700 clamp(46px,7.4vw,124px)/.84 var(--fd);font-stretch:75%;letter-spacing:-.02em;text-shadow:0 0 18px var(--paper),0 0 4px var(--paper)}
+.ttl .k span{background:var(--cap);padding:3px 7px 2px;border:2px solid var(--ink);color:var(--ink);font:400 13px/1 var(--fb);letter-spacing:.08em}
+.ttl h2{margin:6px 0 0;font:400 clamp(50px,7.6vw,128px)/.86 var(--fb);letter-spacing:.015em;color:var(--ink);text-shadow:4px 4px 0 var(--or),-2px -2px 0 var(--paper),2px -2px 0 var(--paper),-2px 2px 0 var(--paper),2px 2px 0 var(--paper)}
 .ttl h2 .wd{display:inline-block;white-space:nowrap}
 .ttl h2 .wd span{display:inline-block;animation:stamp .55s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--i)*28ms)}
 @keyframes stamp{from{opacity:0;transform:translateY(.35em) scaleY(1.3)}}
@@ -71,33 +72,33 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 /* the count that lands when a moment is pressed */
 .count{right:calc(var(--sr) + 28px);bottom:calc(var(--sb) + 168px);text-align:right;opacity:0;transition:opacity .4s}
 .count.on{opacity:1}
-.count b{display:block;font:800 clamp(44px,6vw,92px)/.9 var(--fc);color:var(--or);text-shadow:0 0 14px var(--paper)}
-.count span{background:var(--paper);padding:2px 6px}
+.count b{display:block;font:400 clamp(52px,6.4vw,104px)/.9 var(--fb);letter-spacing:.02em;color:var(--or);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink)}
+.count span{background:var(--cap);padding:3px 7px;border:2px solid var(--ink);color:var(--ink);font:700 12px/1.2 var(--fl);text-transform:uppercase}
 /* hold to make the moment happen */
 .hold{right:calc(var(--sr) + 30px);bottom:calc(var(--sb) + 30px);pointer-events:auto;display:grid;justify-items:center;gap:8px;transition:opacity .4s}
 .hold.off{opacity:0;pointer-events:none}
-.hold button{position:relative;width:86px;height:86px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);cursor:pointer;display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;padding:0;color:var(--ink)}
+.hold button{position:relative;width:88px;height:88px;border-radius:50%;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--paper);cursor:pointer;display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;padding:0;color:var(--ink)}
 .hold button svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg)}
 .hold button circle{fill:none;stroke:var(--or);stroke-width:5;stroke-dasharray:289;stroke-dashoffset:289}
-.hold button b{font:500 11px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase}
+.hold button b{font:400 20px/1 var(--fb);letter-spacing:.06em}
 .hold button.done{background:var(--or);border-color:var(--ink)}
-.hold .lab{background:var(--paper);padding:3px 7px;border:1px solid var(--ink);color:var(--ink)}
+.hold .lab{background:var(--cap);padding:4px 8px;border:2px solid var(--ink);font:700 12px/1.2 var(--fl);color:var(--ink)}
 /* a speech balloon pinned to whoever is speaking */
-.bub{position:fixed;left:0;top:0;z-index:3;pointer-events:none;max-width:min(290px,60vw);background:#fff;color:#0D0F12;border:1.5px solid #0D0F12;border-radius:18px;padding:9px 13px;font:500 15px/1.35 var(--fd);transition:opacity .3s;will-change:transform}
-.bub::after{content:'';position:absolute;left:22px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:1.5px solid #0D0F12;border-bottom:1.5px solid #0D0F12;transform:skewX(28deg) rotate(45deg)}
-.bub b{display:block;font:500 10px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--dor);margin-bottom:4px}
+.bub{position:fixed;left:0;top:0;z-index:3;pointer-events:none;max-width:min(300px,62vw);background:#fff;color:#0D0F12;border:2.5px solid #0D0F12;border-radius:50% / 42%;padding:16px 22px;text-align:center;font:700 14.5px/1.3 'Comic Neue',sans-serif;text-transform:uppercase;transition:opacity .3s;will-change:transform}
+.bub::after{content:'';position:absolute;left:34px;bottom:-12px;width:18px;height:18px;background:#fff;border-right:2.5px solid #0D0F12;border-bottom:2.5px solid #0D0F12;transform:skewX(28deg) rotate(45deg)}
+.bub b{display:block;font:400 12px/1 var(--fb);letter-spacing:.1em;color:#C93400;margin-bottom:4px}
 /* the rail of plates */
 .rail{right:calc(var(--sr) + 24px);top:50%;transform:translateY(-50%);display:grid;gap:4px;pointer-events:auto}
-.rail button{font:500 11px/1 var(--fm);width:34px;height:28px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--graphite);padding:0}
+.rail button{font:400 15px/1 var(--fb);letter-spacing:.04em;width:34px;height:28px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--graphite);padding:0}
 .rail button:hover{border-color:var(--ink)}
 .rail button[aria-current=true]{background:var(--ink);color:var(--paper)}
 .rail button.dn::after{content:'';display:inline-block;width:5px;height:5px;background:var(--or);margin-left:3px;vertical-align:middle}
 /* the end: the brief */
-.end{left:calc(var(--sl) + 40px);top:50%;transform:translate(0,-50%);width:min(560px,calc(100vw - 48px));background:var(--paper);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:22px 22px 20px;pointer-events:auto;transition:opacity .5s,transform .6s cubic-bezier(.2,0,0,1)}
+.end{border-width:3px!important;box-shadow:8px 8px 0 var(--ink)!important;left:calc(var(--sl) + 40px);top:50%;transform:translate(0,-50%);width:min(560px,calc(100vw - 48px));background:var(--paper);border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:22px 22px 20px;pointer-events:auto;transition:opacity .5s,transform .6s cubic-bezier(.2,0,0,1)}
 .end.off{opacity:0;transform:translate(0,-44%);pointer-events:none}
 @media (max-width:760px){.end{left:50%;top:auto;bottom:calc(var(--sb) + 24px);transform:translate(-50%,0)}.end.off{transform:translate(-50%,6%)}}
-.end h3{margin:6px 0 10px;font:700 clamp(40px,5vw,64px)/.88 var(--fd);font-stretch:75%;letter-spacing:-.01em}
-.end p{margin:0 0 14px;font:400 19px/1.4 var(--fs);font-style:italic}
+.end h3{margin:6px 0 10px;font:400 clamp(44px,5vw,70px)/.9 var(--fb);letter-spacing:.02em;text-shadow:3px 3px 0 var(--or)}
+.end p{margin:0 0 14px;font:700 16px/1.4 var(--fl);text-transform:uppercase}
 .end .acts{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:500 12px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 .btn.pri{background:var(--or)}
@@ -110,8 +111,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 @media (max-width:760px){
 .brand span{display:none}
 .cap{top:calc(var(--st) + 70px);left:calc(var(--sl) + 22px);width:calc(100vw - 44px - var(--sl) - var(--sr));padding:10px 12px}
-.cap p{font-size:16px}
-.ttl{left:calc(var(--sl) + 22px);bottom:calc(var(--sb) + 132px);max-width:calc(100vw - 44px)}
+.cap p{font-size:12.5px;line-height:1.35}
+.cap{padding:9px 11px 10px}
+.ttl{left:calc(var(--sl) + 22px);bottom:calc(var(--sb) + 160px);max-width:calc(100vw - 44px)}
 .ttl h2{font-size:clamp(38px,11vw,64px)}
 .ttl .k i,.ttl #tW{display:none}
 .hold{right:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 22px)}
@@ -124,10 +126,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
 </style>
-<canvas id="cv" aria-label="An engraved scene from the current plate"></canvas>
+<canvas id="cv" aria-label="A comic panel from the current page"></canvas>
 <div id="track"></div>
 <div class="plate" aria-hidden="true"></div>
-<div class="ui brand"><b>Rajat<i></i></b><span class="lab">A novel in nine plates</span></div>
+<div class="ui brand"><b>Rajat<i></i></b><span class="lab">A comic in nine pages</span></div>
 <div class="ui styles" id="styles" role="radiogroup" aria-label="Print style"></div>
 <div class="ui tools"><button class="tb" id="bStyle" title="Change the print style">Style</button><button class="tb" id="bRead" aria-pressed="false" title="Read the narration aloud in a Claude voice">Read aloud</button><button class="tb" id="bSnd" aria-pressed="false">Sound</button></div>
 <div class="ui cap off" id="cap" aria-live="polite"><span class="lab" id="capK"></span><div id="capT"></div></div>
@@ -135,9 +137,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 <div class="ui count" id="count"><b id="cN"></b><span class="lab" id="cL"></span></div>
 <div class="ui hold off" id="hold"><button id="hBtn" aria-label="Hold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg><b>Hold</b></button><span class="lab" id="hL"></span></div>
 <nav class="ui rail" id="rail" aria-label="Plates"></nav>
-<div class="ui end off" id="end" role="dialog" aria-labelledby="endT"><span class="lab">Plate VIII · the end of the book</span><h3 id="endT">The sheet is still open</h3><p>Ten years of lines, from a support queue to an architect's desk. What is slowing your business down? That is where the next plate goes.</p><div class="acts"><a class="btn pri" href="https://www.rajatkumarr.com/contact" target="_blank" rel="noopener">Send a brief</a><a class="btn" href="https://www.rajatkumarr.com/projects" target="_blank" rel="noopener">The work</a><button class="btn" id="bAgain">Read again</button></div><p class="mail" id="mail"></p></div>
-<p class="ui hint" id="hint">Scroll to turn the plates · keys 1–5 change the print</p>
-<div class="boot" id="boot"><b>Inking the plates…</b></div>
+<div class="ui end off" id="end" role="dialog" aria-labelledby="endT"><span class="lab">Page VIII · the end</span><h3 id="endT">The sheet is still open</h3><p>Ten years of lines, from a support queue to an architect's desk. What is slowing your business down? That is where the next plate goes.</p><div class="acts"><a class="btn pri" href="https://www.rajatkumarr.com/contact" target="_blank" rel="noopener">Send a brief</a><a class="btn" href="https://www.rajatkumarr.com/projects" target="_blank" rel="noopener">The work</a><button class="btn" id="bAgain">Read again</button></div><p class="mail" id="mail"></p></div>
+<p class="ui hint" id="hint">Scroll to turn the pages · keys 1–3 change the colouring</p>
+<div class="boot" id="boot"><b>Inking the pages…</b></div>
+<div class="sfx" id="sfx" aria-hidden="true"></div>
 <script type="module">
 import * as THREE from 'three';
 THREE.ColorManagement.enabled=false;
@@ -171,39 +174,28 @@ float lineAt(float c,float w){float fw=max(fwidth(c),1e-4);float g=abs(fract(c)-
 float hatch(vec2 p,float ang,float w,float sp){if(w<=.002)return 0.;vec2 d=vec2(cos(ang),sin(ang));float c=dot(p,d)+sin(dot(p,vec2(-d.y,d.x))*1.7)*.012;
   float wpp=max(fwidth(c),1e-6);float lv=log2(1./(sp*wpp));float l0=floor(lv),fr=lv-l0;
   return mix(lineAt(c*exp2(l0),w),lineAt(c*exp2(l0+1.),w),smoothstep(.15,.85,fr));}
-// one surface, printed in the chosen style. D is how dark the light leaves it (0 lit, 1 black)
-vec3 shade(vec3 paper,vec3 inkc,vec3 mid,float D,vec3 wp,vec3 n,float vd){
-  vec3 an=abs(n);vec2 p;float a0;
-  if(an.y>an.x&&an.y>an.z){p=wp.xz;a0=.35;}else if(an.x>an.z){p=wp.zy;a0=1.15;}else{p=wp.xy;a0=-.55;}
-  float far=smoothstep(22.,90.,vd);
-  if(uStyle<.5){ // engraving: a solid tone underneath, fine hatching on top
-    vec3 fill=mix(paper,mix(paper,inkc,.58),smoothstep(.04,1.,D));
-    float Dh=D*mix(1.,.65,far);
-    float a=max(hatch(p,a0,clamp(Dh*.9,0.,.55),uSpace),max(hatch(p,a0+1.05,clamp((Dh-.45)*1.3,0.,.5),uSpace),hatch(p,a0-1.05,clamp((Dh-.75)*2.,0.,.55),uSpace)));
-    return mix(fill,inkc,a*.9);}
-  if(uStyle<1.5){ // woodcut: lit wood stays paper, shadow is solid black carved with white gouges
-    float sp=uSpace*1.6;
-    if(D>.52){float w=clamp((.98-D)*1.05,0.,.48);return mix(inkc,paper,hatch(p,a0+.5,w,sp));}
-    float w=clamp((D-.3)*2.,0.,.44);return mix(paper,inkc,hatch(p,a0,w,sp));}
-  if(uStyle<2.5){ // risograph: flat paper, blue halftone in the mid tones, deep ink in the shadows
-    vec2 q=mat2(.966,-.259,.259,.966)*gl_FragCoord.xy/(uSpace*1.15);vec2 f=fract(q)-.5;float r=sqrt(clamp((D-.16)*1.25,0.,1.))*.74;
-    float dt=1.-smoothstep(r-.07,r+.07,length(f));vec3 c=mix(paper,mid,dt);
-    vec2 q2=mat2(.707,-.707,.707,.707)*gl_FragCoord.xy/(uSpace*1.15);vec2 f2=fract(q2)-.5;float r2=sqrt(clamp((D-.62)*2.6,0.,1.))*.7;
-    return mix(c,inkc,1.-smoothstep(r2-.07,r2+.07,length(f2)));}
-  if(uStyle<3.5){ // ink and wash: soft washes in steps, bleeding at their edges
-    float nz=vn(p*.7)*.75+vn(p*2.6)*.25;float t=D+(nz-.5)*.08;
-    float s1=smoothstep(.22,.3,t),s2=smoothstep(.5,.58,t),s3=smoothstep(.8,.86,t);
-    vec3 c=mix(paper,mix(paper,mid,.32),s1);c=mix(c,mix(paper,mid,.62),s2);c=mix(c,inkc,s3*.82);
-    float gran=vn(gl_FragCoord.xy/2.2);return c*(1.-.03*gran*(s1+s2));}
-  // scratchboard: black board, light scratched out of it
-  float L=1.-D;
-  float a=max(hatch(p,a0,clamp(L*.85,0.,.62),uSpace),hatch(p,a0+1.05,clamp((L-.55)*1.6,0.,.55),uSpace));
-  return mix(paper,inkc,a);}
+// comic printing: flat colour in hard bands, Ben-Day dots in the half-tones, spotted solid blacks
+float ben(float D,float sc,float ang){vec2 q=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*gl_FragCoord.xy/(uSpace*sc);vec2 f=fract(q)-.5;float r=sqrt(clamp(D,0.,1.))*.72;return 1.-smoothstep(r-.09,r+.09,length(f));}
+vec3 shade(vec3 paper,vec3 inkc,vec3 mid,vec3 base,float tone,float D,vec3 wp,vec3 n,float vd){
+  vec3 an=abs(n);vec2 p=an.y>an.x&&an.y>an.z?wp.xz:an.x>an.z?wp.zy:wp.xy;
+  float nz=vn(p*.6)*.7+vn(p*2.2)*.3;float t=D+(nz-.5)*.012;
+  float e1=smoothstep(.36,.39,t),e2=smoothstep(.63,.66,t),e3=smoothstep(.85,.875,t);
+  if(uStyle<.5){ // ink-wash comic: paper and blue-grey washes, dots in the first shade, ink for the deepest
+    vec3 lit=mix(paper,mix(paper,mid,.5),tone*.55);
+    vec3 s1=mix(lit,mix(paper,mid,.62),.55);vec3 s2=mix(paper,mid,.9);
+    vec3 c=mix(lit,s1,e1);c=mix(c,mix(s1,mid,.55),e1*(1.-e2)*ben(.42,1.25,.8)*.8);c=mix(c,s2,e2);c=mix(c,inkc,e3);
+    return c;}
+  if(uStyle<1.5){ // full colour: the object's own colour, a cooler shade with dots, then black
+    vec3 lit=base;vec3 s1=base*vec3(.8,.84,.95);vec3 s2=base*vec3(.5,.54,.72);
+    vec3 c=mix(lit,s1,e1);c=mix(c,s2,e1*(1.-e2)*ben(.5,1.2,.8)*.9);c=mix(c,s2,e2);c=mix(c,inkc,e3);
+    c=mix(c,s1,(1.-e1)*ben(clamp((t-.22)*2.2,0.,.5),1.2,.8)*.6);return c;}
+  // noir: paper or black, a narrow dotted edge between
+  float k=smoothstep(.5,.53,t);vec3 c=mix(paper,inkc,k);c=mix(c,inkc,(1.-k)*ben(clamp((t-.3)*2.4,0.,.6),1.15,.8));return c;}
 `;
 const uPaper={value:PAPER.clone()},uInk={value:INK.clone()},uOr={value:ORANGE.clone()},uSpace={value:5},uStyle={value:0},uMid={value:new THREE.Color('#2448FF')};
 function etchMat(o={}){
   const m=new THREE.MeshLambertMaterial({color:0xffffff,side:o.side||THREE.FrontSide});
-  m.userData.u={uTone:{value:o.tone??0},uSpot:{value:o.spot?1:0},uGlow:{value:o.glow?1:0},uFlat:{value:o.flat?1:0}};
+  m.userData.u={uTone:{value:o.tone??0},uSpot:{value:o.spot?1:0},uGlow:{value:o.glow?1:0},uFlat:{value:o.flat?1:0},uBase:{value:new THREE.Color(o.base||'#E9DFC9')}};
   m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,m.userData.u,{uPaper,uInk,uOr,uSpace,uStyle,uMid});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;varying float vVD;')
       .replace('#include <project_vertex>',`#include <project_vertex>
@@ -212,7 +204,7 @@ function etchMat(o={}){
           wp4=instanceMatrix*wp4;wn=mat3(instanceMatrix)*wn;
         #endif
         vWP=(modelMatrix*wp4).xyz;vWN=normalize(mat3(modelMatrix)*wn);vVD=-mvPosition.z;`);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;varying float vVD;uniform float uTone,uSpot,uGlow,uFlat;uniform vec3 uPaper,uInk,uOr;\n'+ETCH_GLSL)
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;varying float vVD;uniform float uTone,uSpot,uGlow,uFlat;uniform vec3 uPaper,uInk,uOr,uBase;\n'+ETCH_GLSL)
       .replace('#include <dithering_fragment>',`
         float L=dot(outgoingLight,vec3(.2126,.7152,.0722));float v=clamp(L/1.05,0.,1.);
         float glow=uGlow;
@@ -224,15 +216,14 @@ function etchMat(o={}){
         bool scratch=uStyle>3.5;
         if(uFlat>.5){ // people are solid: ink, with a little light on their lit side
           vec3 fc=mix(uInk,uPaper,uTone<.9?.38:0.);c=mix(fc,mix(fc,uPaper,.3),smoothstep(.72,1.,v));
-        }else if(uSpot>.5){
-          vec3 dk=mix(uOr,vec3(.25,.04,0.),.72);
-          c=scratch?shade(dk*.5,uOr,mix(uOr,dk,.5),D,vWP,normalize(vWN),vVD):shade(uOr,dk,mix(uOr,dk,.55),D*.85,vWP,normalize(vWN),vVD);
-        }else c=shade(uPaper,uInk,uMid,D,vWP,normalize(vWN),vVD);
+        }else if(uSpot>.5){ // the spot colour: flat orange, a darker band, black in deep shadow
+          vec3 dk=mix(uOr,vec3(.3,.05,0.),.55);c=mix(uOr,dk,smoothstep(.5,.53,D));c=mix(c,uInk,smoothstep(.88,.9,D));
+        }else c=shade(uPaper,uInk,uMid,uBase,uTone,D,vWP,normalize(vWN),vVD);
         c=mix(c,mix(uOr,vec3(1.,.62,.42),.18),glow);
         gl_FragColor=vec4(c,1.);`);
   };
   m.customProgramCacheKey=()=>'etch';return m}
-const M={fig:etchMat({tone:.95,flat:1}),figD:etchMat({tone:.6,flat:1}),paper:etchMat({tone:0}),light:etchMat({tone:.18}),grey:etchMat({tone:.42}),dark:etchMat({tone:.7}),ink:etchMat({tone:.95}),or:etchMat({spot:1}),glow:etchMat({glow:1}),ground:etchMat({tone:.06})};
+const M={fig:etchMat({tone:.95,flat:1}),figD:etchMat({tone:.6,flat:1}),paper:etchMat({tone:0,base:'#F1E4C8'}),light:etchMat({tone:.18,base:'#C6D4E2'}),grey:etchMat({tone:.42,base:'#8AA0BC'}),dark:etchMat({tone:.7,base:'#4D5C79'}),ink:etchMat({tone:.95,base:'#262B3A'}),or:etchMat({spot:1}),glow:etchMat({glow:1}),ground:etchMat({tone:.06,base:'#E2D3B2'})};
 M.inkM=M.ink;
 
 /* normals and depth, for the ink contour */
@@ -260,38 +251,42 @@ const COMP=new THREE.ShaderMaterial({uniforms:{uStyle,uMid,tCol:{value:null},tND
   void main(){vec2 px=gl_FragCoord.xy;
     // panels: which one owns this pixel, and is it the paper gutter around one?
     int top=-1;for(int i=0;i<3;i++){if(i>=uN)break;if(inR(px,uRects[i],0.))top=i;}
-    for(int i=1;i<3;i++){if(i>=uN)break;if(i>top&&inR(px,uRects[i],7.*uPx)){gl_FragColor=vec4(uPaper,1.);return;}}
+    for(int i=1;i<3;i++){if(i>=uN)break;if(i>top&&inR(px,uRects[i],9.*uPx)){gl_FragColor=vec4(uPaper,1.);return;}}
     if(top<0){gl_FragColor=vec4(uPaper,1.);return;}
     vec4 nd=texture2D(tND,vUv);vec3 col=texture2D(tCol,vUv).rgb;
     if(nd.a>.997){ // the sky: engraved horizontal rules, darker toward the top, and the sun if this plate has one
       float y=px.y/uPx;float t=clamp((vUv.y-.35)/.65,0.,1.);float D=uSky*(.08+t*.75);
-      if(uStyle<.5||uStyle>3.5){float sc=uStyle>3.5?5.2:4.2;float Dd=uStyle>3.5?(1.-D)*.42:D;
-        float c=y/sc+sin(px.x/uPx*.012+y*.03)*.12;float fw=fwidth(c);float w=clamp(Dd,0.,.85);float g=abs(fract(c)-.5);
-        float a=1.-smoothstep(w*.5-fw,w*.5+fw,g);col=mix(uPaper,uInk,a*.9);}
-      else if(uStyle<1.5){float c=y/8.+sin(px.x/uPx*.008+y*.02)*.25;float fw=fwidth(c);float w=clamp(D*.9-.05,0.,.7);float g=abs(fract(c)-.5);col=mix(uPaper,uInk,1.-smoothstep(w*.5-fw,w*.5+fw,g));}
-      else if(uStyle<2.5){vec2 q=mat2(.966,-.259,.259,.966)*px/(uPx*5.8);vec2 f=fract(q)-.5;float r=sqrt(clamp((D-.12)*.8,0.,1.))*.7;col=mix(uPaper,uMid,1.-smoothstep(r-.07,r+.07,length(f)));}
-      else{float nz=vnoise(px/(uPx*90.))*.6+vnoise(px/(uPx*23.))*.4;col=mix(uPaper,mix(uPaper,uMid,.45),smoothstep(.15,.85,t+(nz-.5)*.5)*uSky);}
-      if(uSun.z>0.){float r=length((px-uSun.xy*uRes)/uPx);float s=1.-smoothstep(uSun.z-1.,uSun.z+1.,r);col=mix(col,uOr,s);
+      vec2 q=mat2(.966,-.259,.259,.966)*px/(uPx*6.);vec2 f=fract(q)-.5;
+      if(uStyle<.5){float nz=vnoise(px/(uPx*110.))*.6+vnoise(px/(uPx*28.))*.4;float w=smoothstep(.1,.9,t+(nz-.5)*.35)*uSky;
+        col=mix(uPaper,mix(uPaper,uMid,.5),smoothstep(.3,.33,w));col=mix(col,mix(uPaper,uMid,.78),smoothstep(.62,.65,w));
+        float r=sqrt(clamp((.36-abs(w-.3))*1.1,0.,.5))*.7;col=mix(col,mix(uPaper,uMid,.5),(1.-smoothstep(r-.08,r+.08,length(f)))*.6);}
+      else if(uStyle<1.5){vec3 hi=vec3(.94,.88,.74),mi=vec3(.62,.77,.9),lo=vec3(.38,.56,.8);float w=t*(.55+uSky*.6);
+        col=mix(hi,mi,smoothstep(.25,.27,w));col=mix(col,lo,smoothstep(.55,.57,w));float r=sqrt(clamp(.25-abs(w-.26)*1.4,0.,.4))*.8;col=mix(col,mi,(1.-smoothstep(r-.08,r+.08,length(f))));}
+      else{float w=t*(.5+uSky*.7);col=mix(uPaper,uInk,smoothstep(.55,.57,w));float r=sqrt(clamp((w-.2)*1.3,0.,.7))*.72;col=mix(col,uInk,(1.-smoothstep(.55,.57,w))*(1.-smoothstep(r-.08,r+.08,length(f))));}
+      if(uSun.z>0.){float r=length((px-uSun.xy*uRes)/uPx);float s=1.-smoothstep(uSun.z-1.,uSun.z+1.,r);col=mix(col,uOr,s);col=mix(col,uInk,1.-smoothstep(1.,2.2,abs(r-uSun.z-.6)));
         float ring=abs(fract(r/7.)-.5);col=mix(col,uPaper,(1.-s)*smoothstep(uSun.z*2.6,uSun.z,r)*(1.-smoothstep(.1,.22,ring))*.9);}
     }else{ // ink contours from jumps in normal and depth
-      float o=max(1.,uPx*1.1);vec2 tx=o/uRes;float e=0.;
-      for(int k=0;k<4;k++){vec2 d=k==0?vec2(tx.x,0.):k==1?vec2(-tx.x,0.):k==2?vec2(0.,tx.y):vec2(0.,-tx.y);vec4 s=texture2D(tND,vUv+d);
-        float dn=length(s.rgb-nd.rgb);float dd=abs(s.a-nd.a)/max(nd.a,.002);e=max(e,max(smoothstep(.22,.5,dn),smoothstep(.035,.09,dd)));}
-      e*=.82+.18*vnoise(px/(5.*uPx));col=mix(col,uInk,e);}
+      float wob=.75+.5*vnoise(px/(14.*uPx));float e=0.;
+      for(int r=1;r<=2;r++){float o=uPx*(r==1?1.:2.1)*wob;vec2 tx=o/uRes;
+      for(int k=0;k<8;k++){float a=float(k)*.785;vec2 d=vec2(cos(a),sin(a))*tx;vec4 s=texture2D(tND,vUv+d);
+        float dn=length(s.rgb-nd.rgb);float dd=abs(s.a-nd.a)/max(nd.a,.002);e=max(e,max(smoothstep(.2,.45,dn),smoothstep(.03,.08,dd))*(r==1?1.:.9));}}col=mix(col,uInk,e);}
     // panel border rules
-    if(uN>1||uRects[0].z<.999){float ed=edgeD(px,uRects[top]);col=mix(col,uInk,1.-smoothstep(1.2*uPx,2.2*uPx,ed));}
+    if(uN>1||uRects[0].z<.999){float ed=edgeD(px,uRects[top]);col=mix(col,uInk,1.-smoothstep(2.6*uPx,3.6*uPx,ed));}
     // printed on paper: grain and a little fibre
     float gr=vnoise(px/(1.3*uPx))*.5+vnoise(px/(9.*uPx))*.5;col*=1.-(gr-.5)*.05;
     gl_FragColor=vec4(col,1.);}`});
-const WIPE=new THREE.ShaderMaterial({uniforms:{tLive:{value:null},tFrz:{value:null},uK:{value:0},uShape:{value:0},uRes:{value:new THREE.Vector2(1,1)},uPx:{value:1},uPaper,uInk},vertexShader:VS,
-  fragmentShader:`varying vec2 vUv;uniform sampler2D tLive,tFrz;uniform float uK,uShape,uPx;uniform vec2 uRes;uniform vec3 uPaper,uInk;
+const WIPE=new THREE.ShaderMaterial({uniforms:{uFocus:{value:0},uBurst:{value:0},uBC:{value:new THREE.Vector2(.5,.5)},tLive:{value:null},tFrz:{value:null},uK:{value:0},uShape:{value:0},uRes:{value:new THREE.Vector2(1,1)},uPx:{value:1},uPaper,uInk},vertexShader:VS,
+  fragmentShader:`varying vec2 vUv;uniform sampler2D tLive,tFrz;uniform float uK,uShape,uPx,uFocus,uBurst;uniform vec2 uRes,uBC;uniform vec3 uPaper,uInk;
+  float h1(float x){return fract(sin(x*127.1)*43758.5453);}
+  vec3 lines(vec3 c,vec2 uv){float s=max(uFocus*.85,uBurst);if(s<.01)return c;vec2 d=(uv-uBC)*vec2(uRes.x/uRes.y,1.);float a=atan(d.y,d.x);float r=length(d);float n=220.;float id=floor((a+3.1416)/6.2832*n);float fa=fract((a+3.1416)/6.2832*n);
+    float on=step(.5,h1(id));float w=.15+.35*h1(id+7.);float rin=mix(.95,.28,s)+h1(id+3.)*.16;float ln=on*(1.-smoothstep(w,w+.12,abs(fa-.5)*2.))*smoothstep(rin,rin+.08,r);return mix(c,uInk,ln*clamp(s*1.2,0.,1.));}
   void main(){vec2 px=gl_FragCoord.xy,uv=vUv;float asp=uRes.x/uRes.y;float d;
     if(uShape<.5){d=(uv.x*asp*.8+(1.-uv.y)*.55)/(asp*.8+.55)-(uK*1.24-.12);}                 // a slanted panel edge
     else if(uShape<1.5){float st=floor(uv.y*5.)/5.;d=uv.x-(uK*1.5-.35)-st*.18;}                // stepped, like a cut-out hero
     else if(uShape<2.5){d=length((uv-.5)*vec2(asp,1.))-uK*asp*.72;}                            // an iris
     else{d=fract(uv.x*5.+uv.y*.4)-(uK*1.35-.18);}                                                // shutters
     float px1=fwidth(d);vec3 live=texture2D(tLive,uv).rgb,frz=texture2D(tFrz,uv).rgb;
-    if(uK<=0.){gl_FragColor=vec4(frz,1.);return;} if(uK>=1.){gl_FragColor=vec4(live,1.);return;}
+    if(uK<=0.){gl_FragColor=vec4(lines(frz,uv),1.);return;} if(uK>=1.){gl_FragColor=vec4(lines(live,uv),1.);return;}
     float g=d/px1/uPx; // distance to the cut, in css px (negative: inside the new panel)
     vec3 c=g<0.?live:frz;
     c=mix(c,uPaper,1.-smoothstep(5.,6.5,abs(g+3.)));c=mix(c,uInk,1.-smoothstep(1.,2.,abs(g+6.5)));c=mix(c,uInk,1.-smoothstep(.6,1.4,abs(g)));
@@ -375,7 +370,7 @@ const PL=[];let PX=0;
 function plate(o){const g=new THREE.Group();g.position.set(PX,0,0);PX+=600;g.visible=false;scene.add(g);o.g=g;o.e=0;o.done=false;o.st={};o.build(g,o);PL.push(o);return o}
 const P=(x,y,z)=>[x,y,z];
 const STORY={
-  cover:["Every system I have built started on a blank sheet.","These are the plates from ten years of them. Turn them slowly."],
+  cover:["Every system I have built started on a blank sheet.","This is the comic of ten years of them. Turn the pages slowly."],
   line:["My first job in this field was the phone: AT&T line-one support, through TEKsystems for HPE.","A network goes down, someone is waiting, and the fix has to come before they give up on you."],
   cores:["At the Supercomputer Education and Research Centre, IISc, I looked after SahasraT: at the time, India's fastest supercomputer.","Nothing is a small problem once it is multiplied by thirty-three thousand."],
   gate:["Lead engineer for quality at HCL Technologies, working with Palo Alto Networks.","Security software gets no second chance, so nothing shipped until it had been tried every way it could fail."],
@@ -398,9 +393,9 @@ plate({id:'cover',n:'',k:'A walk through ten years of work',t:'Rajat',when:'2017
     const r=seeded(5);for(let i=0;i<26;i++){const x=-40+r()*90,z=-20-r()*60,w=2+r()*5,h=1+r()*7;if(Math.abs(x-24)<10&&z<-30)continue;box(g,w,h,w*(.6+r()*.8),x,0,z,r()<.3?M.dark:M.light,[0,r()*3,0])}}
 });
 /* PLATE I · The First Line: a desk, a ringing phone, telephone poles to the horizon */
-plate({id:'line',n:'I',k:'Plate I · 2017 – 2019',t:'The First Line',when:'Network Support Engineer · TEKsystems for HPE',sky:.5,wipe:0,sunDir:P(-.6,.85,.75),sunSize:16,story:STORY.line,
+plate({id:'line',n:'I',k:'Page I · 2017 – 2019',t:'The First Line',when:'Network Support Engineer · TEKsystems for HPE',sky:.5,wipe:0,sunDir:P(-.6,.85,.75),sunSize:16,story:STORY.line,
   hold:'Hold to answer the phone',count:['2','years on the first line'],
-  cams:(asp)=>[{r:[0,0,1,1],pos:P(3.5,1.8,3.4),look:P(-1.3,1.05,-2.6),fov:42},{r:asp>1?[.64,.5,.31,.38]:[.46,.36,.5,.22],pos:P(-1.25,1.3,.5),look:P(-.4,.92,-.06),fov:38}],
+  cams:(asp)=>[{r:[0,0,1,1],pos:asp>.8?P(3.5,1.8,3.4):P(2.4,2.1,4.6),look:asp>.8?P(-1.3,1.05,-2.6):P(-.5,.95,-.6),fov:42},{r:asp>1?[.64,.5,.31,.38]:[.44,.55,.52,.17],pos:P(-1.25,1.3,.5),look:P(-.4,.92,-.06),fov:38}],
   build(g,o){ground(g);box(g,1.8,.07,.9,0,.8,0,M.light);for(const [x,z] of[[-.82,-.38],[.82,-.38],[-.82,.38],[.82,.38]])box(g,.07,.8,.07,x,0,z,M.dark);
     box(g,.55,.06,.55,0,.46,.8,M.grey);box(g,.55,.62,.06,0,.5,1.05,M.grey);for(const [x,z] of[[-.24,.56],[.24,.56],[-.24,1.03],[.24,1.03]])box(g,.05,.46,.05,x,0,z,M.dark);
     o.phone=new THREE.Group();o.phone.position.set(-.42,.87,-.06);g.add(o.phone);box(o.phone,.32,.09,.22,0,0,0,M.or);o.hand=box(o.phone,.36,.07,.09,0,.09,0,M.or);
@@ -410,14 +405,14 @@ plate({id:'line',n:'I',k:'Plate I · 2017 – 2019',t:'The First Line',when:'Net
     // poles marching to the horizon, wires between them
     o.wires=[];const pts=[];for(let i=0;i<13;i++){const t=i/12;const x=lerp(-2.6,-34,Math.pow(t,1.2)),z=lerp(-2.4,-70,t);pts.push([x,z]);cyl(g,.1,.14,6.6,x,0,z,M.light,10);box(g,1.7,.12,.12,x,6.1,z,M.light,[0,.42,0])}
     for(let i=0;i<12;i++)for(const off of[-.7,0,.7]){const [x0,z0]=pts[i],[x1,z1]=pts[i+1];const c=Math.cos(.42),s=-Math.sin(.42);const P0=V3(x0+c*off,6.16,z0+s*off),P1=V3(x1+c*off,6.16,z1+s*off);const mid=P0.clone().lerp(P1,.5);mid.y-=.55;o.wires.push({m:tube(g,[P0,mid,P1],.025,M.ink),i})}
-    o.bubble={F:()=>o.phone,lines:[['The phone','Ring… ring…']],after:[['A caller','Hello? The network is down again, and the store opens in an hour.'],['You','Okay. Read me the lights on the router, from the left.']]}},
+    o.sfx=['CLICK!',()=>o.phone,0];o.bubble={F:()=>o.phone,lines:[['The phone','Ring… ring…']],after:[['A caller','Hello? The network is down again, and the store opens in an hour.'],['You','Okay. Read me the lights on the router, from the left.']]}},
   update(o,dt,t){if(!o.done){o.phone.rotation.z=Math.sin(t*40)*.05*(Math.sin(t*2)>0?1:0);o.hand.position.y=.09}else{o.phone.rotation.z=0;o.hand.position.y=-2;o.hero.act='phone'}
     for(const w of o.wires)w.m.material=o.e*12.4>w.i?M.glow:M.ink}
 });
 /* PLATE II · The Hall of 33,000 Cores */
-plate({id:'cores',n:'II',k:'Plate II · 2019 – 2021',t:'The Hall of 33,000 Cores',when:'System Engineer · SERC, IISc',sky:.35,wipe:1,sunDir:P(.35,1,.55),sunSize:26,story:STORY.cores,
+plate({id:'cores',n:'II',k:'Page II · 2019 – 2021',t:'The Hall of 33,000 Cores',when:'System Engineer · SERC, IISc',sky:.35,wipe:1,sunDir:P(.35,1,.55),sunSize:26,story:STORY.cores,
   hold:'Hold to throw the main switch',count:['33,000','cores in SahasraT'],
-  cams:()=>[{r:[0,0,1,1],pos:P(.35,1.6,6.2),look:P(-.1,1.35,-22),fov:44}],
+  cams:(asp)=>[{r:[0,0,1,1],pos:P(.35,1.6,6.2),look:P(-.1,1.35,-22),fov:44},{r:asp>1?[.64,.5,.31,.36]:[.44,.55,.52,.17],pos:P(-2.4,1.75,4.4),look:P(-1.05,1.25,2.55),fov:38}],
   build(g,o){ground(g);o.leds=[];
     for(let i=0;i<16;i++){const z=-i*2.3;for(const s of[-1,1]){const x=s*2.4;box(g,1.15,2.45,1.7,x,0,z,M.light);box(g,.06,2.05,1.45,x-s*.6,.2,z,M.dark);for(const y of[.75,1.25,1.75])o.leds.push({m:box(g,.05,.05,1.3,x-s*.65,y,z,M.ink),i})}}
     for(let i=0;i<9;i++)box(g,6.2,.26,.3,0,3.25,-i*4.4,M.paper);for(const x of[-1.25,1.25])box(g,.18,.18,38,x,3.1,-17,M.paper);
@@ -425,22 +420,22 @@ plate({id:'cores',n:'II',k:'Plate II · 2019 – 2021',t:'The Hall of 33,000 Cor
     box(g,6.4,4.2,.3,0,0,-37,M.grey);
     box(g,.62,1.45,.42,-1.15,0,2.4,M.grey);o.lever=new THREE.Group();o.lever.position.set(-1.15,1.2,2.62);g.add(o.lever);cyl(o.lever,.035,.035,.45,0,0,0,M.or,8);
     o.hero=fig(g,-.55,2.95,Math.PI-.5,null,{scarf:1});o.npc=fig(g,1.35,1.6,-2.4,'watch');
-    o.bubble={F:()=>headOf(o.npc),lines:[['A researcher','My simulation has been waiting in the queue since Monday.']],after:[['A researcher','There it goes. Every rack, at once.']]}},
+    o.sfx=['KA-CHUNK!',()=>o.lever,0];o.bubble={F:()=>headOf(o.npc),lines:[['A researcher','My simulation has been waiting in the queue since Monday.']],after:[['A researcher','There it goes. Every rack, at once.']]}},
   update(o,dt,t){o.lever.rotation.x=o.done?-1.1:0;o.hero.act=o.done&&o.e<.3?'reach':null;for(const l of o.leds)l.m.material=o.e*17>l.i?((l.i+Math.floor(t*6))%7?M.glow:M.or):M.ink}
 });
 /* PLATE III · The Gatehouse */
-plate({id:'gate',n:'III',k:'Plate III · 2021 – 2022',t:'The Gatehouse',when:'Lead Engineer SQA · HCL Technologies',sky:.55,wipe:1,sunDir:P(-1,.48,.32),sunSize:30,story:STORY.gate,
+plate({id:'gate',n:'III',k:'Page III · 2021 – 2022',t:'The Gatehouse',when:'Lead Engineer SQA · HCL Technologies',sky:.55,wipe:1,sunDir:P(-1,.48,.32),sunSize:30,story:STORY.gate,
   hold:'Hold to run the test plan',count:['3/3','gates passed · 0 shortcuts'],
   cams:()=>[{r:[0,0,1,1],pos:P(9.5,3.1,13.5),look:P(-1.2,2.2,-8),fov:40}],
   build(g,o){ground(g);box(g,3.2,.05,64,0,0,-20,M.light);o.keys=[];
     [0,-9,-18].forEach((z,i)=>{for(const x of[-2.1,2.1])box(g,.85,4.3,.85,x,0,z,M.light);box(g,5.2,.85,1.05,0,4.3,z,M.paper);o.keys.push(box(g,.62,.52,.62,0,5.15,z,M.ink));for(const s of[-1,1])box(g,9,1.25,.5,s*7.1,0,z,M.grey)});
     for(let i=0;i<10;i++)box(g,.5,.5,.5,-4+i*.12,0,6-i*2.4,M.grey,[0,i,0]);
     o.hero=fig(g,1.1,3.2,Math.PI-.25,'clip',{scarf:1});o.npc=fig(g,-1.2,1.6,2.6,'watch');
-    o.bubble={F:()=>headOf(o.npc),lines:[['A tester','Nothing passes this gate until it has been tried every way it can fail.']],after:[['A tester','Three gates. Three passes. Let it through.']]}},
+    o.sfx=['PASS! PASS! PASS!',()=>o.keys[1],0];o.bubble={F:()=>headOf(o.npc),lines:[['A tester','Nothing passes this gate until it has been tried every way it can fail.']],after:[['A tester','Three gates. Three passes. Let it through.']]}},
   update(o,dt,t){o.keys.forEach((k,i)=>k.material=o.e*3.3>i+.2?M.glow:M.ink)}
 });
 /* PLATE IV · The Lot House */
-plate({id:'lot',n:'IV',k:'Plate IV · 2022 – 2023',t:'A Team of Six',when:'Senior Developer · Offpriced Canada, Montréal',sky:.5,wipe:2,sunDir:P(-.45,1,.85),sunSize:22,story:STORY.lot,
+plate({id:'lot',n:'IV',k:'Page IV · 2022 – 2023',t:'A Team of Six',when:'Senior Developer · Offpriced Canada, Montréal',sky:.5,wipe:2,sunDir:P(-.45,1,.85),sunSize:22,story:STORY.lot,
   hold:'Hold to call the stand-up',count:['6','developers, one warehouse'],
   cams:()=>[{r:[0,0,1,1],pos:P(8,3.9,9),look:P(-.6,1.3,-1.6),fov:42}],
   build(g,o){ground(g);box(g,24,3,.4,0,0,-8,M.light);box(g,24,1,.4,0,6,-8,M.light);for(let i=0;i<13;i++)box(g,.35,3,.4,-12+i*2,3,-8,M.light);box(g,.4,7,17,-12,0,0,M.light);
@@ -449,39 +444,39 @@ plate({id:'lot',n:'IV',k:'Plate IV · 2022 – 2023',t:'A Team of Six',when:'Sen
     o.team=[];[[-3.2,-1.8],[0,-1.8],[3.2,-1.8],[-3.2,1.4],[0,1.4],[3.2,1.4]].forEach(([x,z])=>{box(g,1.7,.06,.85,x,.76,z,M.paper);for(const [a,b] of[[-.78,-.36],[.78,-.36],[-.78,.36],[.78,.36]])box(g,.05,.76,.05,x+a,0,z+b,M.dark);
       box(g,.75,.48,.05,x,.82,z-.25,M.dark);box(g,.5,.05,.5,x,.45,z+.75,M.grey);o.team.push(fig(g,x,z+.72,Math.PI,'sitType'))});
     o.hero=fig(g,5.6,3.4,-2.25,null,{scarf:1});
-    o.bubble={F:()=>headOf(o.hero),lines:[['You','Six of us, a warehouse full of stock, and the software to move it.']],after:[['The team','Morning. Stand-up in five?']]}},
+    o.sfx=['MORNING!',()=>o.team[4].J.head,0];o.bubble={F:()=>headOf(o.hero),lines:[['You','Six of us, a warehouse full of stock, and the software to move it.']],after:[['The team','Morning. Stand-up in five?']]}},
   update(o,dt,t){o.team.forEach((F,i)=>{F.act=o.done&&o.e<.98?'wave':null});o.hero.act=o.done&&o.e<.98?'wave':null}
 });
 /* PLATE V · The Lab Foundry */
-plate({id:'lab',n:'V',k:'Plate V · 2023 – 2025',t:'The Lab Foundry',when:'Team Lead · Red Education',sky:.45,wipe:3,sunDir:P(.5,1,.7),sunSize:22,story:STORY.lab,
+plate({id:'lab',n:'V',k:'Page V · 2023 – 2025',t:'The Lab Foundry',when:'Team Lead · Red Education',sky:.45,wipe:3,sunDir:P(.5,1,.7),sunSize:22,story:STORY.lab,
   hold:'Hold to run Labbuild 2.0',count:['~90%','faster to build every lab'],
-  cams:()=>[{r:[0,0,1,1],pos:P(-6.5,3.4,7.4),look:P(1,2,-3),fov:42}],
+  cams:(asp)=>[{r:[0,0,1,1],pos:P(-6.5,3.4,7.4),look:P(1,2,-3),fov:42},{r:asp>1?[.64,.5,.31,.36]:[.44,.55,.52,.17],pos:P(2,4.1,-2.3),look:P(2,4.1,-6.2),fov:36}],
   build(g,o){ground(g);box(g,18,6.5,.4,0,0,-6.5,M.light);box(g,.4,6.5,14,-9,0,0,M.light);o.scr=[];
     for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=-4.8+c*3.4,z=-3.6+r*2.8;box(g,2.5,.9,.9,x,0,z,M.paper);o.scr.push(box(g,1,.62,.06,x,.9,z-.26,M.ink));box(g,.5,.04,.25,x+.7,.9,z+.1,M.dark)}
     const cl=new THREE.Group();cl.position.set(2,4.1,-6.2);g.add(cl);const face=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,.18,48),M.paper);face.rotation.x=Math.PI/2;face.castShadow=true;cl.add(face);
     const ring=new THREE.Mesh(new THREE.TorusGeometry(1.38,.08,8,48),M.dark);cl.add(ring);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;const t2=new THREE.Mesh(BX(.06,.22,.04),M.ink);t2.position.set(Math.sin(a)*1.08,Math.cos(a)*1.08-.11,.1);t2.rotation.z=-a;cl.add(t2)}
     o.hH=new THREE.Group();o.hM=new THREE.Group();cl.add(o.hH,o.hM);o.hH.position.z=o.hM.position.z=.13;const hh=new THREE.Mesh(BX(.08,.65,.04),M.ink),hm=new THREE.Mesh(BX(.05,1,.04),M.or);o.hH.add(hh);o.hM.add(hm);o.ang=0;
     o.hero=fig(g,-1.4,-.2,Math.PI,'sitType',{scarf:1});o.npc=fig(g,-6.6,1.2,1.9,'watch');
-    o.bubble={F:()=>headOf(o.npc),lines:[['An instructor','The class starts in ten minutes. Are the labs ready?']],after:[['An instructor','Already? That used to take most of the morning.']]}},
+    o.sfx=['WHIRRR!',()=>o.hH,0];o.bubble={F:()=>headOf(o.npc),lines:[['An instructor','The class starts in ten minutes. Are the labs ready?']],after:[['An instructor','Already? That used to take most of the morning.']]}},
   update(o,dt,t){const sp=o.done?lerp(28,.4,easeOut(o.e)):.25;o.ang+=dt*sp;o.hM.rotation.z=-o.ang;o.hH.rotation.z=-o.ang/12;o.scr.forEach((s,i)=>s.material=o.e*13>i?M.glow:M.ink)}
 });
 /* PLATE VI · The Market That Never Sleeps: 800 bars and a bell */
-plate({id:'market',n:'VI',k:'Plate VI · 2025 – 2026',t:'The Market That Never Sleeps',when:'Freelance Architect · Tredye for Voltvave',sky:.6,sun:[.2,.7,20],wipe:0,sunDir:P(-.85,.42,-.6),sunSize:34,story:STORY.market,
+plate({id:'market',n:'VI',k:'Page VI · 2025 – 2026',t:'The Market That Never Sleeps',when:'Freelance Architect · Tredye for Voltvave',sky:.6,sun:[.2,.7,20],wipe:0,sunDir:P(-.85,.42,-.6),sunSize:34,story:STORY.market,
   hold:'Hold to ring the opening bell',count:['800','live streams, all watched'],
-  cams:()=>[{r:[0,0,1,1],pos:P(8.8,3.4,10),look:P(-2.6,1.7,-12),fov:42}],
+  cams:(asp)=>[{r:[0,0,1,1],pos:P(8.8,3.4,10),look:P(-2.6,1.7,-12),fov:42},{r:asp>1?[.64,.5,.31,.36]:[.44,.55,.52,.17],pos:P(5.2,3.2,4.6),look:P(7.6,3.6,1),fov:38}],
   build(g,o){ground(g);const n=800,bm=new THREE.InstancedMesh(BX(.52,1,.52),etchMat({tone:.2}),n);bm.castShadow=true;bm.receiveShadow=true;g.add(bm);o.bars={m:bm,n,seed:Array.from({length:n},(_,i)=>Math.sin(i*12.9898)*43758.5453%1),al:new Float32Array(n)};
     const c=new THREE.Color(1,1,1);for(let i=0;i<n;i++)bm.setColorAt(i,c);
     const bt=new THREE.Group();bt.position.set(7.6,0,1);g.add(bt);for(const x of[-.9,.9])box(bt,.32,4.2,.32,x,0,0,M.light);box(bt,2.2,.32,.4,0,4.2,0,M.paper);
     o.bell=new THREE.Group();o.bell.position.set(0,4.1,0);bt.add(o.bell);const b=new THREE.Mesh(new THREE.CylinderGeometry(.22,.6,.85,24,1,true).translate(0,-.5,0),etchMat({tone:.1,side:THREE.DoubleSide}));b.castShadow=true;o.bell.add(b);box(o.bell,.1,.1,.1,0,-1.0,0,M.or);
     o.hero=fig(g,6.3,2.7,1.1,null,{scarf:1});o.npc=fig(g,2.8,4.4,2.5,'watch');
-    o.bubble={F:()=>headOf(o.npc),lines:[['A trader','Eight hundred charts. Nobody can watch them all.']],after:[['A trader','Divergence on three already. It caught them before I did.']]}},
+    o.sfx=['DONNNG!',()=>o.bell,0];o.bubble={F:()=>headOf(o.npc),lines:[['A trader','Eight hundred charts. Nobody can watch them all.']],after:[['A trader','Divergence on three already. It caught them before I did.']]}},
   update(o,dt,t){const B=o.bars,m=B.m,M4=new THREE.Matrix4(),c=new THREE.Color();for(let i=0;i<B.n;i++){const cx=i%40,rz=Math.floor(i/40),sd=B.seed[i];const x=(cx-19.5)*.78,z=-7-rz*.85;
       let h=.4+Math.abs(sd)*2.2+Math.sin(cx*.4+rz*.7)*.6;if(o.done){h=.4+(Math.sin(t*.9+sd*40)*.5+.5)*(1.6+Math.abs(sd)*2.4)*Math.min(1,o.e*1.5)+h*(1-Math.min(1,o.e*1.5));if(Math.random()<dt*.02)B.al[i]=2;}
       B.al[i]=Math.max(0,B.al[i]-dt);M4.makeScale(1,Math.max(.1,h),1).setPosition(x,0,z);m.setMatrixAt(i,M4);c.setRGB(1,B.al[i]>0?0:1,1);m.setColorAt(i,c)}m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;
     o.bell.rotation.z=o.done?Math.sin(t*7)*.45*(1-Math.min(1,o.e)):0;o.hero.act=o.done&&o.e<.35?'pull':null}
 });
 /* PLATE VII · The Independent Quarter: three works in three panels */
-plate({id:'free',n:'VII',k:'Plate VII · 2026 – now',t:'The Independent Quarter',when:'Offpriced · Staffing ops · lucif3r',sky:.5,wipe:1,sunDir:P(-.6,.9,.7),sunSize:60,story:STORY.free,
+plate({id:'free',n:'VII',k:'Page VII · 2026 – now',t:'The Independent Quarter',when:'Offpriced · Staffing ops · lucif3r',sky:.5,wipe:1,sunDir:P(-.6,.9,.7),sunSize:60,story:STORY.free,
   hold:'Hold to launch all three',count:['3','works, each built end to end'],
   cams:(asp)=>{const g=.008,a=asp>1;const R=i=>a?[i/3+g,g*asp,1/3-g*2,1-g*asp*2]:[g,(2-i)/3+g/asp*1.2,1-g*2,1/3-g/asp*2.4];
     return[{r:R(0),pos:P(-30+8,3.4,10.5),look:P(-29.4,1.7,-.4),fov:a?44:38},{r:R(1),pos:P(0,6.4,8.4),look:P(0,.8,0),fov:a?44:36},{r:R(2),pos:P(30-4.6,2.3,7.6),look:P(30,2.1,0),fov:a?44:38}]},
@@ -498,12 +493,12 @@ plate({id:'free',n:'VII',k:'Plate VII · 2026 – now',t:'The Independent Quarte
     const Cg=new THREE.Group();Cg.position.set(30,0,0);g.add(Cg);box(Cg,7.4,.8,4,0,0,-1,M.light);o.screen=box(Cg,5.4,2.9,.22,0,1.3,-2.8,M.ink);for(const x of[-3.6,3.6])box(Cg,.25,5.2,.25,x,0,-2.6,M.paper);box(Cg,7.4,.3,.3,0,5.2,-2.6,M.paper);
     o.lamps=[];for(const x of[-2.2,2.2]){const L=new THREE.Group();L.position.set(x,5,-2.2);L.rotation.x=.75;Cg.add(L);cyl(L,.22,.32,.6,0,-.6,0,M.dark,14);o.lamps.push(box(L,.36,.05,.36,0,-.63,0,M.ink))}
     o.caster=fig(Cg,.3,0,0,'talk',{y:.8});for(let i=0;i<9;i++)fig(Cg,-3.6+i*.9,3.2+(i%2)*.5,Math.PI,null,{mat:M.figD});
-    o.bubble={F:()=>headOf(o.caster),cam:2,lines:[['The caster',"A generic talent site doesn't sell a broadcaster."]],after:[['The caster','We are live. And I can change all of this myself.']]}},
+    o.sfx=['LIVE!',()=>o.key,1];o.bubble={F:()=>headOf(o.caster),cam:2,lines:[['The caster',"A generic talent site doesn't sell a broadcaster."]],after:[['The caster','We are live. And I can change all of this myself.']]}},
   update(o,dt,t){const e=o.e;o.sign.material=e>.15?M.glow:M.ink;o.walls.forEach((w,i)=>w.position.y=lerp(-2.4,0,easeOut(clamp(e*2.2-i*.18,0,1))));o.key.rotation.y+=dt*.9;o.key.position.y=1.4+Math.sin(t*1.6)*.08;
     o.screen.material=e>.6?M.glow:M.ink;o.lamps.forEach(l=>l.material=e>.5?M.glow:M.ink)}
 });
 /* PLATE VIII · the end: the tower, finished, at dawn */
-plate({id:'end',n:'VIII',k:'Plate VIII · now',t:'The Tower',when:'Architect & developer',sky:.72,sun:[.5,.36,30],wipe:2,sunDir:P(0,.35,-1),sunSize:40,story:STORY.end,
+plate({id:'end',n:'VIII',k:'Page VIII · now',t:'The Tower',when:'Architect & developer',sky:.72,sun:[.5,.36,30],wipe:2,sunDir:P(0,.35,-1),sunSize:40,story:STORY.end,
   cams:(asp)=>[{r:[0,0,1,1],pos:P(-27,7,52),look:asp>1?P(-17,15,-6):P(0,15,-6),fov:asp>1?40:52}],
   build(g,o){ground(g);cyl(g,9,20,5,0,0,-6,M.light,32);for(let i=0;i<9;i++){const y=5+i*3.3;box(g,8,.34,8,0,y,-6,M.paper);box(g,7,2.96,7,0,y+.34,-6,M.light);box(g,7.1,.75,7.1,0,y+1.4,-6,M.dark);for(const [a,b] of[[-3.7,-3.7],[3.7,-3.7],[-3.7,3.7],[3.7,3.7]])box(g,.4,3,.4,a,y+.34,-6+b,M.paper);for(const t of[-1.5,1.5]){box(g,.16,2.9,.16,t,y+.34,-2.3,M.light)}}
     box(g,1.3,1.1,1.3,0,5+9*3.3+.34,-6,M.or);o.hero=fig(g,1.6,-4.2,.7,null,{y:5+9*3.3+.34,scarf:1});
@@ -527,8 +522,7 @@ function setSound(on){AU.on=on;$('bSnd').setAttribute('aria-pressed',on);if(on)a
 $('bSnd').addEventListener('click',()=>setSound(!AU.on));
 
 /* ======================= five ways to print the same plates ======================= */
-const STYLES=[{k:'engraving',n:'Engraving',paper:'#F2F0EA',ink:'#15161A',or:'#FF4D12',mid:'#2448FF'},{k:'woodcut',n:'Woodcut',paper:'#EFEAE0',ink:'#0D0F12',or:'#FF4D12',mid:'#2448FF'},
-  {k:'riso',n:'Risograph',paper:'#F3EFE6',ink:'#1B2A80',or:'#FF5A1F',mid:'#4D78FF'},{k:'wash',n:'Ink wash',paper:'#F4F2ED',ink:'#15171C',or:'#E8501C',mid:'#556178'},{k:'scratch',n:'Scratchboard',paper:'#0D0E11',ink:'#EDE9E0',or:'#FF5A1F',mid:'#2448FF'}];
+const STYLES=[{k:'wash',n:'Ink wash',paper:'#F4F1EA',ink:'#14161B',or:'#F0521C',mid:'#4F5D78'},{k:'colour',n:'Full colour',paper:'#F6EEDB',ink:'#15161C',or:'#FF5A1F',mid:'#3D63B8'},{k:'noir',n:'Noir',paper:'#F2EEE4',ink:'#0B0B0D',or:'#FF4D12',mid:'#555A63'}];
 let styleI=0;
 $('styles').innerHTML=STYLES.map((s,i)=>`<button role="radio" data-i="${i}" aria-checked="false"><kbd>${i+1}</kbd>${s.n}</button>`).join('');
 function setStyle(i){styleI=(i+STYLES.length)%STYLES.length;const s=STYLES[styleI];uStyle.value=styleI;uPaper.value.set(s.paper);uInk.value.set(s.ink);uOr.value.set(s.or);uMid.value.set(s.mid);
@@ -536,7 +530,7 @@ function setStyle(i){styleI=(i+STYLES.length)%STYLES.length;const s=STYLES[style
   try{localStorage.setItem('etched.style',s.k)}catch(e){}try{history.replaceState(null,'','#'+s.k)}catch(e){}}
 $('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStyle(+b.dataset.i)});
 $('bStyle').addEventListener('click',()=>setStyle(styleI+1));
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(/^[1-5]$/.test(e.key))setStyle(+e.key-1)});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(/^[1-3]$/.test(e.key))setStyle(+e.key-1)});
 {let k=location.hash.slice(1);if(!STYLES.some(s=>s.k===k)){try{k=localStorage.getItem('etched.style')||''}catch(e){k=''}}const i=STYLES.findIndex(s=>s.k===k);setStyle(i<0?0:i)}
 
 /* ======================= read aloud, in a Claude voice, when the viewer asks ======================= */
@@ -570,20 +564,24 @@ function holdStart(){if(!holdable())return;holding=true;auInit();$('hBtn').class
 function holdEnd(){holding=false;$('hBtn').classList.remove('on')}
 const hb=$('hBtn');hb.addEventListener('pointerdown',e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}holdStart()});['pointerup','pointercancel','pointerleave'].forEach(k=>hb.addEventListener(k,holdEnd));
 hb.addEventListener('contextmenu',e=>e.preventDefault());
-function complete(p){p.done=true;p.e=0;holdV=0;holding=false;SND.press();if(p.id==='market')SND.bell();$('hBtn').classList.add('done');showCount(p);p.bub=null;p.bubI=0;p.bubT=0;$('rail').children[PL.indexOf(p)].classList.add('dn')}
+function complete(p){p.done=true;p.e=0;holdV=0;holding=false;SND.press();burst=1;if(p.sfx)popSfx(p);if(p.id==='market')SND.bell();$('hBtn').classList.add('done');showCount(p);p.bub=null;p.bubI=0;p.bubT=0;$('rail').children[PL.indexOf(p)].classList.add('dn')}
 function showCount(p){if(!p.count)return;const el=$('count');$('cL').textContent=p.count[1];el.classList.add('on');const target=p.count[0],num=parseFloat(target.replace(/[^0-9.]/g,'')),pre=target.match(/^[^0-9]*/)[0],suf=target.replace(/^[^0-9]*[0-9.,]*/,'');
   const t0=performance.now(),comma=target.includes(',');const f=()=>{const k=Math.min(1,(performance.now()-t0)/900),v=Math.round(num*easeOut(k));if(target.includes('/'))$('cN').textContent=target;else $('cN').textContent=pre+(comma?v.toLocaleString('en'):v)+suf;if(k<1)requestAnimationFrame(f)};f()}
 
 /* ======================= the plate's words: kicker, title stamped in, the narrator, the balloon ======================= */
 function setUI(i){if(i===uiIdx)return;uiIdx=i;const p=PL[i];
   $('tK').textContent=p.k;$('tW').textContent=p.when;{let k=0;$('tT').innerHTML=p.t.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span style="--i:${k++}">${c.replace(/[<&]/g,'')}</span>`).join('')}</span>`).join(' ')}$('tT').setAttribute('aria-label',p.t);
-  $('capK').textContent=p.n?`Plate ${p.n}`:'Before the first plate';$('capT').innerHTML=p.story.map(s=>`<p>${s}</p>`).join('');const cp=$('cap');cp.classList.add('off');setTimeout(()=>cp.classList.toggle('off',p.id==='end'),220);
+  $('capK').textContent=p.n?`Page ${p.n}`:'Before the first page';$('capT').innerHTML=p.story.map(s=>`<p>${s}</p>`).join('');const cp=$('cap');cp.classList.add('off');setTimeout(()=>cp.classList.toggle('off',p.id==='end'),220);
   $('hL').textContent=p.hold||'';$('hold').classList.toggle('off',!p.hold);$('hBtn').classList.toggle('done',!!p.done);$('hBtn').setAttribute('aria-label',p.hold||'Hold');
   $('count').classList.toggle('on',!!p.done&&!!p.count);if(p.done&&p.count){$('cN').textContent=p.count[0];$('cL').textContent=p.count[1]}
   [...$('rail').children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
   $('end').classList.toggle('off',p.id!=='end');$('ttl').style.opacity=p.id==='end'?0:1;
   if(i>0)SND.turn();speak(p.story.join(' '));p.bubT=0;p.bubI=0}
 $('mail').textContent=EMAIL;$('bAgain').addEventListener('click',()=>{PL.forEach(p=>{p.done=false;p.e=0});[...$('rail').children].forEach(b=>b.classList.remove('dn'));goPlate(0)});
+// sound effects and action lines, pinned to the thing that made the noise
+let burst=0,sfxP=null;const sfxEl=$('sfx');
+function popSfx(p){sfxP=p;sfxEl.textContent=p.sfx[0];sfxEl.style.rotate=((Math.random()-.5)*14).toFixed(1)+'deg';sfxEl.classList.remove('pop');void sfxEl.offsetWidth;sfxEl.classList.add('pop')}
+function anchorPx(p,cams){if(!p||!p.sfx||!cams)return null;const c=cams[Math.min(p.sfx[2],cams.length-1)];const a=p.sfx[1]();a.getWorldPosition(_pv);_pv.project(c.cam);if(_pv.z>1)return null;const r=c.r;return{x:(r[0]+(_pv.x*.5+.5)*r[2])*W,y:(1-(r[1]+(_pv.y*.5+.5)*r[3]))*H,u:r[0]+(_pv.x*.5+.5)*r[2],v:r[1]+(_pv.y*.5+.5)*r[3]}}
 const bub=document.createElement('div');bub.className='bub';bub.style.opacity=0;document.body.appendChild(bub);
 const _pv=V3();
 function updBubble(p,cams,dt){const B=p.bubble;if(!B||!dwell()){bub.style.opacity=0;return}const lines=p.done?B.after:B.lines;p.bubT=(p.bubT||0)+dt;if(p.bubT<1.1){bub.style.opacity=0;return}
@@ -623,6 +621,8 @@ function frame(t){requestAnimationFrame(frame);const rdt=Math.min(.25,(t-last)/1
   if(k<=0){cams=renderPlate(PL[seg],rtComp,drift,1);WIPE.uniforms.uK.value=1;WIPE.uniforms.tLive.value=rtComp.texture;WIPE.uniforms.tFrz.value=rtComp.texture;frozenFor=-1}
   else{if(frozenFor!==seg){renderPlate(PL[seg],rtFrz,Math.sin(clock*.11)*.035+.03,1);frozenFor=seg;SND.turn()}
     cams=renderPlate(PL[seg+1],rtComp,Math.sin(clock*.11)*.035,lerp(1.16,1,easeOut(k)));WIPE.uniforms.uK.value=k;WIPE.uniforms.uShape.value=PL[seg+1].wipe||0;WIPE.uniforms.tLive.value=rtComp.texture;WIPE.uniforms.tFrz.value=rtFrz.texture}
+  {const ap=anchorPx(PL[ui],k>.5||k<=0?cams:null);burst=Math.max(0,burst-rdt*.75);const U=WIPE.uniforms;U.uBurst.value=RM?0:easeOut(burst)*(k<=0?1:0);U.uFocus.value=RM?0:holdV;if(ap)U.uBC.value.set(ap.u,ap.v);
+    if(sfxP===PL[ui]&&ap){const w=sfxEl.offsetWidth,h=sfxEl.offsetHeight;sfxEl.style.transform=`translate(${clamp(ap.x-w/2,16,W-w-16)}px,${clamp(ap.y-h-30,90,H-h-160)}px)`}else if(sfxP&&sfxP!==PL[ui]){sfxEl.classList.remove('pop');sfxP=null}}
   fsPass(WIPE,null);
   updBubble(PL[ui],k>.5||k<=0?cams:camsFor(PL[ui],0,1),dt);
   acc+=dt;accN++;if(acc>2){const a=acc/accN;acc=0;accN=0;if(a>.03&&PR>1){PR=Math.max(1,PR-.25);resize()}}
