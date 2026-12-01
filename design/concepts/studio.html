@@ -1,0 +1,440 @@
+<title>Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,400..600&display=swap">
+<style>
+/* VOICE everyday-playful: a portfolio you operate like a design tool, not one you read
+   IDEA a poster studio: each piece of Rajat's work is a generative system with its own controls, and every state can leave as a printed poster
+   PICTURE the live poster in the middle of the canvas, redrawn every frame from the sliders, the pointer and the paired phone
+   COLOUR tool chrome paper #F6F7F8 on lab #E7E9EC, ink #0D0F12; the posters carry the colour: orange #FF4D12, blue #2448FF, in four palettes
+   TYPE Instrument Sans (condensed for poster titles), Martian Mono for the tool's labels and values, Doto for big numbers
+   LAYOUT laptop: layers left, canvas centre, properties right, a thin top bar; phone: poster first, then a strip of layers, then the controls */
+:root{color-scheme:light;--lab:#E7E9EC;--paper:#F6F7F8;--ink:#0D0F12;--graphite:#4F5560;--hair:#C3C7CE;--soft:#D9DCE1;--or:#FF4D12;--blue:#2448FF;--fd:'Instrument Sans',Arial,sans-serif;--fm:'Martian Mono',ui-monospace,monospace;--fc:'Doto',monospace;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--lab);color:var(--ink);font:14px/1.45 var(--fd);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lab{font:500 10.5px/1.3 var(--fm);font-stretch:87.5%;letter-spacing:.07em;text-transform:uppercase;color:var(--graphite)}
+.app{position:fixed;inset:0;display:grid;grid-template-columns:232px minmax(0,1fr) 288px;grid-template-rows:48px minmax(0,1fr);padding:var(--st) var(--sr) var(--sb) var(--sl)}
+/* top bar */
+.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--paper);border-bottom:1px solid var(--ink)}
+.logo{font:700 19px/1 var(--fd);font-stretch:75%;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:7px;height:7px;background:var(--or)}
+.file{color:var(--graphite);font:500 12px/1 var(--fm)}
+.tools{display:flex;gap:2px;margin:0 auto;border:1px solid var(--hair);padding:2px;background:#fff}
+.tool{width:34px;height:30px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;color:var(--ink);padding:0;position:relative}
+.tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.tool[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tool:hover::after{content:attr(data-tip);position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--paper);font:500 10px/1 var(--fm);padding:5px 7px;z-index:5;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:0 12px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:500 11px/1 var(--fm);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.pri{background:var(--or)}
+.btn.pri:hover{background:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 11px/1 var(--fm);padding:7px 9px;border:1px solid var(--blue);color:var(--blue);background:#fff}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* side panels */
+.side{background:var(--paper);overflow:auto;overscroll-behavior:contain}
+.left{border-right:1px solid var(--ink)}
+.right{border-left:1px solid var(--ink)}
+.sec{padding:12px;border-bottom:1px solid var(--hair)}
+.sec>.lab{display:flex;justify-content:space-between;margin-bottom:8px}
+.layers{display:grid;gap:2px}
+.layer{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:center;padding:5px 6px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:left}
+.layer:hover{border-color:var(--hair)}
+.layer[aria-current=true]{background:var(--ink);color:var(--paper)}
+.layer[aria-current=true] .lab{color:#B9BEC6}
+.layer canvas{width:36px;height:48px;display:block;border:1px solid var(--hair);background:#fff}
+.layer b{display:block;font:600 14px/1.15 var(--fd);font-stretch:85%}
+.stickers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stk{aspect-ratio:1;border:1px dashed var(--hair);background:#fff;display:grid;place-items:center;cursor:grab;touch-action:none;padding:6px}
+.stk:hover{border-color:var(--ink)}
+.stk svg{width:100%;height:100%}
+.note{font-size:12.5px;color:var(--graphite);margin:8px 0 0}
+/* the canvas */
+.stage{position:relative;overflow:hidden;background-color:var(--lab);background-image:radial-gradient(circle,rgba(13,15,18,.13) 1px,transparent 1.2px);background-size:22px 22px;touch-action:pan-y}
+.strip{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.board{position:absolute;top:0;transition:opacity .4s,filter .4s}
+.board .name{position:absolute;left:0;top:-22px;font:500 11px/1 var(--fm);color:var(--graphite);white-space:nowrap}
+.board.cur .name{color:var(--blue)}
+.board .poster{position:absolute;inset:0;background:#fff;box-shadow:0 1px 0 rgba(13,15,18,.1),0 18px 40px -18px rgba(13,15,18,.35)}
+.board.cur .poster{outline:1.5px solid var(--blue);outline-offset:3px}
+.board canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.board:not(.cur){opacity:.55;cursor:pointer}
+.board:not(.cur):hover{opacity:.85}
+.slayer{position:absolute;inset:0;pointer-events:none}
+.placed{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r,0deg));pointer-events:auto;cursor:grab;touch-action:none;animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+.placed svg{width:100%;height:100%;display:block;filter:drop-shadow(2px 3px 0 rgba(13,15,18,.18))}
+.placed.drag{cursor:grabbing;animation:none}
+@keyframes drop{from{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1.35)}}
+.ghost{position:fixed;width:64px;height:64px;pointer-events:none;z-index:20;transform:translate(-50%,-50%) rotate(-6deg);opacity:.9}
+.coords{position:absolute;left:12px;bottom:10px;font:500 10.5px/1 var(--fm);color:var(--graphite);background:rgba(246,247,248,.9);padding:5px 7px;border:1px solid var(--hair)}
+.navs{position:absolute;right:12px;bottom:10px;display:flex;gap:4px}
+.navs button{width:34px;height:30px;border:1px solid var(--ink);background:var(--paper);cursor:pointer}
+/* properties */
+.ttl b{display:block;font:700 26px/1 var(--fd);font-stretch:75%;letter-spacing:-.01em;margin-top:4px}
+.ttl p{margin:6px 0 0;font-size:13px;color:var(--graphite)}
+.ctl{display:grid;gap:12px}
+.row{display:grid;gap:6px}
+.row .lab{display:flex;justify-content:space-between;color:var(--ink)}
+.row .lab span{color:var(--blue)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--hair) var(--p,50%))}
+input[type=range]::-moz-range-track{height:3px;background:var(--hair)}
+input[type=range]::-moz-range-progress{height:3px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-6px;background:var(--paper);border:1.5px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:0;background:var(--paper);border:1.5px solid var(--ink)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.tog input{appearance:none;-webkit-appearance:none;width:34px;height:18px;border:1.5px solid var(--ink);background:#fff;position:relative;cursor:pointer;margin:0}
+.tog input::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;background:var(--ink);transition:left .15s}
+.tog input:checked{background:var(--blue);border-color:var(--blue)}
+.tog input:checked::after{left:18px;background:#fff}
+.pals{display:flex;gap:6px}
+.pal{width:44px;height:30px;border:1px solid var(--hair);cursor:pointer;padding:0;display:grid;grid-template-columns:2fr 1fr 1fr}
+.pal[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.pal i{display:block}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.facts{margin:0;display:grid;gap:7px}
+.facts div{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;font-size:12.5px}
+.facts dt{font:500 10px/1.5 var(--fm);text-transform:uppercase;letter-spacing:.06em;color:var(--graphite)}
+.facts dd{margin:0}
+a.link{color:var(--ink);text-decoration-color:var(--or);text-underline-offset:3px;font-size:13px}
+/* overlays: the intro, pairing, the export result, the phone remote */
+.ov{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(231,233,236,.86);padding:24px max(5vw,16px)}
+.card{width:min(460px,100%);background:var(--paper);border:1px solid var(--ink);box-shadow:8px 8px 0 rgba(13,15,18,.1);padding:18px}
+.card h3{margin:4px 0 8px;font:700 30px/1 var(--fd);font-stretch:75%}
+.card p{margin:0 0 12px;color:var(--graphite)}
+.code{font:800 64px/1 var(--fc);letter-spacing:.06em;color:var(--blue);margin:6px 0 10px}
+.intro{position:fixed;inset:0;z-index:40;background:var(--paper);overflow:hidden;cursor:pointer}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro .word{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font:700 clamp(90px,22vw,320px)/.8 var(--fd);font-stretch:75%;letter-spacing:-.03em;white-space:nowrap;opacity:0}
+.intro .word i{display:inline-block;width:.15em;height:.15em;background:var(--or);margin-left:.03em}
+.intro .sub{position:absolute;left:50%;top:calc(50% + clamp(74px,13vw,182px));transform:translateX(-50%);font:500 13px/1.4 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--graphite);opacity:0;white-space:nowrap}
+.intro .skip{position:absolute;right:calc(var(--sr) + 18px);bottom:calc(var(--sb) + 16px)}
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 18px);transform:translateX(-50%);z-index:35;background:var(--ink);color:var(--paper);font:500 12px/1.3 var(--fm);padding:9px 12px;transition:opacity .4s;pointer-events:none}
+.remote{position:fixed;inset:0;z-index:25;background:var(--paper);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding:calc(var(--st) + 12px) max(4vw,16px) calc(var(--sb) + 14px)}
+.remote .pad{position:relative;border:1px solid var(--ink);background:#fff;background-image:radial-gradient(circle,rgba(13,15,18,.15) 1px,transparent 1.2px);background-size:18px 18px;touch-action:none;margin:10px 0;min-height:180px}
+.remote .pad i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--or);border:2px solid var(--ink);pointer-events:none}
+.remote .pad span{position:absolute;left:10px;top:8px}
+.rlayers{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.rlayers button{scroll-snap-align:start;flex:0 0 auto;border:1px solid var(--ink);background:var(--paper);padding:8px 10px;font:600 13px/1 var(--fd);cursor:pointer}
+.rlayers button[aria-current=true]{background:var(--ink);color:var(--paper)}
+@media (max-width:900px){
+body{overflow:auto}
+.app{position:static;display:flex;flex-direction:column;min-height:100%;padding:0}
+.top{order:0}.stage{order:1}.left{order:2}.right{order:3}
+.top{position:sticky;top:0;z-index:10;padding:calc(var(--st) + 6px) max(4vw,16px) 6px;height:auto;flex-wrap:wrap}
+.tools{order:3;margin:0}
+.file{display:none}
+.stage{height:min(72vh,640px);touch-action:pan-y}
+.left,.right{border:0;overflow:visible}
+.left .sec:first-child{border-bottom:0}
+.layers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;padding-bottom:4px}
+.layer{flex:0 0 auto;scroll-snap-align:start;border-color:var(--hair);grid-template-columns:30px auto}
+.layer canvas{width:30px;height:40px}
+.sec{padding:12px max(4vw,16px)}
+.coords{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;transition-duration:1ms!important}}
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <span class="logo">Rajat<i></i></span><span class="file">work.studio — 7 posters</span>
+    <div class="tools" role="toolbar" aria-label="Tools">
+      <button class="tool" id="tSel" data-tip="Move (V)" aria-pressed="true" aria-label="Move"><svg viewBox="0 0 24 24"><path d="M5 3l13 8-6 1.5L9 19z"/></svg></button>
+      <button class="tool" id="tStk" data-tip="Stickers (S)" aria-pressed="false" aria-label="Stickers"><svg viewBox="0 0 24 24"><path d="M5 4h14v9l-6 7H5z"/><path d="M13 20v-7h6"/></svg></button>
+      <button class="tool" id="tMix" data-tip="Remix (R)" aria-label="Remix"><svg viewBox="0 0 24 24"><path d="M4 7h11l-3-3M20 17H9l3 3"/><path d="M4 7v4M20 17v-4"/></svg></button>
+      <button class="tool" id="tPair" data-tip="Pair a phone (P)" aria-label="Pair a phone"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></button>
+    </div>
+    <span class="pill" id="pPhone" hidden><i></i>Phone</span>
+    <button class="btn pri" id="bExport">Export poster</button>
+  </header>
+  <aside class="side left">
+    <div class="sec"><div class="lab"><span>Layers</span><span>7</span></div><div class="layers" id="layers"></div></div>
+    <div class="sec" id="secStk"><div class="lab"><span>Stickers</span><span>drag on</span></div><div class="stickers" id="stickers"></div><p class="note">Drag one onto the poster. Double-click a placed sticker to peel it off.</p></div>
+  </aside>
+  <main class="stage" id="stage" aria-label="Canvas">
+    <div class="strip" id="strip"></div>
+    <div class="coords" id="coords">x 0 · y 0</div>
+    <div class="navs"><button id="nPrev" aria-label="Previous poster">←</button><button id="nNext" aria-label="Next poster">→</button></div>
+  </main>
+  <aside class="side right" id="props"></aside>
+</div>
+
+<div class="intro" id="intro"><canvas id="introCv"></canvas><div class="word" id="iw">Rajat<i></i></div><div class="sub" id="is">Don't just read the work. Play with it.</div><button class="btn skip" id="iskip">Skip</button></div>
+<div class="ov" id="ovPair" hidden><div class="card" role="dialog" aria-labelledby="pT"><span class="lab">Pair a phone</span><h3 id="pT">Your phone is the remote</h3><p>Open this same page on your phone, signed in to Claude. Tap <b>Use as remote</b>, then pick this screen.</p><div class="code" id="pCode">····</div><p class="lab" id="pState">Waiting for a phone…</p><div class="acts"><button class="btn" id="pClose">Close</button><button class="btn" id="pStop">Unpair</button></div></div></div>
+<div class="ov" id="ovNoRoom" hidden><div class="card"><span class="lab">Pair a phone</span><h3>Not available here</h3><p>Pairing needs the live room that Claude gives a published page. Open this page on claude.ai, signed in, on both devices.</p><button class="btn" id="nrClose">Close</button></div></div>
+<div class="ov" id="ovImg" hidden><div class="card"><span class="lab">Your poster</span><h3>Saved as an image</h3><p>This view can't save files, so here it is: press and hold, or right-click, to keep it.</p><img id="imgOut" alt="The exported poster" style="width:100%;border:1px solid var(--hair)"><button class="btn" id="imgClose" style="margin-top:10px">Close</button></div></div>
+<div class="remote" id="remote" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo">Rajat<i></i></span><span class="pill" id="rState"><i></i>Connected</span></div>
+  <div><span class="lab">Poster</span><div class="rlayers" id="rLayers" style="margin-top:6px"></div></div>
+  <div class="pad" id="rPad"><span class="lab">Drag: the pointer on the big screen</span><i id="rDot" style="left:50%;top:50%"></i></div>
+  <div><div class="ctl" id="rCtl"></div><div class="acts" style="margin-top:12px"><button class="btn" id="rMix">Remix</button><button class="btn pri" id="rExp">Export</button></div><button class="btn" id="rLeave" style="margin-top:8px;width:100%">Stop being the remote</button></div>
+</div>
+<div class="ov" id="ovPick" hidden><div class="card"><span class="lab">Use as remote</span><h3>Pick a screen</h3><div id="pickList" style="display:grid;gap:6px;margin:8px 0 12px"></div><button class="btn" id="pickClose">Close</button></div></div>
+<div class="toast" id="toast" style="opacity:0"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,k,dt)=>lerp(a,b,1-Math.exp(-k*dt));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,COARSE=matchMedia('(pointer:coarse)').matches;
+const SITE='https://www.rajatkumarr.com',EMAIL='rajat.kumar.r@outlook.com';
+const FD="'Instrument Sans', Arial, sans-serif",FM="'Martian Mono', ui-monospace, monospace",FC="Doto, monospace";
+const rngS=seed=>{let s=(Math.abs(Math.floor(seed))%2147483646)+1;return()=>(s=s*16807%2147483647)/2147483647};
+const hash=(a,b=0,c=0)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-Math.floor(s)};
+function vnoise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return lerp(lerp(hash(i,j),hash(i+1,j),u),lerp(hash(i,j+1),hash(i+1,j+1),u),v)}
+const PALS=[{n:'Paper',bg:'#F6F7F8',ink:'#0D0F12',acc:'#FF4D12',mid:'#2448FF'},{n:'Blueprint',bg:'#2448FF',ink:'#F6F7F8',acc:'#FF4D12',mid:'#9DB2FF'},{n:'Ink',bg:'#0D0F12',ink:'#F6F7F8',acc:'#FF4D12',mid:'#6B7280'},{n:'Signal',bg:'#FF4D12',ink:'#0D0F12',acc:'#F6F7F8',mid:'#2448FF'}];
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
+
+/* ======================= the work, as seven systems ======================= */
+const BOARDS=[
+ {id:'cores',name:'SahasraT',title:'33,000 cores',sub:'System Engineer · SERC, IISc',years:'2019 – 2021',stack:['HPC','Linux','Schedulers','Storage'],
+  facts:[['Problem',"Researchers queue for India's fastest supercomputer. Any fault is multiplied 33,000 times."],['Built','Kept SahasraT running: nodes, queues, storage and uptime.'],['Result','The science kept moving.']],link:SITE+'/blog/managing-supercomputers',linkT:'Read: Managing a supercomputer',
+  params:[['grid','Grid',6,14,1,10],['layers','Layers',1,6,1,3],['load','Load',0,100,1,38,'%'],['scatter','Scatter',0,60,1,12,'%']]},
+ {id:'lots',name:'Offpriced',title:'Every lot, a trail',sub:'B2B wholesale platform · Montréal',years:'2026',stack:['Next.js','Payload CMS','PostgreSQL','MCP'],
+  facts:[['Problem','Deals were negotiated by email, with no single record of what was promised.'],['Built','A buyer portal, an ops app and a CMS the owner updates by talking to Claude.'],['Result','Every enquiry, quote and order has a trail.']],link:SITE+'/projects/b2b-wholesale-platform',linkT:'Open the case study',
+  params:[['lots','Lots',8,28,1,16],['noise','Noise',0,100,1,55],['pub','Published',0,100,1,62,'%'],['drift','Drift',0,100,1,35]]},
+ {id:'doors',name:'Staffing ops',title:'Five doors, one login',sub:'A small ERP for a staffing company',years:'2026',stack:['Next.js','PostgreSQL RLS','CASL','Drizzle'],
+  facts:[['Problem','Five relationships on spreadsheets: money leaking, data reaching the wrong company.'],['Built','Five portals, state-machine approvals, and tenant walls inside PostgreSQL.'],['Result','Each group sees only its own slice.']],link:SITE+'/projects/staffing-operations-platform',linkT:'Open the case study',
+  params:[['ten','Tenants',2,9,1,5],['hatch','Hatching',3,14,1,7],['wall','Walls',1,8,1,4]],tog:['rls','Row-level security',true]},
+ {id:'live',name:'lucif3r',title:'On air',sub:'Booking site for an esports caster',years:'2026',stack:['Next.js','Payload CMS','Lenis','Vercel Blob'],
+  facts:[['Problem',"A generic talent site doesn't sell a broadcaster."],['Built','A broadcast-style design system, with one path to booking from every page.'],['Result','Kept current by the talent, not a developer.']],link:SITE+'/projects/esports-talent-portfolio',linkT:'Open the case study',
+  params:[['rings','Rings',16,90,1,48],['hype','Hype',0,100,1,46],['speed','Speed',0,100,1,40],['hole','Hole',5,60,1,22,'%']]},
+ {id:'streams',name:'Tredye',title:'800 live streams',sub:'Real-time NSE market monitoring',years:'2025 – 2026',stack:['Kafka','Redis','PostgreSQL','FastAPI'],
+  facts:[['Problem','About 800 charts across 200 stocks and four timeframes: more than anyone can watch.'],['Built','An event-driven pipeline on Kafka, Redis and PostgreSQL feeding a live board.'],['Result','Patterns surface while they still matter.']],link:SITE+'/projects/tredye-trading-platform',linkT:'Open the case study',
+  params:[['rows','Streams',8,40,1,24],['vol','Volatility',0,100,1,55],['th','Alert line',50,95,1,72],['speed','Speed',0,100,1,35]]},
+ {id:'labs',name:'Labbuild 2.0',title:'~90% faster',sub:'Team Lead · Red Education',years:'2024 – 2025',stack:['Python','Automation','Virtual labs'],
+  facts:[['Problem','Every class waits for its labs to be built before it can start.'],['Built','Rebuilt Labbuild, the system that builds them.'],['Result','About 90% faster.']],link:SITE+'/about',linkT:'The full record',
+  params:[['labs','Labs',12,96,1,64],['up','Speed-up',0,95,1,90,'%'],['twist','Twist',0,100,1,22],['width','Bar width',10,90,1,58]]},
+ {id:'brief',name:'Your brief',title:"What's slowing you down?",sub:'Rajat · Software architect & developer',years:'Now',stack:['A sentence is enough'],
+  facts:[['Send','One sentence about what is slowing your business down.'],['Email',EMAIL],['Reply','Every brief gets one.']],link:SITE+'/contact',linkT:'Send a brief',
+  params:[['n','Particles',200,2400,50,1100],['curl','Curl',0,100,1,46],['pull','Pull',0,100,1,58]]}
+];
+const ST=BOARDS.map(b=>{const p={};b.params.forEach(([k,,,, ,d])=>p[k]=d);if(b.tog)p[b.tog[0]]=b.tog[2];return{p,pal:0,seed:Math.floor(Math.random()*9999)+1,stk:[]}});
+// a few stickers already placed, so the first poster looks played with
+ST[0].stk.push({k:'ok',x:.82,y:.2,r:-8});ST[4].stk.push({k:'800',x:.18,y:.24,r:6});ST[2].stk.push({k:'rls',x:.8,y:.62,r:-5});
+
+/* ======================= drawing a poster ======================= */
+function frameOf(W,H){const m=W*.07;return{m,bx:m,by:H*.11,bw:W-m*2,bh:H*.56}}
+function sysCores(x,W,H,P,t,ptr,C,seed){const {bx,by,bw,bh}=frameOf(W,H),n=P.grid,L=P.layers;const s=Math.min(bw/(1.732*n),bh/(n+L+.5));const cx=bx+bw/2,cy=by+L*s+(bh-(n+L)*s)/2;
+  const top=mix(C.bg,C.ink,.05),lf=mix(C.bg,C.ink,.28),rt=mix(C.bg,C.ink,.55);x.lineJoin='round';x.lineWidth=Math.max(.6,W/900);x.strokeStyle=C.ink;
+  const P2=(i,j,k)=>[cx+(i-j)*s*.866,cy+(i+j)*s*.5-k*s];
+  for(let k=0;k<L;k++)for(let i=0;i<n;i++)for(let j=0;j<n;j++){const h=hash(i,j,k+seed);if(h<P.scatter/100*(k===L-1?1.8:.6))continue;if(k>0&&hash(i,j,k-1+seed)<P.scatter/100*.6)continue;
+    let [px,py]=P2(i+.5,j+.5,k);let lift=0;if(ptr.on){const d=Math.hypot(px-ptr.x*W,py-ptr.y*H)/(s*3.2);lift=Math.exp(-d*d)*1.1}if(k===L-1)lift+=Math.max(0,Math.sin(t*1.4+h*30))*.12;
+    const z=k+lift;const a=P2(i,j,z+1),b=P2(i+1,j,z+1),c=P2(i+1,j+1,z+1),d=P2(i,j+1,z+1),e=P2(i+1,j,z),f=P2(i+1,j+1,z),g=P2(i,j+1,z);
+    const lit=k===L-1&&hash(i,j,99+seed)<P.load/100&&(Math.sin(t*2+h*80)>-.7);
+    const poly=(pts,fill)=>{x.beginPath();pts.forEach((p,q)=>q?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=fill;x.fill();x.stroke()};
+    poly([d,c,f,g],lf);poly([b,c,f,e],rt);poly([a,b,c,d],lit?C.acc:top)}}
+function sysLots(x,W,H,P,t,ptr,C,seed){const {bx,by,bw,bh}=frameOf(W,H),cols=P.lots,cell=bw/cols,rows=Math.floor(bh/cell),oy=by+(bh-rows*cell)/2;x.lineWidth=Math.max(.8,W/700);
+  const ns=.06+P.noise/100*.32,dr=t*P.drift/100*.6;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){let v=vnoise(i*ns+seed*.13,j*ns+dr);let s=cell*(.12+.82*v);const cx=bx+(i+.5)*cell,cy=oy+(j+.5)*cell;
+    if(ptr.on){const d=Math.hypot(cx-ptr.x*W,cy-ptr.y*H)/(cell*3);s*=1-Math.exp(-d*d)*.95}
+    const special=i===3&&j===2;const fill=hash(i,j,seed)<P.pub/100;
+    if(special){x.fillStyle=C.acc;x.fillRect(cx-s/2,cy-s/2,s,s)}else if(fill){x.fillStyle=C.ink;x.fillRect(cx-s/2,cy-s/2,s,s)}else{x.strokeStyle=C.ink;x.strokeRect(cx-s/2,cy-s/2,s,s)}}
+  x.fillStyle=C.ink;x.font=`500 ${W*.017}px ${FM}`;x.fillText('LOT 014',bx+3.6*cell+cell*.1,oy+2*cell-cell*.2)}
+function clipPoly(poly,a,b,c){const out=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];const fp=a*p[0]+b*p[1]-c,fq=a*q[0]+b*q[1]-c;if(fp<=0)out.push(p);if(fp*fq<0){const k=fp/(fp-fq);out.push([p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k])}}return out}
+function sysDoors(x,W,H,P,t,ptr,C,seed){const {bx,by,bw,bh}=frameOf(W,H),N=P.ten,r=rngS(seed*7+N);const S=[];for(let i=0;i<N;i++){S.push([bx+bw*(.12+.76*r())+Math.sin(t*.4+i)*bw*.012,by+bh*(.12+.76*r())+Math.cos(t*.33+i*2)*bh*.012])}
+  if(ptr.on){let bi=0,bd=1e9;S.forEach((s,i)=>{const d=Math.hypot(s[0]-ptr.x*W,s[1]-ptr.y*H);if(d<bd){bd=d;bi=i}});S[bi][0]=lerp(S[bi][0],ptr.x*W,.6);S[bi][1]=lerp(S[bi][1],ptr.y*H,.6)}
+  const NAMES=['Admin','Client','Worker','Partner','Onboard','Finance','Payroll','Audit','Ops'];const cells=S.map((s,i)=>{let poly=[[bx,by],[bx+bw,by],[bx+bw,by+bh],[bx,by+bh]];S.forEach((o,j)=>{if(i===j)return;const a=o[0]-s[0],b=o[1]-s[1],c=(o[0]*o[0]+o[1]*o[1]-s[0]*s[0]-s[1]*s[1])/2;poly=clipPoly(poly,a,b,c)});return poly});
+  const sp=W/(P.hatch*9);
+  cells.forEach((poly,i)=>{if(poly.length<3)return;x.save();x.beginPath();poly.forEach((p,q)=>q?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=i===0?C.acc:C.bg;x.fill();x.clip();
+    const ang=(i*47+15)*Math.PI/180,ca=Math.cos(ang),sa=Math.sin(ang),Rr=Math.hypot(bw,bh);x.strokeStyle=i===0?C.ink:mix(C.bg,C.ink,.55);x.lineWidth=Math.max(.7,W/900);x.beginPath();
+    for(let d=-Rr;d<Rr;d+=sp){const cx=bx+bw/2+(-sa)*d,cy=by+bh/2+ca*d;x.moveTo(cx-ca*Rr,cy-sa*Rr);x.lineTo(cx+ca*Rr,cy+sa*Rr)}x.stroke();
+    if(P.rls){x.strokeStyle=i===0?C.bg:C.acc;x.lineWidth=Math.max(1.2,W/420);const s=S[i];x.beginPath();for(let k=0;k<4;k++){const a=t*.6+k*1.6+i,rr=W*.035;x.moveTo(s[0],s[1]);x.quadraticCurveTo(s[0]+Math.cos(a)*rr*2,s[1]+Math.sin(a*1.3)*rr*2,s[0]+Math.cos(a+1)*rr*2.4,s[1]+Math.sin(a+1)*rr*2.2)}x.stroke()}
+    x.restore()});
+  x.strokeStyle=C.ink;x.lineWidth=P.wall*W/420;x.lineJoin='round';cells.forEach(poly=>{if(poly.length<3)return;x.beginPath();poly.forEach((p,q)=>q?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke()});
+  if(!P.rls){x.strokeStyle=C.acc;x.lineWidth=Math.max(1.4,W/360);x.setLineDash([W*.012,W*.008]);x.lineDashOffset=-t*W*.03;x.beginPath();for(let k=0;k<12;k++){const a=S[k%N],b=S[(k*3+1)%N];if(a===b)continue;x.moveTo(a[0],a[1]);x.quadraticCurveTo((a[0]+b[0])/2+Math.sin(k)*W*.08,(a[1]+b[1])/2+Math.cos(k)*W*.08,b[0],b[1])}x.stroke();x.setLineDash([])}
+  x.font=`500 ${W*.017}px ${FM}`;S.forEach((s,i)=>{const t2=NAMES[i].toUpperCase(),tw=x.measureText(t2).width;x.fillStyle=C.bg;x.fillRect(s[0]-tw/2-W*.008,s[1]-W*.014,tw+W*.016,W*.026);x.strokeStyle=C.ink;x.lineWidth=Math.max(.8,W/800);x.strokeRect(s[0]-tw/2-W*.008,s[1]-W*.014,tw+W*.016,W*.026);x.fillStyle=C.ink;x.fillText(t2,s[0]-tw/2,s[1]+W*.0055)})}
+function sysLive(x,W,H,P,t,ptr,C,seed){const {bx,by,bw,bh}=frameOf(W,H),cx=bx+bw/2,cy=by+bh/2,R=Math.min(bw,bh)*.49,h0=R*P.hole/100,N=P.rings,A=(R-h0)/N*(1+P.hype/100*9),sp=P.speed/100*.9;
+  const onair=Math.floor(N*.62);x.lineJoin='round';
+  for(let i=0;i<N;i++){const r0=h0+(R-h0)*i/(N-1);x.beginPath();const segs=150;for(let k=0;k<=segs;k++){const a=k/segs*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a);let r=r0+(vnoise(ca*1.4+i*.06+seed,sa*1.4+t*sp)-.5)*A*2;
+      let px=cx+ca*r,py=cy+sa*r;if(ptr.on){const dx=px-ptr.x*W,dy=py-ptr.y*H,d=Math.hypot(dx,dy),f=Math.exp(-(d*d)/(R*R*.04))*R*.12;if(d>1e-3){px+=dx/d*f;py+=dy/d*f}}k?x.lineTo(px,py):x.moveTo(px,py)}
+    x.strokeStyle=i===onair?C.acc:C.ink;x.lineWidth=i===onair?Math.max(2,W/220)*(1+Math.sin(t*5)*.25):Math.max(.6,W/1000);x.stroke()}
+  x.fillStyle=C.acc;x.beginPath();x.arc(bx+W*.03,by+W*.03,W*.009,0,7);x.fill();x.fillStyle=C.ink;x.font=`500 ${W*.017}px ${FM}`;x.fillText('ON AIR',bx+W*.05,by+W*.036)}
+function sysStreams(x,W,H,P,t,ptr,C,seed){const {bx,by,bw,bh}=frameOf(W,H),rows=P.rows,rh=bh/(rows+4),amp=rh*(1.2+P.vol/100*4),sp=P.speed/100*1.5,th=P.th;let alerts=0;const S=120;
+  for(let r=0;r<rows;r++){const base=by+rh*3.6+r*rh;const pts=[];for(let k=0;k<=S;k++){const u=k/S;const ph=t*sp+r*1.7+seed;let v=Math.sin(u*9.3*(1+r*.04)+ph)*.5+Math.sin(u*23.1+ph*1.6+r)*.28+Math.sin(u*51+ph*2.3)*.12*(P.vol/100)+(vnoise(u*6+r,ph*.3)-.5)*.6;
+      v=50+v*42*(.4+P.vol/100*.6);const env=Math.sin(u*Math.PI);pts.push([bx+u*bw,base-(v-50)/50*amp*env,v])}
+    x.beginPath();pts.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.lineTo(bx+bw,base+rh*2);x.lineTo(bx,base+rh*2);x.closePath();x.fillStyle=C.bg;x.fill();
+    x.beginPath();pts.forEach((p,k)=>k?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=C.ink;x.lineWidth=Math.max(.8,W/650);x.stroke();
+    x.strokeStyle=C.acc;x.lineWidth=Math.max(1.8,W/280);x.beginPath();let on=false;for(const p of pts){if(p[2]>th){if(!on){x.moveTo(p[0],p[1]);on=true;alerts++}else x.lineTo(p[0],p[1])}else on=false}x.stroke()}
+  if(ptr.on){const px=clamp(ptr.x*W,bx,bx+bw);x.strokeStyle=C.mid;x.lineWidth=Math.max(1,W/500);x.beginPath();x.moveTo(px,by);x.lineTo(px,by+bh);x.stroke();const tm=9*60+15+Math.round((px-bx)/bw*375);x.fillStyle=C.mid;x.font=`500 ${W*.018}px ${FM}`;x.fillText(`${String(Math.floor(tm/60)).padStart(2,'0')}:${String(tm%60).padStart(2,'0')} IST`,px+W*.01,by+W*.03)}
+  x.fillStyle=C.ink;x.font=`500 ${W*.017}px ${FM}`;x.fillText(`${alerts} DIVERGENCE ALERTS`,bx,by+W*.02)}
+function sysLabs(x,W,H,P,t,ptr,C,seed){const {bx,by,bw,bh}=frameOf(W,H),cx=bx+bw/2,cy=by+bh/2,R=Math.min(bw,bh)*.49,R0=R*.2,N=P.labs,bwid=Math.max(1,(Math.PI*2*R0/N)*P.width/100);
+  const rot=t*.05;let hi=-1;if(ptr.on){const a=Math.atan2(ptr.y*H-cy,ptr.x*W-cx);hi=Math.round((((a-rot)/(Math.PI*2))%1+1)%1*N)%N}
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2+rot+(i/N)*P.twist/100*1.2,ca=Math.cos(a),sa=Math.sin(a);const Lb=(R-R0)*(.45+.55*hash(i,seed)),La=Lb*(1-P.up/100);
+    x.lineCap='butt';x.strokeStyle=mix(C.bg,C.ink,.2);x.lineWidth=bwid*(1+(R0+Lb)/R0*.9)*.8;x.beginPath();x.moveTo(cx+ca*R0,cy+sa*R0);x.lineTo(cx+ca*(R0+Lb),cy+sa*(R0+Lb));x.stroke();x.strokeStyle=C.ink;x.lineWidth=Math.max(.8,W/800);x.beginPath();x.moveTo(cx+ca*(R0+Lb-W*.004),cy+sa*(R0+Lb-W*.004));x.lineTo(cx+ca*(R0+Lb),cy+sa*(R0+Lb));x.stroke();
+    const lw=bwid*(1+(R0+La)/R0*.9);x.strokeStyle=i===hi?C.mid:C.acc;x.lineWidth=lw;x.beginPath();x.moveTo(cx+ca*R0,cy+sa*R0);x.lineTo(cx+ca*(R0+Math.max(La,W*.004)),cy+sa*(R0+Math.max(La,W*.004)));x.stroke();
+    if(i===hi){const mb=Math.round(20+hash(i,seed)*70),ma=Math.max(1,Math.round(mb*(1-P.up/100)));x.fillStyle=C.ink;x.font=`500 ${W*.017}px ${FM}`;const tx=`LAB ${String(i+1).padStart(2,'0')} · ${mb} MIN → ${ma} MIN`;const tw=x.measureText(tx).width;x.fillStyle=C.bg;x.fillRect(bx+W*.015,by+bh-W*.05,tw+W*.02,W*.032);x.fillStyle=C.ink;x.fillText(tx,bx+W*.025,by+bh-W*.027)}}
+  x.strokeStyle=C.ink;x.lineWidth=Math.max(1,W/600);x.beginPath();x.arc(cx,cy,R0*.92,0,7);x.stroke();x.fillStyle=C.ink;x.font=`800 ${R0*.62}px ${FC}`;x.textAlign='center';x.fillText(`-${P.up}%`,cx,cy+R0*.22);x.textAlign='left'}
+const PART={seed:-1,n:0,p:null};
+function sysBrief(x,W,H,P,t,ptr,C,seed){const {bx,by,bw,bh}=frameOf(W,H),n=Math.round(P.n);const tx=ptr.on?ptr.x*W:bx+bw*.72,ty=ptr.on?ptr.y*H:by+bh*.62;
+  const r=rngS(seed);const T=8;const L=W*.012;x.lineWidth=Math.max(.7,W/900);x.strokeStyle=C.ink;x.beginPath();
+  for(let i=0;i<n;i++){let px=bx+r()*bw,py=by+r()*bh;const life=((t*.08+r())%1);let first=true;
+    for(let k=0;k<T;k++){const a=(vnoise(px/W*3.2+seed,py/W*3.2+t*.15)-.5)*Math.PI*4*P.curl/100;const dx=tx-px,dy=ty-py,d=Math.hypot(dx,dy)+1;
+      const vx=Math.cos(a)*(1-P.pull/100)+dx/d*P.pull/100,vy=Math.sin(a)*(1-P.pull/100)+dy/d*P.pull/100;const sx=px+vx*L*(.6+life*3),sy=py+vy*L*(.6+life*3);if(d<W*.03)break;if(first){x.moveTo(px,py);first=false}x.lineTo(sx,sy);px=sx;py=sy}}
+  x.stroke();x.fillStyle=C.acc;x.beginPath();x.arc(tx,ty,W*.028,0,7);x.fill();x.strokeStyle=C.ink;x.lineWidth=Math.max(1.2,W/450);x.stroke()}
+const SYS={cores:sysCores,lots:sysLots,doors:sysDoors,live:sysLive,streams:sysStreams,labs:sysLabs,brief:sysBrief};
+function wrapText(x,text,X,Y,maxW,lh,maxLines){const words=text.split(' ');let line='',y=Y,n=0;for(const w of words){const t2=line?line+' '+w:w;if(x.measureText(t2).width>maxW&&line){x.fillText(line,X,y);line=w;y+=lh;n++;if(n>=maxLines-1){}}else line=t2}if(line)x.fillText(line,X,y);return y}
+function drawPoster(x,W,H,bi,t,ptr,o={}){const b=BOARDS[bi],S=ST[bi],C=PALS[S.pal];const {m,bx,by,bw,bh}=frameOf(W,H);
+  x.save();x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  x.save();x.beginPath();x.rect(bx,by,bw,bh);x.clip();SYS[b.id](x,W,H,S.p,t,ptr,C,S.seed);x.restore();
+  x.strokeStyle=C.ink;x.lineWidth=Math.max(1,W/500);x.strokeRect(bx,by,bw,bh);
+  x.fillStyle=C.ink;x.font=`500 ${W*.02}px ${FM}`;x.textBaseline='alphabetic';x.fillText(`RAJAT · ${String(bi+1).padStart(2,'0')} / 07`,m,H*.07);const yt=b.years.toUpperCase();x.fillText(yt,W-m-x.measureText(yt).width,H*.07);
+  x.fillRect(m,H*.08,W-m*2,Math.max(1,W/700));
+  try{x.fontStretch='condensed'}catch(e){}
+  let fs=W*.105;x.font=`700 condensed ${fs}px ${FD}`;x.fillStyle=C.ink;const ty=by+bh+W*.115;wrapText(x,b.title,m,ty,W-m*2,fs*.9,2);
+  try{x.fontStretch='normal'}catch(e){}
+  x.font=`500 ${W*.021}px ${FM}`;x.fillStyle=C.ink;x.fillText(b.sub.toUpperCase(),m,H*.885);
+  x.font=`500 ${W*.018}px ${FM}`;let cx=m;for(const s of b.stack){const tw=x.measureText(s).width+W*.024;if(cx+tw>W-m)break;x.strokeStyle=C.ink;x.lineWidth=Math.max(.8,W/800);x.strokeRect(cx,H*.905,tw,W*.04);x.fillText(s,cx+W*.012,H*.905+W*.027);cx+=tw+W*.012}
+  x.fillText('rajatkumarr.com',m,H*.965);x.fillStyle=C.acc;x.fillRect(W-m-W*.022,H*.965-W*.02,W*.022,W*.022);
+  if(o.stickers)for(const s of S.stk){const sz=W*.13;x.save();x.translate(s.x*W,s.y*H);x.rotate((s.r||0)*Math.PI/180);x.translate(-sz/2,-sz/2);STK[s.k](x,sz);x.restore()}
+  x.restore()}
+
+/* ======================= stickers ======================= */
+const STK={
+  dot:(x,s)=>{x.fillStyle='#FF4D12';x.strokeStyle='#0D0F12';x.lineWidth=s*.045;x.beginPath();x.arc(s/2,s/2,s*.4,0,7);x.fill();x.stroke()},
+  shipped:(x,s)=>{x.save();x.translate(s/2,s/2);x.rotate(-.18);x.strokeStyle='#FF4D12';x.lineWidth=s*.05;x.strokeRect(-s*.46,-s*.18,s*.92,s*.36);x.fillStyle='#FF4D12';x.font=`800 ${s*.2}px ${FD}`;x.textAlign='center';x.fillText('SHIPPED',0,s*.07);x.restore()},
+  set:(x,s)=>{x.fillStyle='#F6F7F8';x.strokeStyle='#0D0F12';x.lineWidth=s*.04;x.beginPath();x.moveTo(s*.12,s*.88);x.lineTo(s*.88,s*.88);x.lineTo(s*.12,s*.12);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(s*.26,s*.76);x.lineTo(s*.56,s*.76);x.lineTo(s*.26,s*.46);x.closePath();x.stroke()},
+  rls:(x,s)=>{x.fillStyle='#2448FF';x.fillRect(s*.06,s*.3,s*.88,s*.4);x.fillStyle='#F6F7F8';x.font=`700 ${s*.2}px ${FD}`;x.textAlign='center';x.fillText('RLS ✓',s/2,s*.57);x.textAlign='left'},
+  '800':(x,s)=>{x.fillStyle='#0D0F12';x.beginPath();x.arc(s/2,s/2,s*.44,0,7);x.fill();x.fillStyle='#FF4D12';x.font=`800 ${s*.3}px ${FC}`;x.textAlign='center';x.fillText('800',s/2,s*.6);x.textAlign='left'},
+  pencil:(x,s)=>{x.save();x.translate(s/2,s/2);x.rotate(-.75);x.fillStyle='#FF4D12';x.fillRect(-s*.36,-s*.07,s*.58,s*.14);x.fillStyle='#F6F7F8';x.beginPath();x.moveTo(s*.22,-s*.07);x.lineTo(s*.4,0);x.lineTo(s*.22,s*.07);x.fill();x.fillStyle='#0D0F12';x.beginPath();x.moveTo(s*.34,-s*.025);x.lineTo(s*.4,0);x.lineTo(s*.34,s*.025);x.fill();x.strokeStyle='#0D0F12';x.lineWidth=s*.025;x.strokeRect(-s*.36,-s*.07,s*.58,s*.14);x.restore()},
+  ok:(x,s)=>{x.fillStyle='#F6F7F8';x.strokeStyle='#0D0F12';x.lineWidth=s*.04;x.beginPath();x.arc(s/2,s/2,s*.4,0,7);x.fill();x.stroke();x.strokeStyle='#2448FF';x.lineWidth=s*.08;x.lineCap='round';x.beginPath();x.moveTo(s*.32,s*.52);x.lineTo(s*.45,s*.65);x.lineTo(s*.7,s*.36);x.stroke()},
+  quote:(x,s)=>{x.fillStyle='#F6F7F8';x.strokeStyle='#0D0F12';x.lineWidth=s*.035;x.beginPath();x.moveTo(s*.08,s*.18);x.lineTo(s*.92,s*.18);x.lineTo(s*.92,s*.68);x.lineTo(s*.42,s*.68);x.lineTo(s*.24,s*.86);x.lineTo(s*.26,s*.68);x.lineTo(s*.08,s*.68);x.closePath();x.fill();x.stroke();x.fillStyle='#0D0F12';x.font=`600 ${s*.13}px ${FD}`;x.fillText('end to end',s*.16,s*.48)}
+};
+const STK_KEYS=Object.keys(STK);
+function stkCanvas(k,px){const c=document.createElement('canvas'),d=Math.min(2,devicePixelRatio||1);c.width=c.height=Math.round(px*d);const x=c.getContext('2d');x.scale(d,d);STK[k](x,px);return c}
+
+/* ======================= the studio ======================= */
+let cur=0,tool='sel',stripX=0,DPR=Math.min(2,devicePixelRatio||1),bw=300,bh=400,gap=56;
+const ptr={x:.5,y:.5,on:false},remotePtr={x:.5,y:.5,on:false};
+const stage=$('stage'),strip=$('strip');
+const boards=BOARDS.map((b,i)=>{const el=document.createElement('div');el.className='board';el.innerHTML=`<span class="name">${String(i+1).padStart(2,'0')} · ${b.name}</span><div class="poster"><canvas></canvas><div class="slayer"></div></div>`;strip.appendChild(el);
+  el.addEventListener('click',()=>{if(i!==cur)select(i)});return{el,cv:el.querySelector('canvas'),sl:el.querySelector('.slayer'),dirty:true}});
+function layout(){const W=stage.clientWidth,H=stage.clientHeight;const small=W<700;bh=Math.max(240,H-(small?70:100));bw=bh*.75;if(bw>W-(small?48:150)){bw=W-(small?48:150);bh=bw/.75}gap=small?28:56;
+  boards.forEach((B,i)=>{Object.assign(B.el.style,{left:i*(bw+gap)+'px',top:((H-bh)/2+12)+'px',width:bw+'px',height:bh+'px'});B.cv.width=Math.round(bw*DPR);B.cv.height=Math.round(bh*DPR);B.dirty=true;renderStickers(i)})}
+const ro=new ResizeObserver(layout);ro.observe(stage);
+// layers
+$('layers').innerHTML=BOARDS.map((b,i)=>`<button class="layer" data-i="${i}"><canvas width="72" height="96"></canvas><span><b>${b.name}</b><span class="lab">${b.years}</span></span></button>`).join('');
+const thumbs=[...$('layers').querySelectorAll('canvas')];
+$('layers').addEventListener('click',e=>{const b=e.target.closest('.layer');if(b)select(+b.dataset.i)});
+function drawThumb(i,t){const c=thumbs[i];drawPoster(c.getContext('2d'),72,96,i,t,{on:false},{stickers:true})}
+// stickers tray
+$('stickers').innerHTML=STK_KEYS.map(k=>`<div class="stk" data-k="${k}" role="button" tabindex="0" aria-label="Sticker ${k}"></div>`).join('');
+$('stickers').querySelectorAll('.stk').forEach(el=>el.appendChild(stkCanvas(el.dataset.k,48)));
+// the properties panel
+function props(){const b=BOARDS[cur],S=ST[cur];
+  $('props').innerHTML=`<div class="sec ttl"><span class="lab">${String(cur+1).padStart(2,'0')} / 07 · ${b.years}</span><b>${b.name}</b><p>${b.sub}</p></div>
+  <div class="sec"><div class="lab"><span>System</span><span>live</span></div><div class="ctl">${b.params.map(([k,l,mn,mx,st,,u])=>`<label class="row"><span class="lab">${l}<span id="v_${k}">${S.p[k]}${u||''}</span></span><input type="range" id="r_${k}" min="${mn}" max="${mx}" step="${st}" value="${S.p[k]}"></label>`).join('')}
+  ${b.tog?`<label class="tog"><span class="lab" style="color:var(--ink)">${b.tog[1]}</span><input type="checkbox" id="t_${b.tog[0]}" ${S.p[b.tog[0]]?'checked':''}></label>`:''}</div></div>
+  <div class="sec"><div class="lab"><span>Palette</span><span>${PALS[S.pal].n}</span></div><div class="pals">${PALS.map((p,i)=>`<button class="pal" data-p="${i}" aria-pressed="${i===S.pal}" aria-label="${p.n}" title="${p.n}"><i style="background:${p.bg}"></i><i style="background:${p.ink}"></i><i style="background:${p.acc}"></i></button>`).join('')}</div></div>
+  <div class="sec"><div class="acts"><button class="btn" id="pMix">Remix</button><button class="btn pri" id="pExp">Export</button></div></div>
+  <div class="sec"><div class="lab"><span>The work</span></div><dl class="facts">${b.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p style="margin:10px 0 0"><a class="link" href="${b.link}" target="_blank" rel="noopener">${b.linkT} ↗</a></p></div>`;
+  b.params.forEach(([k,,mn,mx,,,u])=>{const r=$('r_'+k);const paint=()=>r.style.setProperty('--p',((r.value-mn)/(mx-mn)*100)+'%');paint();r.addEventListener('input',()=>{S.p[k]=+r.value;$('v_'+k).textContent=r.value+(u||'');paint();changed()})});
+  if(b.tog)$('t_'+b.tog[0]).addEventListener('change',e=>{S.p[b.tog[0]]=e.target.checked;changed()});
+  $('props').querySelectorAll('.pal').forEach(el=>el.addEventListener('click',()=>{S.pal=+el.dataset.p;props();changed()}));
+  $('pMix').addEventListener('click',remix);$('pExp').addEventListener('click',exportPoster)}
+function syncProps(){const b=BOARDS[cur],S=ST[cur];b.params.forEach(([k,,mn,mx,,,u])=>{const r=$('r_'+k);if(!r)return;r.value=S.p[k];$('v_'+k).textContent=S.p[k]+(u||'');r.style.setProperty('--p',((S.p[k]-mn)/(mx-mn)*100)+'%')});if(b.tog){const c=$('t_'+b.tog[0]);if(c)c.checked=!!S.p[b.tog[0]]}}
+function changed(){boards[cur].dirty=true;sendScreen()}
+function select(i){cur=(i+BOARDS.length)%BOARDS.length;boards.forEach((B,k)=>B.el.classList.toggle('cur',k===cur));$('layers').querySelectorAll('.layer').forEach((b,k)=>b.setAttribute('aria-current',k===cur));props();sendScreen();
+  const L=$('layers').children[cur];if(L&&L.scrollIntoView&&innerWidth<=900)L.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'})}
+function remix(){const b=BOARDS[cur],S=ST[cur];S.seed=Math.floor(Math.random()*9999)+1;b.params.forEach(([k,,mn,mx,st])=>{S.p[k]=Math.round((mn+Math.random()*(mx-mn))/st)*st});syncProps();changed();toast('Remixed. Every state is a poster.')}
+let tT=0;function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(tT);tT=setTimeout(()=>t.style.opacity=0,2200)}
+$('tMix').addEventListener('click',remix);$('nPrev').addEventListener('click',()=>select(cur-1));$('nNext').addEventListener('click',()=>select(cur+1));
+function setTool(t){tool=t;$('tSel').setAttribute('aria-pressed',t==='sel');$('tStk').setAttribute('aria-pressed',t==='stk');if(t==='stk'){$('secStk').scrollIntoView({block:'nearest',behavior:'smooth'});$('secStk').animate([{background:'#FFE7DC'},{background:'transparent'}],{duration:900})}}
+$('tSel').addEventListener('click',()=>setTool('sel'));$('tStk').addEventListener('click',()=>setTool('stk'));
+
+/* pointer over the poster, and wheel between posters */
+function posterRect(){return boards[cur].el.querySelector('.poster').getBoundingClientRect()}
+stage.addEventListener('pointermove',e=>{const r=posterRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;ptr.on=x>=0&&x<=1&&y>=0&&y<=1;ptr.x=x;ptr.y=y;if(ptr.on)$('coords').textContent=`x ${Math.round(x*1500)} · y ${Math.round(y*2000)} · ${BOARDS[cur].name}`});
+stage.addEventListener('pointerleave',()=>ptr.on=false);
+let wAcc=0,wT=0;stage.addEventListener('wheel',e=>{if(innerWidth<=900&&Math.abs(e.deltaX)<Math.abs(e.deltaY))return;e.preventDefault();wAcc+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;const now=performance.now();if(now-wT>420&&Math.abs(wAcc)>60){select(cur+Math.sign(wAcc));wT=now;wAcc=0}if(now-wT>800)wAcc*=.6},{passive:false});
+let swX=null;stage.addEventListener('touchstart',e=>{if(e.touches.length===1)swX=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});stage.addEventListener('touchend',e=>{if(!swX)return;const t=e.changedTouches[0],dx=t.clientX-swX[0],dy=t.clientY-swX[1];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!dragging)select(cur+(dx<0?1:-1));swX=null});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;const k=e.key.toLowerCase();if(e.key==='ArrowRight')select(cur+1);else if(e.key==='ArrowLeft')select(cur-1);else if(k==='r')remix();else if(k==='e')exportPoster();else if(k==='v')setTool('sel');else if(k==='s')setTool('stk');else if(k==='p')pair();else if(e.key==='Escape'){['ovPair','ovNoRoom','ovImg','ovPick'].forEach(id=>$(id).hidden=true)}});
+
+/* ======================= stickers: drag on, drag about, double-click off ======================= */
+let dragging=null;
+function renderStickers(i){const B=boards[i];B.sl.innerHTML='';ST[i].stk.forEach((s,k)=>{const el=document.createElement('div');el.className='placed';el.style.left=s.x*100+'%';el.style.top=s.y*100+'%';el.style.setProperty('--r',(s.r||0)+'deg');el.appendChild(stkCanvas(s.k,Math.max(40,bw*.13)));el.dataset.k=k;B.sl.appendChild(el);
+  el.addEventListener('pointerdown',e=>{if(i!==cur)return;e.stopPropagation();e.preventDefault();startMove(i,k,el,e)});el.addEventListener('dblclick',()=>{ST[i].stk.splice(k,1);renderStickers(i);B.dirty=true;toast('Peeled off.')})})}
+function startMove(i,k,el,e){el.classList.add('drag');const pr=posterRect();let lastTap=el._t||0;const now=performance.now();if(now-lastTap<320){ST[i].stk.splice(k,1);renderStickers(i);return}el._t=now;dragging=true;
+  const mv=ev=>{const x=clamp((ev.clientX-pr.left)/pr.width,0,1),y=clamp((ev.clientY-pr.top)/pr.height,0,1);ST[i].stk[k].x=x;ST[i].stk[k].y=y;el.style.left=x*100+'%';el.style.top=y*100+'%'};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);el.classList.remove('drag');dragging=null;sendScreen()};addEventListener('pointermove',mv);addEventListener('pointerup',up)}
+$('stickers').addEventListener('pointerdown',e=>{const s=e.target.closest('.stk');if(!s)return;e.preventDefault();const k=s.dataset.k;const g=document.createElement('div');g.className='ghost';g.appendChild(stkCanvas(k,64));document.body.appendChild(g);dragging=true;
+  const mv=ev=>{g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'};mv(e);
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);g.remove();dragging=null;const r=posterRect();const x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+    if(x>=0&&x<=1&&y>=0&&y<=1){ST[cur].stk.push({k,x,y,r:Math.round((Math.random()-.5)*16)});renderStickers(cur);boards[cur].dirty=true;toast('Stuck on. It prints with the poster.')}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+$('stickers').addEventListener('keydown',e=>{const s=e.target.closest('.stk');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ST[cur].stk.push({k:s.dataset.k,x:.25+Math.random()*.5,y:.25+Math.random()*.4,r:0});renderStickers(cur)}});
+
+/* ======================= export: the current state, printed at 1500 × 2000 ======================= */
+let DL=null;(async()=>{try{DL=await window.claude?.use?.('downloads')}catch(e){}})();
+async function exportPoster(){const c=document.createElement('canvas');c.width=1500;c.height=2000;drawPoster(c.getContext('2d'),1500,2000,cur,clock,cur===remoteCur&&remotePtr.on?remotePtr:ptr.on?ptr:{on:false},{stickers:true});
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));const name=`rajat-${BOARDS[cur].id}-${ST[cur].seed}.png`;
+  if(DL){try{await DL.save({filename:name,data:blob});toast('Poster saved.');return}catch(e){if(e&&e.code==='declined'){toast('Not saved.');return}if(e&&e.code==='rate_limited'){toast('One moment, then try again.');return}}}
+  $('imgOut').src=c.toDataURL('image/png');$('ovImg').hidden=false}
+$('bExport').addEventListener('click',exportPoster);$('imgClose').addEventListener('click',()=>$('ovImg').hidden=true);
+
+/* ======================= a phone as the remote, through the page's live room ======================= */
+let ROOM=null,PR_=null,pairCode=null,remoteCur=-1,lastSeq={mix:0,exp:0,p:0},remoteMode=false;
+(async()=>{try{ROOM=await window.claude?.use?.('room')}catch(e){ROOM=null}if(ROOM&&COARSE)showUseRemote()})();
+function sendScreen(){if(PR_&&!remoteMode)PR_.presence({role:'screen',ab:cur,p:ST[cur].p,pal:ST[cur].pal}).catch(()=>{})}
+async function pair(){if(!ROOM){$('ovNoRoom').hidden=false;return}$('ovPair').hidden=false;if(PR_){return}
+  pairCode=String(1000+Math.floor(Math.random()*9000));$('pCode').textContent=pairCode;
+  try{PR_=await ROOM.join('studio-'+pairCode);await ROOM.presence({screen:pairCode,name:'Studio'});sendScreen();
+    PR_.onPeers(ch=>{const rm=ch.peers.find(p=>!p.sameTab&&p.presence&&p.presence.role==='remote');$('pPhone').hidden=!rm;$('pState').textContent=rm?'Phone connected. Close this and play from the phone.':'Waiting for a phone…';
+      if(!rm){remotePtr.on=false;return}const r=rm.presence;if(typeof r.ab==='number'&&r.ab>=0&&r.ab<BOARDS.length&&r.ab!==cur)select(r.ab);remoteCur=cur;
+      if(r.p&&typeof r.ps==='number'&&r.ps!==lastSeq.p){lastSeq.p=r.ps;const b=BOARDS[cur];b.params.forEach(([k,,mn,mx])=>{const v=Number(r.p[k]);if(Number.isFinite(v))ST[cur].p[k]=clamp(v,mn,mx)});if(b.tog&&typeof r.p[b.tog[0]]==='boolean')ST[cur].p[b.tog[0]]=r.p[b.tog[0]];syncProps();boards[cur].dirty=true}
+      if(Array.isArray(r.pad)){remotePtr.x=clamp(+r.pad[0]||0,0,1);remotePtr.y=clamp(+r.pad[1]||0,0,1);remotePtr.on=!!r.padOn}
+      if(typeof r.mix==='number'&&r.mix!==lastSeq.mix){if(lastSeq.mix)remix();lastSeq.mix=r.mix}if(typeof r.exp==='number'&&r.exp!==lastSeq.exp){if(lastSeq.exp)exportPoster();lastSeq.exp=r.exp}})}
+  catch(e){$('pState').textContent='Could not open the room here.'}}
+async function unpair(){if(PR_){try{await PR_.leave()}catch(e){}PR_=null}try{ROOM&&ROOM.presence({screen:null})}catch(e){}$('pPhone').hidden=true;$('ovPair').hidden=true;remotePtr.on=false}
+$('tPair').addEventListener('click',pair);$('pClose').addEventListener('click',()=>$('ovPair').hidden=true);$('pStop').addEventListener('click',unpair);$('nrClose').addEventListener('click',()=>$('ovNoRoom').hidden=true);
+// the phone side
+function showUseRemote(){const b=document.createElement('button');b.className='btn';b.textContent='Use as remote';b.addEventListener('click',pickScreen);$('tPair').after(b)}
+function pickScreen(){const list=ROOM.peers().filter(p=>!p.sameTab&&p.presence&&typeof p.presence.screen==='string');$('pickList').innerHTML=list.length?'':'<p class="lab">No screen yet. On your computer, open this page and press the phone button (Pair).</p>';
+  list.forEach(p=>{const bt=document.createElement('button');bt.className='btn';bt.textContent='Screen '+String(p.presence.screen).slice(0,6);bt.addEventListener('click',()=>{$('ovPick').hidden=true;becomeRemote(String(p.presence.screen))});$('pickList').appendChild(bt)});$('ovPick').hidden=false}
+$('pickClose').addEventListener('click',()=>$('ovPick').hidden=true);
+let RS={ab:0,p:{},ps:0,pad:[.5,.5],padOn:false,mix:0,exp:0},RR=null;
+async function becomeRemote(code){try{RR=await ROOM.join('studio-'+code)}catch(e){toast('Could not reach that screen.');return}remoteMode=true;$('remote').hidden=false;
+  const scr=()=>RR.peers().find(p=>!p.sameTab&&p.presence&&p.presence.role==='screen');const s=scr();if(s){RS.ab=s.presence.ab|0;RS.p=Object.assign({},s.presence.p||{})}else{RS.p=Object.assign({},ST[0].p)}
+  RR.onPeers(ch=>{$('rState').lastChild.textContent=scr()?'Connected':'Screen gone'});renderRemote();push()}
+function push(){if(RR)RR.presence(Object.assign({role:'remote'},RS)).catch(()=>{})}
+function renderRemote(){$('rLayers').innerHTML=BOARDS.map((b,i)=>`<button data-i="${i}" aria-current="${i===RS.ab}">${b.name}</button>`).join('');const b=BOARDS[RS.ab];if(!RS.p||Object.keys(RS.p).length===0||!(b.params[0][0] in RS.p)){RS.p={};b.params.forEach(([k,,,,,d])=>RS.p[k]=d);if(b.tog)RS.p[b.tog[0]]=b.tog[2]}
+  $('rCtl').innerHTML=b.params.map(([k,l,mn,mx,st])=>`<label class="row"><span class="lab">${l}<span>${RS.p[k]}</span></span><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${RS.p[k]}"></label>`).join('')+(b.tog?`<label class="tog"><span class="lab" style="color:var(--ink)">${b.tog[1]}</span><input type="checkbox" data-t="${b.tog[0]}" ${RS.p[b.tog[0]]?'checked':''}></label>`:'');
+  $('rCtl').querySelectorAll('input[type=range]').forEach(r=>r.addEventListener('input',()=>{RS.p[r.dataset.k]=+r.value;r.previousElementSibling.lastChild.textContent=r.value;RS.ps++;push()}));
+  const tg=$('rCtl').querySelector('input[data-t]');if(tg)tg.addEventListener('change',()=>{RS.p[tg.dataset.t]=tg.checked;RS.ps++;push()})}
+$('rLayers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;RS.ab=+b.dataset.i;RS.p={};renderRemote();RS.ps++;push()});
+{const pad=$('rPad'),dot=$('rDot');const mv=e=>{const r=pad.getBoundingClientRect();RS.pad=[clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)];dot.style.left=RS.pad[0]*100+'%';dot.style.top=RS.pad[1]*100+'%';push()};
+  pad.addEventListener('pointerdown',e=>{try{pad.setPointerCapture(e.pointerId)}catch(_){}RS.padOn=true;mv(e)});pad.addEventListener('pointermove',e=>{if(RS.padOn)mv(e)});['pointerup','pointercancel'].forEach(k=>pad.addEventListener(k,()=>{RS.padOn=false;push()}))}
+$('rMix').addEventListener('click',()=>{RS.mix++;push()});$('rExp').addEventListener('click',()=>{RS.exp++;push();toast('The screen is printing it.')});
+$('rLeave').addEventListener('click',async()=>{try{RR&&await RR.leave()}catch(e){}RR=null;remoteMode=false;$('remote').hidden=true});
+
+/* ======================= the loop ======================= */
+let clock=0,last=performance.now(),thumbT=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;clock+=dt;
+  const W=stage.clientWidth;const target=W/2-(cur*(bw+gap)+bw/2);stripX=RM?target:damp(stripX,target,9,dt);strip.style.transform=`translate3d(${stripX.toFixed(1)}px,0,0)`;
+  const p=remotePtr.on&&PR_?remotePtr:ptr;
+  boards.forEach((B,i)=>{const vis=Math.abs(i-cur)<=1;if(i===cur){drawPoster(B.cv.getContext('2d'),B.cv.width,B.cv.height,i,clock,p);B.dirty=false}else if(vis&&B.dirty){drawPoster(B.cv.getContext('2d'),B.cv.width,B.cv.height,i,clock,{on:false});B.dirty=false}});
+  thumbT-=dt;if(thumbT<=0){thumbT=.6;BOARDS.forEach((b,i)=>drawThumb(i,clock))}}
+
+/* ======================= the opening: a dot, a streak of light, the name, then the tools appear ======================= */
+function intro(){const ov=$('intro'),cv=$('introCv'),x=cv.getContext('2d');let t0=performance.now(),done=false;
+  const end=()=>{if(done)return;done=true;ov.style.transition='opacity .6s';ov.style.opacity=0;setTimeout(()=>ov.remove(),650);$('app').animate([{opacity:0,transform:'scale(.985)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,0,0,1)'})};
+  ov.addEventListener('click',end);$('iskip').addEventListener('click',e=>{e.stopPropagation();end()});addEventListener('keydown',end,{once:true});
+  if(RM){setTimeout(end,600);return}
+  const f=()=>{if(done)return;const W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}x.setTransform(d,0,0,d,0,0);const s=(performance.now()-t0)/1000;
+    x.fillStyle='#F6F7F8';x.fillRect(0,0,W,H);const g=28;x.fillStyle='rgba(13,15,18,.16)';for(let X=W/2%g;X<W;X+=g)for(let Y=H/2%g;Y<H;Y+=g){x.fillRect(X-1,Y-1,2,2)}
+    const k=Math.min(1,Math.max(0,(s-.45)/.6)),e=1-Math.pow(1-k,3);const len=e*W*.9;const y=H/2+Math.min(150,W*.105);
+    if(s<.45){const r=4+Math.sin(s*14)*1.5;x.fillStyle='#FF4D12';x.beginPath();x.arc(W/2,y,r,0,7);x.fill()}else{const gr=x.createLinearGradient(W/2-len/2,0,W/2+len/2,0);gr.addColorStop(0,'rgba(255,77,18,0)');gr.addColorStop(.5,'#FF4D12');gr.addColorStop(1,'rgba(255,77,18,0)');x.fillStyle=gr;x.fillRect(W/2-len/2,y-2,len,4);
+      x.globalAlpha=.25*(1-k);x.fillRect(W/2-len/2,y-14,len,28);x.globalAlpha=1}
+    const w=$('iw'),sub=$('is');const a=Math.min(1,Math.max(0,(s-.95)/.35));w.style.opacity=a;w.style.transform=`translate(-50%,-55%) scale(${1.12-.12*(1-Math.pow(1-a,3))})`;sub.style.opacity=Math.min(1,Math.max(0,(s-1.45)/.4));
+    if(s>3.1)end();else requestAnimationFrame(f)};f()}
+(async()=>{await Promise.race([Promise.all([`700 condensed 40px ${FD}`,`700 40px ${FD}`,`500 20px ${FM}`,`800 30px ${FC}`].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
+  layout();select(0);requestAnimationFrame(t=>{last=t;frame(t)});intro()})();
+}
+</script>

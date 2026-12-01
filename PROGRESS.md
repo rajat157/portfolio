@@ -29,6 +29,11 @@
     before/after on his site, with whether the walk follows it (16 yes, 3 partly, 1 not yet).
   - Rajat: don't use his full name, just "Rajat". Done in the walk, the lab and the laws page (his email and domain
     stay as contact details). The live site still shows the full name: ask before changing it.
+  - 2026-12-01: eight more reels → "a very unique portfolio, a visual treat, three implementations".
+    `design/concepts/` (+ README with what each reel showed): A Etched (engraved graphic-novel plates, hold-to-act),
+    B Studio (seven generative posters with sliders, stickers, export; phone-remote code present, but publishing
+    with the `room` capability was blocked), C Theatre (night gallery, off-axis "window" camera).
+    Links in the README. NEXT: Rajat reviews the three and picks or mixes.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:

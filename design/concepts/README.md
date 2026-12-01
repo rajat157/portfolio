@@ -1,0 +1,71 @@
+# Three portfolio concepts (2026-12-01)
+
+Rajat sent eight reels and asked for "a very unique portfolio… a visual treat, an experience", in three different
+implementations, mixing what the reels show. Each concept is one self-contained file. All three use his own work and
+record, and call him just "Rajat".
+
+| | Concept | File | Live (private) |
+|---|---|---|---|
+| A | **Etched**: the career as an engraved graphic novel | `etched.html` | https://claude.ai/artifact/6fBvrQ7fE9h2ZKGBHsw9xN |
+| B | **Studio**: the work as seven generative posters you operate | `studio.html` | https://claude.ai/artifact/3BDrMaV4WqDQ17Tmm9fu1X |
+| C | **Theatre**: a night gallery seen through a window | `theatre.html` | https://claude.ai/artifact/6pnN36rn2jkjzX5YNDkon6 |
+
+## What the reels showed
+
+Screenshots were taken from each video (one frame every 0.5–1 s); the captions were read too.
+
+1. **Dcvgqsuv3Rs** (setupsai): Book of Shapes, a site of generative SVG patterns. Each pattern has sliders, and any
+   state becomes a printable poster.
+2. **DeM4Xlhhkgu** (marcelodesignxh): "Stop designing boring hero sections". Wireframes turn into finished heroes:
+   stepped cut-out shapes, curved image masks, a glowing logo reveal.
+3. **De1njZtRl4t** (samanastudios): "The future of web design". A scroll-driven illustrated story (the Nootturno
+   experience): red and black engraved art, one spot colour, comic-panel cuts, hold-to-pour interactions.
+4. **DeRTIdJhAmf** (_fojciko): head tracking plus a gaussian-splat scene, so the screen feels like a window into a
+   real room.
+5. **DfIYxtGR8Vu** (ascenta.studio): "This is the future of websites". 3D product walls (sneakers, perfume) controlled
+   from a phone.
+6. **Dfg2T-WNP1z** (uijonah): "Most sites get looked at. Ours get played with." Only the cover frame and caption could
+   be seen: Instagram asked for a login before showing the video.
+7. **DeKUZvGsiDk** (motionloved): a motion reel: a dot becomes a streak of light, then a title; particle fields, a
+   rippling grid, a gauge, a render queue.
+8. **DfzFIF3uvxO** (bachynskyi_ui): a roundup of sites: Shopify Editions' painted scenes, 3D type, Intel|Alio,
+   floating glass objects, a 3D character.
+
+## The three concepts
+
+**A · Etched** (reels 3, 7, 8 and the Drafted game). Eight plates, from the cover to the tower: the first line,
+SahasraT, the gatehouse, the team of six, the lab foundry, the market, the independent quarter.
+- Every plate is a real 3D set drawn live in engraved, hatched ink, with orange as the only colour.
+- Scrolling turns the plates with comic-panel cuts: a slanted edge, a stepped edge, an iris, shutters.
+- Each plate has one moment you hold to make happen (answer the phone, throw the main switch, ring the bell). It then
+  turns orange, and its number counts up.
+- Speech balloons sit over the people. An optional "Read aloud" uses a Claude voice.
+
+**B · Studio** (reels 1, 2, 5, 7). The portfolio as a design tool.
+- Seven posters, each a generative system drawn from one piece of work:
+  - SahasraT as isometric racks;
+  - Offpriced as a lot grid;
+  - Staffing ops as five walled tenants with an RLS switch;
+  - lucif3r as noise rings with one on air;
+  - Tredye as 800 streams with divergence alerts;
+  - Labbuild as a speed-up sunburst;
+  - the brief as a flow field toward you.
+- Sliders, four palettes, Remix, stickers to drag on, and "Export poster" (a 1500 × 2000 PNG).
+- It opens like the motion reel: a dot, a streak of light, then the name.
+- A phone can be the remote (reel 5), through the page's live room. Publishing with the room was blocked in this
+  session, so the published copy shows "not available here" for pairing. The code is in the file.
+
+**C · Theatre** (reels 4, 8). A dark gallery hall with six works and one empty plinth.
+- The screen is a window: an off-axis camera follows the pointer (or a drag on a phone), so the hall shifts like a
+  real room behind glass. That stands in for head tracking, because a published page can't use the camera.
+- Spotlights, a reflective floor, dust in the light. Each exhibit wakes as you walk up.
+- "Look closer" opens its label card with the case study and one control.
+- The empty plinth is the brief.
+
+## Verified (headless Chromium, software WebGL; no page errors)
+
+- **Etched**: every plate at rest and after its hold, the cuts mid-scroll, and the phone (390 × 844).
+- **Studio**: the intro, all seven posters with the pointer, a sticker drag, remix, export (the image fallback, since
+  file downloads don't run outside claude.ai), the pairing dialog, and the phone layout.
+- **Theatre**: the door, all seven exhibits, "look closer" on four, and the phone.
+- **Not checked**: a real GPU or phone (frame rates), the Claude voice, the phone remote between two real devices.
