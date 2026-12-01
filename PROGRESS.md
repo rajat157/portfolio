@@ -33,7 +33,9 @@
     `design/concepts/` (+ README with what each reel showed): A Etched (engraved graphic-novel plates, hold-to-act),
     B Studio (seven generative posters with sliders, stickers, export; phone-remote code present, but publishing
     with the `room` capability was blocked), C Theatre (night gallery, off-axis "window" camera).
-    Links in the README. NEXT: Rajat reviews the three and picks or mixes.
+    Links in the README. Rajat liked Etched but "why is everything hollow? It should be solid" + more variations →
+    Etched now has solid tone fills, solid ink people, walled towers, and five print styles (engraving, woodcut,
+    risograph, ink wash, scratchboard; keys 1–5, `#woodcut` links). NEXT: he picks a style.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:

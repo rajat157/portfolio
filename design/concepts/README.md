@@ -40,6 +40,16 @@ SahasraT, the gatehouse, the team of six, the lab foundry, the market, the indep
 - Each plate has one moment you hold to make happen (answer the phone, throw the main switch, ring the bell). It then
   turns orange, and its number counts up.
 - Speech balloons sit over the people. An optional "Read aloud" uses a Claude voice.
+- Update (Rajat: "why is everything hollow? It should be solid. More variations"):
+  - Surfaces now have a solid tone under the lines, so nothing reads as see-through.
+  - The people are solid ink, and the towers are buildings with walls, not open frames.
+  - Five print styles of the same plates, switched with the buttons at the top or keys 1–5 (a Style button on
+    phones; a link like `#woodcut` opens one directly):
+    - **Engraving**: a solid tone plus fine hatching. The default.
+    - **Woodcut**: lit wood stays paper; shadows are solid black, carved with white gouges.
+    - **Risograph**: paper, a blue halftone and deep blue-ink shadows, with orange as a second ink.
+    - **Ink wash**: soft grey-blue washes in steps, with ink for the darkest parts.
+    - **Scratchboard**: a black board with the light scratched out of it in white.
 
 **B · Studio** (reels 1, 2, 5, 7). The portfolio as a design tool.
 - Seven posters, each a generative system drawn from one piece of work:

@@ -11,7 +11,7 @@
 } }
 </script>
 <style>
-/* VOICE occasion: a printed graphic novel of ten years of work, read by scrolling, one plate at a time
+/* VOICE occasion: a printed graphic novel of ten years of work, read by scrolling, one plate at a time; five print styles to compare
    IDEA an engraver's book of plates: every scene is a real 3D set drawn live in hatched ink, with one spot colour
    PICTURE the full-screen plate itself; comic panels cut between plates; the reader's hold presses the moment into orange
    COLOUR plate paper #F4F4F1, ink #0D0F12, spot orange #FF4D12 (the only colour; it marks what you made happen)
@@ -19,6 +19,18 @@
    LAYOUT the plate fills the screen inside a printed border; narrator box top left, title bottom left, hold button bottom centre, plate rail right; on a phone the same, stacked */
 :root{color-scheme:light;--paper:#F4F4F1;--ink:#0D0F12;--graphite:#4F5560;--hair:#C9CBC6;--or:#FF4D12;--dor:#C93400;--fd:'Instrument Sans',Arial,sans-serif;--fs:'Instrument Serif',Georgia,serif;--fm:'Martian Mono',ui-monospace,monospace;--fc:'Doto',monospace;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--g:max(3vw,16px)}
 :root[data-theme=dark]{color-scheme:light}
+html[data-style=woodcut]{--paper:#EFEAE0}
+html[data-style=riso]{--paper:#F3EFE6;--ink:#1B2A80;--graphite:#4A5487;--dor:#E2471A}
+html[data-style=wash]{--paper:#F4F2ED;--graphite:#556178}
+html[data-style=scratch]{--paper:#0D0E11;--ink:#EDE9E0;--graphite:#9A9EA6;--hair:#3A3D44;--dor:#FF6A33}
+.styles{top:calc(var(--st) + 22px);left:50%;transform:translateX(-50%);display:flex;border:1px solid var(--ink);background:var(--paper);pointer-events:auto}
+.styles button{font:500 11px/1 var(--fm);letter-spacing:.06em;text-transform:uppercase;border:0;border-left:1px solid var(--ink);background:transparent;color:var(--ink);padding:0 11px;min-height:34px;cursor:pointer;white-space:nowrap}
+.styles button:first-child{border-left:0}
+.styles button kbd{font:inherit;opacity:.5;margin-right:6px}
+.styles button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.styles button[aria-checked=true] kbd{opacity:.7}
+#bStyle{display:none}
+@media (max-width:1180px){.styles{display:none}#bStyle{display:inline-flex}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--paper)}
@@ -71,8 +83,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 .hold button.done{background:var(--or);border-color:var(--ink)}
 .hold .lab{background:var(--paper);padding:3px 7px;border:1px solid var(--ink);color:var(--ink)}
 /* a speech balloon pinned to whoever is speaking */
-.bub{position:fixed;left:0;top:0;z-index:3;pointer-events:none;max-width:min(290px,60vw);background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:9px 13px;font:500 15px/1.35 var(--fd);transition:opacity .3s;will-change:transform}
-.bub::after{content:'';position:absolute;left:22px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:skewX(28deg) rotate(45deg)}
+.bub{position:fixed;left:0;top:0;z-index:3;pointer-events:none;max-width:min(290px,60vw);background:#fff;color:#0D0F12;border:1.5px solid #0D0F12;border-radius:18px;padding:9px 13px;font:500 15px/1.35 var(--fd);transition:opacity .3s;will-change:transform}
+.bub::after{content:'';position:absolute;left:22px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:1.5px solid #0D0F12;border-bottom:1.5px solid #0D0F12;transform:skewX(28deg) rotate(45deg)}
 .bub b{display:block;font:500 10px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--dor);margin-bottom:4px}
 /* the rail of plates */
 .rail{right:calc(var(--sr) + 24px);top:50%;transform:translateY(-50%);display:grid;gap:4px;pointer-events:auto}
@@ -115,15 +127,16 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--fd);o
 <canvas id="cv" aria-label="An engraved scene from the current plate"></canvas>
 <div id="track"></div>
 <div class="plate" aria-hidden="true"></div>
-<div class="ui brand"><b>Rajat<i></i></b><span class="lab">An engraved novel in nine plates</span></div>
-<div class="ui tools"><button class="tb" id="bRead" aria-pressed="false" title="Read the narration aloud in a Claude voice">Read aloud</button><button class="tb" id="bSnd" aria-pressed="false">Sound</button></div>
+<div class="ui brand"><b>Rajat<i></i></b><span class="lab">A novel in nine plates</span></div>
+<div class="ui styles" id="styles" role="radiogroup" aria-label="Print style"></div>
+<div class="ui tools"><button class="tb" id="bStyle" title="Change the print style">Style</button><button class="tb" id="bRead" aria-pressed="false" title="Read the narration aloud in a Claude voice">Read aloud</button><button class="tb" id="bSnd" aria-pressed="false">Sound</button></div>
 <div class="ui cap off" id="cap" aria-live="polite"><span class="lab" id="capK"></span><div id="capT"></div></div>
 <div class="ui ttl" id="ttl"><div class="k lab"><span id="tK"></span><i></i><span id="tW"></span></div><h2 id="tT"></h2></div>
 <div class="ui count" id="count"><b id="cN"></b><span class="lab" id="cL"></span></div>
 <div class="ui hold off" id="hold"><button id="hBtn" aria-label="Hold"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg><b>Hold</b></button><span class="lab" id="hL"></span></div>
 <nav class="ui rail" id="rail" aria-label="Plates"></nav>
 <div class="ui end off" id="end" role="dialog" aria-labelledby="endT"><span class="lab">Plate VIII · the end of the book</span><h3 id="endT">The sheet is still open</h3><p>Ten years of lines, from a support queue to an architect's desk. What is slowing your business down? That is where the next plate goes.</p><div class="acts"><a class="btn pri" href="https://www.rajatkumarr.com/contact" target="_blank" rel="noopener">Send a brief</a><a class="btn" href="https://www.rajatkumarr.com/projects" target="_blank" rel="noopener">The work</a><button class="btn" id="bAgain">Read again</button></div><p class="mail" id="mail"></p></div>
-<p class="ui hint" id="hint">Scroll to turn the plates</p>
+<p class="ui hint" id="hint">Scroll to turn the plates · keys 1–5 change the print</p>
 <div class="boot" id="boot"><b>Inking the plates…</b></div>
 <script type="module">
 import * as THREE from 'three';
@@ -151,25 +164,47 @@ const PAPER=new THREE.Color('#F4F4F1'),INK=new THREE.Color('#0D0F12'),ORANGE=new
 // Each surface is lit as usual; the light level then chooses how many layers of hatching it gets.
 // Lines live in world space on the surface's own plane, so they stay put as the camera moves.
 const ETCH_GLSL=`
-uniform float uSpace;
+uniform float uSpace,uStyle;uniform vec3 uMid;
+float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float lineAt(float c,float w){float fw=max(fwidth(c),1e-4);float g=abs(fract(c)-.5);return 1.-smoothstep(w*.5-fw*.8,w*.5+fw*.8,g);}
-float hatch(vec2 p,float ang,float w){if(w<=.002)return 0.;vec2 d=vec2(cos(ang),sin(ang));float c=dot(p,d)+sin(dot(p,vec2(-d.y,d.x))*1.7)*.012;
-  float wpp=max(fwidth(c),1e-6);float lv=log2(1./(uSpace*wpp));float l0=floor(lv),fr=lv-l0;
+float hatch(vec2 p,float ang,float w,float sp){if(w<=.002)return 0.;vec2 d=vec2(cos(ang),sin(ang));float c=dot(p,d)+sin(dot(p,vec2(-d.y,d.x))*1.7)*.012;
+  float wpp=max(fwidth(c),1e-6);float lv=log2(1./(sp*wpp));float l0=floor(lv),fr=lv-l0;
   return mix(lineAt(c*exp2(l0),w),lineAt(c*exp2(l0+1.),w),smoothstep(.15,.85,fr));}
-vec3 etch(vec3 base,vec3 inkc,float D,vec3 wp,vec3 n,float vd){
+// one surface, printed in the chosen style. D is how dark the light leaves it (0 lit, 1 black)
+vec3 shade(vec3 paper,vec3 inkc,vec3 mid,float D,vec3 wp,vec3 n,float vd){
   vec3 an=abs(n);vec2 p;float a0;
   if(an.y>an.x&&an.y>an.z){p=wp.xz;a0=.35;}else if(an.x>an.z){p=wp.zy;a0=1.15;}else{p=wp.xy;a0=-.55;}
-  D*=mix(1.,.6,smoothstep(20.,90.,vd));
-  float a1=hatch(p,a0,clamp(D*1.1,0.,.74));
-  float a2=hatch(p,a0+1.05,clamp((D-.5)*1.5,0.,.62));
-  float a3=hatch(p,a0-1.05,clamp((D-.8)*2.4,0.,.7));
-  return mix(base,inkc,max(a1,max(a2,a3)));}
+  float far=smoothstep(22.,90.,vd);
+  if(uStyle<.5){ // engraving: a solid tone underneath, fine hatching on top
+    vec3 fill=mix(paper,mix(paper,inkc,.58),smoothstep(.04,1.,D));
+    float Dh=D*mix(1.,.65,far);
+    float a=max(hatch(p,a0,clamp(Dh*.9,0.,.55),uSpace),max(hatch(p,a0+1.05,clamp((Dh-.45)*1.3,0.,.5),uSpace),hatch(p,a0-1.05,clamp((Dh-.75)*2.,0.,.55),uSpace)));
+    return mix(fill,inkc,a*.9);}
+  if(uStyle<1.5){ // woodcut: lit wood stays paper, shadow is solid black carved with white gouges
+    float sp=uSpace*1.6;
+    if(D>.52){float w=clamp((.98-D)*1.05,0.,.48);return mix(inkc,paper,hatch(p,a0+.5,w,sp));}
+    float w=clamp((D-.3)*2.,0.,.44);return mix(paper,inkc,hatch(p,a0,w,sp));}
+  if(uStyle<2.5){ // risograph: flat paper, blue halftone in the mid tones, deep ink in the shadows
+    vec2 q=mat2(.966,-.259,.259,.966)*gl_FragCoord.xy/(uSpace*1.15);vec2 f=fract(q)-.5;float r=sqrt(clamp((D-.16)*1.25,0.,1.))*.74;
+    float dt=1.-smoothstep(r-.07,r+.07,length(f));vec3 c=mix(paper,mid,dt);
+    vec2 q2=mat2(.707,-.707,.707,.707)*gl_FragCoord.xy/(uSpace*1.15);vec2 f2=fract(q2)-.5;float r2=sqrt(clamp((D-.62)*2.6,0.,1.))*.7;
+    return mix(c,inkc,1.-smoothstep(r2-.07,r2+.07,length(f2)));}
+  if(uStyle<3.5){ // ink and wash: soft washes in steps, bleeding at their edges
+    float nz=vn(p*.7)*.75+vn(p*2.6)*.25;float t=D+(nz-.5)*.08;
+    float s1=smoothstep(.22,.3,t),s2=smoothstep(.5,.58,t),s3=smoothstep(.8,.86,t);
+    vec3 c=mix(paper,mix(paper,mid,.32),s1);c=mix(c,mix(paper,mid,.62),s2);c=mix(c,inkc,s3*.82);
+    float gran=vn(gl_FragCoord.xy/2.2);return c*(1.-.03*gran*(s1+s2));}
+  // scratchboard: black board, light scratched out of it
+  float L=1.-D;
+  float a=max(hatch(p,a0,clamp(L*.85,0.,.62),uSpace),hatch(p,a0+1.05,clamp((L-.55)*1.6,0.,.55),uSpace));
+  return mix(paper,inkc,a);}
 `;
-const uPaper={value:PAPER},uInk={value:INK},uOr={value:ORANGE},uSpace={value:5};
+const uPaper={value:PAPER.clone()},uInk={value:INK.clone()},uOr={value:ORANGE.clone()},uSpace={value:5},uStyle={value:0},uMid={value:new THREE.Color('#2448FF')};
 function etchMat(o={}){
   const m=new THREE.MeshLambertMaterial({color:0xffffff,side:o.side||THREE.FrontSide});
-  m.userData.u={uTone:{value:o.tone??0},uSpot:{value:o.spot?1:0},uGlow:{value:o.glow?1:0}};
-  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,m.userData.u,{uPaper,uInk,uOr,uSpace});
+  m.userData.u={uTone:{value:o.tone??0},uSpot:{value:o.spot?1:0},uGlow:{value:o.glow?1:0},uFlat:{value:o.flat?1:0}};
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,m.userData.u,{uPaper,uInk,uOr,uSpace,uStyle,uMid});
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;varying float vVD;')
       .replace('#include <project_vertex>',`#include <project_vertex>
         vec4 wp4=vec4(transformed,1.);vec3 wn=objectNormal;
@@ -177,7 +212,7 @@ function etchMat(o={}){
           wp4=instanceMatrix*wp4;wn=mat3(instanceMatrix)*wn;
         #endif
         vWP=(modelMatrix*wp4).xyz;vWN=normalize(mat3(modelMatrix)*wn);vVD=-mvPosition.z;`);
-    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;varying float vVD;uniform float uTone,uSpot,uGlow;uniform vec3 uPaper,uInk,uOr;\n'+ETCH_GLSL)
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;varying float vVD;uniform float uTone,uSpot,uGlow,uFlat;uniform vec3 uPaper,uInk,uOr;\n'+ETCH_GLSL)
       .replace('#include <dithering_fragment>',`
         float L=dot(outgoingLight,vec3(.2126,.7152,.0722));float v=clamp(L/1.05,0.,1.);
         float glow=uGlow;
@@ -185,13 +220,19 @@ function etchMat(o={}){
           glow=max(glow,step(vColor.g,.5));v=clamp(L/max(.05,dot(vColor,vec3(.2126,.7152,.0722)))/1.05,0.,1.);
         #endif
         float D=pow(clamp(1.-v*(1.-uTone*.82),0.,1.),1.2);
-        vec3 base=mix(uPaper,uOr,uSpot);vec3 inkc=mix(uInk,vec3(.42,.07,.0),uSpot*.35);
-        vec3 c=etch(base,inkc,D,vWP,normalize(vWN),vVD);
+        vec3 c;
+        bool scratch=uStyle>3.5;
+        if(uFlat>.5){ // people are solid: ink, with a little light on their lit side
+          vec3 fc=mix(uInk,uPaper,uTone<.9?.38:0.);c=mix(fc,mix(fc,uPaper,.3),smoothstep(.72,1.,v));
+        }else if(uSpot>.5){
+          vec3 dk=mix(uOr,vec3(.25,.04,0.),.72);
+          c=scratch?shade(dk*.5,uOr,mix(uOr,dk,.5),D,vWP,normalize(vWN),vVD):shade(uOr,dk,mix(uOr,dk,.55),D*.85,vWP,normalize(vWN),vVD);
+        }else c=shade(uPaper,uInk,uMid,D,vWP,normalize(vWN),vVD);
         c=mix(c,mix(uOr,vec3(1.,.62,.42),.18),glow);
         gl_FragColor=vec4(c,1.);`);
   };
   m.customProgramCacheKey=()=>'etch';return m}
-const M={paper:etchMat({tone:0}),light:etchMat({tone:.18}),grey:etchMat({tone:.42}),dark:etchMat({tone:.7}),ink:etchMat({tone:.95}),or:etchMat({spot:1}),glow:etchMat({glow:1}),ground:etchMat({tone:.06})};
+const M={fig:etchMat({tone:.95,flat:1}),figD:etchMat({tone:.6,flat:1}),paper:etchMat({tone:0}),light:etchMat({tone:.18}),grey:etchMat({tone:.42}),dark:etchMat({tone:.7}),ink:etchMat({tone:.95}),or:etchMat({spot:1}),glow:etchMat({glow:1}),ground:etchMat({tone:.06})};
 M.inkM=M.ink;
 
 /* normals and depth, for the ink contour */
@@ -210,8 +251,8 @@ const RT=(o={})=>new THREE.WebGLRenderTarget(4,4,Object.assign({type:THREE.HalfF
 const rtCol=RT(),rtND=RT({minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter}),rtComp=RT({depthBuffer:false}),rtFrz=RT({depthBuffer:false});
 const fsCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1),fsScene=new THREE.Scene(),fsQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2));fsScene.add(fsQuad);
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const COMP=new THREE.ShaderMaterial({uniforms:{tCol:{value:null},tND:{value:null},uRes:{value:new THREE.Vector2(1,1)},uPx:{value:1},uTime:{value:0},uRects:{value:[new THREE.Vector4(0,0,1,1),new THREE.Vector4(),new THREE.Vector4()]},uN:{value:1},uSky:{value:.5},uSun:{value:new THREE.Vector3(-9,-9,0)},uPaper,uInk,uOr},vertexShader:VS,
-  fragmentShader:`varying vec2 vUv;uniform sampler2D tCol,tND;uniform vec2 uRes;uniform float uPx,uTime,uSky;uniform vec4 uRects[3];uniform int uN;uniform vec3 uSun,uPaper,uInk,uOr;
+const COMP=new THREE.ShaderMaterial({uniforms:{uStyle,uMid,tCol:{value:null},tND:{value:null},uRes:{value:new THREE.Vector2(1,1)},uPx:{value:1},uTime:{value:0},uRects:{value:[new THREE.Vector4(0,0,1,1),new THREE.Vector4(),new THREE.Vector4()]},uN:{value:1},uSky:{value:.5},uSun:{value:new THREE.Vector3(-9,-9,0)},uPaper,uInk,uOr},vertexShader:VS,
+  fragmentShader:`varying vec2 vUv;uniform sampler2D tCol,tND;uniform vec2 uRes;uniform float uPx,uTime,uSky,uStyle;uniform vec4 uRects[3];uniform int uN;uniform vec3 uSun,uPaper,uInk,uOr,uMid;
   float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
   bool inR(vec2 px,vec4 r,float e){vec2 a=r.xy*uRes-e,b=(r.xy+r.zw)*uRes+e;return px.x>=a.x&&px.y>=a.y&&px.x<=b.x&&px.y<=b.y;}
@@ -224,8 +265,12 @@ const COMP=new THREE.ShaderMaterial({uniforms:{tCol:{value:null},tND:{value:null
     vec4 nd=texture2D(tND,vUv);vec3 col=texture2D(tCol,vUv).rgb;
     if(nd.a>.997){ // the sky: engraved horizontal rules, darker toward the top, and the sun if this plate has one
       float y=px.y/uPx;float t=clamp((vUv.y-.35)/.65,0.,1.);float D=uSky*(.08+t*.75);
-      float c=y/4.2+sin(px.x/uPx*.012+y*.03)*.12;float fw=fwidth(c);float w=clamp(D,0.,.85);float g=abs(fract(c)-.5);
-      float a=1.-smoothstep(w*.5-fw,w*.5+fw,g);col=mix(uPaper,uInk,a*.9);
+      if(uStyle<.5||uStyle>3.5){float sc=uStyle>3.5?5.2:4.2;float Dd=uStyle>3.5?(1.-D)*.42:D;
+        float c=y/sc+sin(px.x/uPx*.012+y*.03)*.12;float fw=fwidth(c);float w=clamp(Dd,0.,.85);float g=abs(fract(c)-.5);
+        float a=1.-smoothstep(w*.5-fw,w*.5+fw,g);col=mix(uPaper,uInk,a*.9);}
+      else if(uStyle<1.5){float c=y/8.+sin(px.x/uPx*.008+y*.02)*.25;float fw=fwidth(c);float w=clamp(D*.9-.05,0.,.7);float g=abs(fract(c)-.5);col=mix(uPaper,uInk,1.-smoothstep(w*.5-fw,w*.5+fw,g));}
+      else if(uStyle<2.5){vec2 q=mat2(.966,-.259,.259,.966)*px/(uPx*5.8);vec2 f=fract(q)-.5;float r=sqrt(clamp((D-.12)*.8,0.,1.))*.7;col=mix(uPaper,uMid,1.-smoothstep(r-.07,r+.07,length(f)));}
+      else{float nz=vnoise(px/(uPx*90.))*.6+vnoise(px/(uPx*23.))*.4;col=mix(uPaper,mix(uPaper,uMid,.45),smoothstep(.15,.85,t+(nz-.5)*.5)*uSky);}
       if(uSun.z>0.){float r=length((px-uSun.xy*uRes)/uPx);float s=1.-smoothstep(uSun.z-1.,uSun.z+1.,r);col=mix(col,uOr,s);
         float ring=abs(fract(r/7.)-.5);col=mix(col,uPaper,(1.-s)*smoothstep(uSun.z*2.6,uSun.z,r)*(1.-smoothstep(.1,.22,ring))*.9);}
     }else{ // ink contours from jumps in normal and depth
@@ -319,7 +364,7 @@ const cyl=(g,rt,rb,h,x,y,z,mat=M.paper,s=18,r)=>mesh(g,CY(rt,rb,h,s),mat,x,y,z,r
 function ground(g,mat=M.ground){const m=new THREE.Mesh(new THREE.PlaneGeometry(260,260),mat);m.rotation.x=-Math.PI/2;m.receiveShadow=true;g.add(m);return m}
 function tube(g,pts,r,mat){const c=new THREE.CatmullRomCurve3(pts);const m=new THREE.Mesh(new THREE.TubeGeometry(c,16,r,5,false),mat);m.castShadow=true;g.add(m);return m}
 const FIGS=[];
-function fig(g,x,z,yaw,pose,o={}){const F=makeStick({mat:o.mat||M.ink,r:o.r||.045,pose});F.root.position.set(x,o.y||0,z);F.root.rotation.y=yaw;F.root.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});g.add(F.root);
+function fig(g,x,z,yaw,pose,o={}){const F=makeStick({mat:o.mat||M.fig,r:o.r||.045,pose});F.root.position.set(x,o.y||0,z);F.root.rotation.y=yaw;F.root.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true}});g.add(F.root);
   if(o.scarf){const s=new THREE.Group();s.position.set(0,.06,-.04);F.J.neck.add(s);for(let i=0;i<4;i++){const c=new THREE.Mesh(capG(.12,.034-i*.004),M.or);c.position.set(.02*i,-.05-i*.09,-.05-i*.035);c.rotation.set(-.55-i*.12,0,.15*i);c.castShadow=true;s.add(c)}}
   const o2={F,g};FIGS.push(o2);return F}
 const headOf=F=>{const v=V3();F.J.head.getWorldPosition(v);v.y+=.32;return v};
@@ -348,7 +393,7 @@ plate({id:'cover',n:'',k:'A walk through ten years of work',t:'Rajat',when:'2017
   build(g,o){ground(g);box(g,7,1.5,6,-3.2,0,2.2,M.grey);box(g,4.4,.8,3.6,-3.4,1.5,2.4,M.light);box(g,2.2,.5,2,-1.4,0,5.4,M.grey);
     o.hero=fig(g,-2.6,2.6,-2.2,null,{y:2.3,scarf:1});o.hero.lookX=-.18;
     // the hill and the tower
-    cyl(g,7,16,4.5,24,0,-44,M.light,28);for(let i=0;i<9;i++){const y=4.5+i*3.3;box(g,7.4,.32,7.4,24,y,-44,M.paper);for(const [a,b] of[[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4]])box(g,.38,3,.38,24+a,y+.32,-44+b,M.paper)}
+    cyl(g,7,16,4.5,24,0,-44,M.light,28);for(let i=0;i<9;i++){const y=4.5+i*3.3;box(g,7.4,.32,7.4,24,y,-44,M.paper);box(g,6.4,2.98,6.4,24,y+.32,-44,M.light);box(g,6.5,.7,6.5,24,y+1.4,-44,M.dark);for(const [a,b] of[[-3.4,-3.4],[3.4,-3.4],[-3.4,3.4],[3.4,3.4]])box(g,.38,3,.38,24+a,y+.32,-44+b,M.paper)}
     box(g,1.2,1,1.2,24,4.5+9*3.3+.32,-44,M.or);
     const r=seeded(5);for(let i=0;i<26;i++){const x=-40+r()*90,z=-20-r()*60,w=2+r()*5,h=1+r()*7;if(Math.abs(x-24)<10&&z<-30)continue;box(g,w,h,w*(.6+r()*.8),x,0,z,r()<.3?M.dark:M.light,[0,r()*3,0])}}
 });
@@ -452,7 +497,7 @@ plate({id:'free',n:'VII',k:'Plate VII · 2026 – now',t:'The Independent Quarte
     // the stage
     const Cg=new THREE.Group();Cg.position.set(30,0,0);g.add(Cg);box(Cg,7.4,.8,4,0,0,-1,M.light);o.screen=box(Cg,5.4,2.9,.22,0,1.3,-2.8,M.ink);for(const x of[-3.6,3.6])box(Cg,.25,5.2,.25,x,0,-2.6,M.paper);box(Cg,7.4,.3,.3,0,5.2,-2.6,M.paper);
     o.lamps=[];for(const x of[-2.2,2.2]){const L=new THREE.Group();L.position.set(x,5,-2.2);L.rotation.x=.75;Cg.add(L);cyl(L,.22,.32,.6,0,-.6,0,M.dark,14);o.lamps.push(box(L,.36,.05,.36,0,-.63,0,M.ink))}
-    o.caster=fig(Cg,.3,0,0,'talk',{y:.8});for(let i=0;i<9;i++)fig(Cg,-3.6+i*.9,3.2+(i%2)*.5,Math.PI,null,{mat:M.dark});
+    o.caster=fig(Cg,.3,0,0,'talk',{y:.8});for(let i=0;i<9;i++)fig(Cg,-3.6+i*.9,3.2+(i%2)*.5,Math.PI,null,{mat:M.figD});
     o.bubble={F:()=>headOf(o.caster),cam:2,lines:[['The caster',"A generic talent site doesn't sell a broadcaster."]],after:[['The caster','We are live. And I can change all of this myself.']]}},
   update(o,dt,t){const e=o.e;o.sign.material=e>.15?M.glow:M.ink;o.walls.forEach((w,i)=>w.position.y=lerp(-2.4,0,easeOut(clamp(e*2.2-i*.18,0,1))));o.key.rotation.y+=dt*.9;o.key.position.y=1.4+Math.sin(t*1.6)*.08;
     o.screen.material=e>.6?M.glow:M.ink;o.lamps.forEach(l=>l.material=e>.5?M.glow:M.ink)}
@@ -460,7 +505,7 @@ plate({id:'free',n:'VII',k:'Plate VII · 2026 – now',t:'The Independent Quarte
 /* PLATE VIII · the end: the tower, finished, at dawn */
 plate({id:'end',n:'VIII',k:'Plate VIII · now',t:'The Tower',when:'Architect & developer',sky:.72,sun:[.5,.36,30],wipe:2,sunDir:P(0,.35,-1),sunSize:40,story:STORY.end,
   cams:(asp)=>[{r:[0,0,1,1],pos:P(-27,7,52),look:asp>1?P(-17,15,-6):P(0,15,-6),fov:asp>1?40:52}],
-  build(g,o){ground(g);cyl(g,9,20,5,0,0,-6,M.light,32);for(let i=0;i<9;i++){const y=5+i*3.3;box(g,8,.34,8,0,y,-6,M.paper);for(const [a,b] of[[-3.7,-3.7],[3.7,-3.7],[-3.7,3.7],[3.7,3.7]])box(g,.4,3,.4,a,y+.34,-6+b,M.paper);for(const t of[-1.5,1.5]){box(g,.16,2.9,.16,t,y+.34,-2.3,M.light)}}
+  build(g,o){ground(g);cyl(g,9,20,5,0,0,-6,M.light,32);for(let i=0;i<9;i++){const y=5+i*3.3;box(g,8,.34,8,0,y,-6,M.paper);box(g,7,2.96,7,0,y+.34,-6,M.light);box(g,7.1,.75,7.1,0,y+1.4,-6,M.dark);for(const [a,b] of[[-3.7,-3.7],[3.7,-3.7],[-3.7,3.7],[3.7,3.7]])box(g,.4,3,.4,a,y+.34,-6+b,M.paper);for(const t of[-1.5,1.5]){box(g,.16,2.9,.16,t,y+.34,-2.3,M.light)}}
     box(g,1.3,1.1,1.3,0,5+9*3.3+.34,-6,M.or);o.hero=fig(g,1.6,-4.2,.7,null,{y:5+9*3.3+.34,scarf:1});
     const r=seeded(3);for(let i=0;i<30;i++){const a=r()*Math.PI*2,d=24+r()*60;box(g,2+r()*4,1+r()*6,2+r()*4,Math.cos(a)*d,0,-6+Math.sin(a)*d-20,r()<.25?M.dark:M.light)}}
 });
@@ -480,6 +525,19 @@ const SND={turn(){if(!AU.c)return;const t=now();nz(t,.5,.1,'bandpass',2600,.6);n
   ring(){if(!AU.c)return;const t=now();for(let i=0;i<8;i++){osc('sine',440,t+i*.05,.045,.025);osc('sine',480,t+i*.05,.045,.025)}}};
 function setSound(on){AU.on=on;$('bSnd').setAttribute('aria-pressed',on);if(on)auInit();if(AU.m)AU.m.gain.setTargetAtTime(on?.7:0,AU.c.currentTime,.05)}
 $('bSnd').addEventListener('click',()=>setSound(!AU.on));
+
+/* ======================= five ways to print the same plates ======================= */
+const STYLES=[{k:'engraving',n:'Engraving',paper:'#F2F0EA',ink:'#15161A',or:'#FF4D12',mid:'#2448FF'},{k:'woodcut',n:'Woodcut',paper:'#EFEAE0',ink:'#0D0F12',or:'#FF4D12',mid:'#2448FF'},
+  {k:'riso',n:'Risograph',paper:'#F3EFE6',ink:'#1B2A80',or:'#FF5A1F',mid:'#4D78FF'},{k:'wash',n:'Ink wash',paper:'#F4F2ED',ink:'#15171C',or:'#E8501C',mid:'#556178'},{k:'scratch',n:'Scratchboard',paper:'#0D0E11',ink:'#EDE9E0',or:'#FF5A1F',mid:'#2448FF'}];
+let styleI=0;
+$('styles').innerHTML=STYLES.map((s,i)=>`<button role="radio" data-i="${i}" aria-checked="false"><kbd>${i+1}</kbd>${s.n}</button>`).join('');
+function setStyle(i){styleI=(i+STYLES.length)%STYLES.length;const s=STYLES[styleI];uStyle.value=styleI;uPaper.value.set(s.paper);uInk.value.set(s.ink);uOr.value.set(s.or);uMid.value.set(s.mid);
+  document.documentElement.dataset.style=s.k;[...$('styles').children].forEach((b,k)=>b.setAttribute('aria-checked',k===styleI));$('bStyle').textContent='Style: '+s.n;frozenFor=-1;
+  try{localStorage.setItem('etched.style',s.k)}catch(e){}try{history.replaceState(null,'','#'+s.k)}catch(e){}}
+$('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setStyle(+b.dataset.i)});
+$('bStyle').addEventListener('click',()=>setStyle(styleI+1));
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(/^[1-5]$/.test(e.key))setStyle(+e.key-1)});
+{let k=location.hash.slice(1);if(!STYLES.some(s=>s.k===k)){try{k=localStorage.getItem('etched.style')||''}catch(e){k=''}}const i=STYLES.findIndex(s=>s.k===k);setStyle(i<0?0:i)}
 
 /* ======================= read aloud, in a Claude voice, when the viewer asks ======================= */
 let TTS=null,readOn=false;
@@ -576,6 +634,6 @@ async function boot(){
   await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
   resize();for(const p of PL)PL.forEach(q=>q.g.visible=true);try{if(renderer.compileAsync)await Promise.race([renderer.compileAsync(scene,camPool[0]),new Promise(r=>setTimeout(r,3500))])}catch(e){}
   setUI(0);requestAnimationFrame(t=>{last=t;frame(t)});setTimeout(()=>$('boot').classList.add('out'),300);
-  const h=location.hash.match(/^#plate-(\d)$/);if(h)setTimeout(()=>scrollTo({top:plateTop(+h[1])}),50)}
+  }
 boot();
 </script>
