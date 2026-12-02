@@ -140,3 +140,31 @@ The captions are first person, about what each stretch taught. The people in the
 ("Something this big can't break, can it?"), not the job. The end page lists the lessons the reader earned and
 invites the brief. The work itself stays one click away ("The portfolio").
 
+## Exactly a comic book, and pictures that match the journey (2026-12-02)
+
+Rajat: "Why does it look pixelated? Remove any and all styles. Make it look exactly like comic book."
+- One look only. The style switch, the noir colouring and their keys are gone.
+- Why it looked pixelated: the ink outlines had no smoothing, and the page dropped its own resolution when the frame
+  rate dipped. Now it always renders at full sharpness. The outlines are found from depth and surface angle and then
+  smoothed (FXAA). Shadows no longer speckle the edges.
+
+Rajat: "You have used a story, but why are the visuals the same as before? They do not make sense." The pages still
+showed desks, server racks, security gates and warehouses. Every page is now a place on one road, drawn as a
+picture of its lesson:
+
+| Page | Chapter | The picture | What holding does |
+|---|---|---|---|
+| | Cover | A hilltop at dawn, a signpost, the road winding past the places to come | |
+| I | The Call | Dusk; a stranger sits by a cart with a wheel off, under a street lamp | You listen; the wheel goes back on (CLUNK!); the stranger stands and lights a lantern |
+| II | The Hum | A clockwork wall so big its top is out of frame; one tiny gear lies on the floor | The tiny gear goes on its pin (KA-CHUNK!), and the giant gears start to turn |
+| III | The Gate | A plank bridge over a deep gorge, one plank loose, a gate on the far side | A test runs plank by plank (TAP! TAP! TAP!), the loose one is fixed, the gate opens, travellers cross |
+| IV | The Crew | A campfire, six people on logs, tents, a map on an easel | The route draws itself on the map (SCRITCH!), lanterns wake along the trail, the crew walks off without you |
+| V | The Clock | A platform of people waiting under a station clock | You pull the lever, the signal rises, a steam train comes in early (TOOT TOOT!) |
+| VI | The Flood | A valley of streams and farms, too many to watch | Watchtowers rise by every stream; one rings when its stream swells (DING! DING!) |
+| VII | The Workshop | A boat's bare ribs on a slipway by the sea | Planks go on, the mast rises, the orange sail unfurls, the boat launches (SPLASH!) and its owner takes it |
+| VIII | The Next Page | The inked world ends in a torn edge; beyond, a pencil and a town still in pencil | (the lessons and the brief) |
+
+Each page has its own sky (dawn, dusk, storm, paper). The captions were adjusted to match the pictures (a stranger at
+the side of the road, a loose plank, a platform). Speech after a moment now waits until it has happened.
+Checked in headless Chromium at 1280 × 800 (1× and 2×) and on a 390 × 844 phone: every page, every hold, no errors.
+

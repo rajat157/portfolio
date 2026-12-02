@@ -44,7 +44,14 @@
     racking, crates, bell, shop, buildings with windows, trees). Then "you used my exact resume; take them on my
     journey without once referring to my work experience" → story rewritten as chapters (The Call, The Hum, The
     Gate, The Crew, The Clock, The Flood, The Workshop, The Next Page), each earning a lesson; no companies, titles,
-    years or numbers in any visible text (checked by collecting all on-screen text). NEXT: his review.
+    years or numbers in any visible text (checked by collecting all on-screen text).
+    Then "why pixelated? remove all styles, exactly comic book" → one look only (style switch and noir gone),
+    full-resolution rendering, FXAA, smooth outlines, no shadow speckle. Then "the story changed but the visuals
+    are the same" → every page redrawn as a place on a journey, no workplaces: the road (cover), a stranger's broken
+    cart at dusk (I), a giant clockwork turned by one tiny gear (II), a plank bridge over a gorge (III), a campfire and
+    a map the crew follows without you (IV), a platform waiting for a train (V), a valley of streams and watchtowers
+    (VI), a boat built plank by plank and handed over (VII), the inked world ending at blank paper (VIII).
+    Source parts were in the session scratchpad; edit `comic.html` directly from now on. NEXT: his review.
 - (Older; #11 has since merged into master.) NEXT: finish DRAFT PR #11 (smooth scroll + section paging) and merge it once Rajat gives an explicit OK. On the
   preview he said "This looks good" (2026-10-15); earlier he said he'd review before approving, so confirm the OK.
   - Branch `proto/smooth-snap` @ a6a25ed (master @ 6f74db8 merged in). Preview, Vercel login:
