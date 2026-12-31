@@ -856,3 +856,31 @@ a.chap-next:hover { color: var(--blue); }
   .progress { display: block; position: fixed; top: var(--top-h); left: 0; width: 100%; height: 2px; background: var(--blue); transform-origin: 0 50%; z-index: 3; animation: grow linear both; animation-timeline: scroll(root); }
 }
 @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ======================= The dark home (components/home/abyss) =======================
+   "/" alone is dark: while .abyss is on the page the tokens flip, and the shared header and footer float over the
+   scene and fade out when nobody moves (data-quiet). The other pages stay light. */
+html:has(.abyss) {
+  color-scheme: dark;
+  --lab: #040405; --ink: #ECE8E1; --graphite: #A9A49C; --hairline: rgba(236, 232, 225, .22); --blue: #FF8A4C;
+  overscroll-behavior: none;
+}
+.abyss canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* the words: read out always, shown only where there is no scene (no JS, no WebGL 2) */
+.abyss-say { position: fixed; inset: 0; display: grid; place-content: center; gap: 16px; padding: 0 24px; text-align: center; pointer-events: none; }
+.abyss-say .lead { color: var(--sub-c); }
+.js .abyss:not([data-state="off"]) .abyss-say { opacity: 0; }
+.abyss-hint { position: fixed; left: 24px; right: 24px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); text-align: center; text-wrap: balance; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity 1.6s; }
+.abyss[data-state="on"] .abyss-hint { opacity: .8; transition-delay: 1.4s; }
+.abyss[data-state="on"][data-tried] .abyss-hint { opacity: 0; transition-delay: 0s; }
+html:has(.abyss) :is(.top, .foot) { position: fixed; left: 0; right: 0; border: 0; pointer-events: none; transition: opacity .9s; }
+html:has(.abyss) :is(.top, .foot) :is(a, button) { pointer-events: auto; }
+html:has(.abyss) .top { background: linear-gradient(rgba(4, 4, 5, .7), transparent); }
+html:has(.abyss) .nav { border-color: transparent; }
+html:has(.abyss) .foot { bottom: env(safe-area-inset-bottom, 0px); background: linear-gradient(transparent, rgba(4, 4, 5, .7)); }
+html:has(.abyss) .foot-in { padding-block: 8px; }
+@media (max-width: 719px) { html:has(.abyss) .foot .place { display: none; } }
+html:has(.abyss) .foot a { color: var(--sub-c); text-decoration: none; }
+html:has(.abyss) .foot a:hover { color: var(--blue); }
+html:has(.abyss) :is(#consBtn, .kit-grain, #guides, .ro) { display: none; }
+html:has(.abyss[data-quiet]) :is(.top, .foot):not(:focus-within) { opacity: 0; }

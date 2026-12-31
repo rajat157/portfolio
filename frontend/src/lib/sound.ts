@@ -5,6 +5,16 @@
 // the first enable, inside the user gesture that enables sound.
 let ac: AudioContext | null = null;
 let enabled = false;
+// the dark home's drone (components/home/abyss/drone.ts) follows the same switch and shares the AudioContext
+type Listener = (on: boolean, ac: AudioContext | null) => void;
+const listeners = new Set<Listener>();
+
+/** Calls back with the current state now and on every change; returns its unsubscribe. */
+export function onSound(fn: Listener): () => void {
+  listeners.add(fn);
+  fn(enabled, ac);
+  return () => void listeners.delete(fn);
+}
 
 function env(g: GainNode, t: number, peak: number, dur: number) {
   g.gain.setValueAtTime(0.0001, t);
@@ -62,5 +72,6 @@ export function setSoundOn(on: boolean): boolean {
   }
   if (ac && ac.state === "suspended") ac.resume();
   if (enabled) click(0.12);
+  listeners.forEach((fn) => fn(enabled, ac));
   return enabled;
 }
