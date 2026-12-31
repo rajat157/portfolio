@@ -125,7 +125,7 @@ Dev uses drizzle push (automatic). Production uses committed migrations in `fron
 ## Pages
 | Route | Description |
 |-------|-------------|
-| `/` | Home - the three.js shard stage (name-only splash on first load), scroll story, "how I work", the "What's slowing you down?" picker (pins and steps with the scroll), site map, routed contact brief |
+| `/` | Home - one dark full-window WebGL 2 scene (`components/home/abyss`, no three.js; `SCENE` in `page.tsx` picks `watcher` or `descent`), header and footer floating over it. The earlier "Drafted" home's components are still in `components/home/`, unused |
 | `/about` | Bio, experience timeline, skills grid |
 | `/projects` + `/projects/[slug]` | Index of works (architecture drawn per sheet) + earlier works table + case-study sheets |
 | `/blog` + `/blog/[slug]` | Listing + article with reading progress |

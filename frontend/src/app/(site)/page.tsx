@@ -1,235 +1,24 @@
-// The home experience (BUILD-PLAN.md §0, "P3b — Home experience"): the
-// shard-cut name stage, the scroll story, "Who I am" / "What I build" (Chapters),
-// "Where to next" and the close contact brief. Server-rendered
-// (this file) plus client islands: Stage and SheetMap (three.js, lazy), Steps
-// and ContactForm (progressive enhancement; posts natively without JS).
-// Everything here is readable with no JS, no WebGL and reduced motion.
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ContactForm } from "@/components/contact-form";
-import { Chapters } from "@/components/home/chapters";
-import { NameMark } from "@/components/home/name-mark";
-import { SheetMap } from "@/components/home/sheet-map";
-import { SmoothScroll } from "@/components/home/smooth-scroll";
-import { Splash } from "@/components/home/splash";
-import { Stage } from "@/components/home/stage";
-import { HOME, mapProjectsDesc } from "@/content/home";
-import { cmsProjects } from "@/lib/cms";
-import { FALLBACK_EARLIER, FALLBACK_SHEETS } from "@/lib/cms/fallback";
-import type { Project } from "@/lib/cms/types";
+// The home is an experience, not a page to read: one dark WebGL scene (components/home/abyss). The words below are
+// for screen readers, search, and browsers where the scene can't run; the header still leads to everything else.
+import type { Metadata, Viewport } from "next";
+import { Abyss, type SceneName } from "@/components/home/abyss/abyss";
+import { HOME } from "@/content/home";
 
-export const revalidate = 3600;
+// "watcher" or "descent"
+const SCENE: SceneName = "watcher";
 
 export const metadata: Metadata = {
   title: "Rajat",
   description: HOME.lead,
 };
 
-async function getCounts(): Promise<{ featured: number; earlier: number }> {
-  let projects: Project[] = [];
-  try {
-    projects = await cmsProjects();
-  } catch (error) {
-    console.error("Failed to fetch projects:", error);
-  }
-  if (projects.length === 0) {
-    return { featured: FALLBACK_SHEETS.length, earlier: FALLBACK_EARLIER.length };
-  }
-  // /projects' rule, so the counts match what it shows as sheets and earlier works
-  const featured = projects.filter((p) => p.featured && p.sheet && p.drawing).length;
-  return { featured, earlier: projects.length - featured };
-}
+export const viewport: Viewport = { themeColor: "#040405" };
 
-// The Icons board's "Nav" drawings, one per "Where to next" node, redrawn as you point at it.
-const NAV_ICONS: Record<string, string[]> = {
-  Projects: ["M6 3h9l4 4v14H6z", "M15 3v4h4", "M9 12h7M9 16h5"],
-  Blog: ["M4 20h6", "M14 4l6 6-9 9H5v-6z"],
-  About: ["M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8", "M5 20c1-4 4-6 7-6s6 2 7 6"],
-  Contact: ["M4 5h5v5H4z", "M15 14h5v5h-5z", "M9 7.5h4v9h2"],
-};
-
-// The lines the hero callout cycles through in its breathers (real copy from HOME), and each step caption's key phrase.
-const LEADS = [HOME.lead, HOME.who.ways[0].body, HOME.who.ways[1].body];
-const KEYS = ["don’t talk", "understand them", "feel right"];
-
-// A step caption as words, so it can arrive word by word, with its key phrase marked to be underlined.
-function CapTitle({ text, mark }: { text: string; mark: string }) {
-  const from = text.indexOf(mark);
-  const to = from + mark.length;
-  const words = text.split(" ");
-  const starts = words.map((_, i) => (i ? words.slice(0, i).join(" ").length + 1 : 0));
+export default function HomePage() {
   return (
-    <span className="cap-t">
-      {words.map((w, i) => {
-        const key = from >= 0 && starts[i] >= from && starts[i] < to;
-        return (
-          <span key={i}>
-            <span className={key ? "cw cw-key" : "cw"} style={{ "--i": i } as React.CSSProperties}>
-              {w}
-            </span>{" "}
-          </span>
-        );
-      })}
-    </span>
-  );
-}
-
-export default async function HomePage() {
-  const counts = await getCounts();
-  const whoCounts = HOME.who.counts.map((c) => (c.value === null ? { ...c, value: String(counts.featured) } : c));
-
-  return (
-    <>
-      <SmoothScroll />
-      <div className="exp" id="exp" data-step="0">
-        <Splash />
-        <div className="exp-pin kit-registration">
-          {/* Stage (client) creates the <canvas> itself, only once WebGL is
-              confirmed available -- so no-JS, reduced-motion and no-WebGL
-              contexts never have one in the DOM at all. It also makes this
-              box a keyboard stop only then: still, there is nothing to turn. */}
-          <div className="fallback-name" aria-hidden="true">
-            <NameMark />
-          </div>
-          <div className="lockx" aria-hidden="true" />
-          <div className="exp-ui">
-            <div className="container">
-              <div className="meta">
-                <p className="lab">Software architect &amp; developer</p>
-                <p className="lab">Bangalore, India · 10+ years</p>
-              </div>
-              <div className="mid" aria-hidden="true" />
-              <div className="exp-foot">
-                <div className="stack">
-                  <div className="hook-copy">
-                    <h1 className="sr-only">Rajat, software architect and developer</h1>
-                    <p className="hand hook-note" aria-hidden="true">
-                      {HOME.hookNote}
-                    </p>
-                    <p className="lead">{HOME.lead}</p>
-                    <div className="proc-static">
-                      <p className="process">{HOME.processStatic}</p>
-                    </div>
-                    <p className="hint lab" hidden>
-                      <span className="fine">{HOME.hint.fine}</span>
-                      <span className="coarse">{HOME.hint.coarse}</span>
-                    </p>
-                    <button className="btn" id="alignBtn" type="button" hidden>
-                      {HOME.alignLabel}
-                    </button>
-                    <p className="cue lab">{HOME.cue}</p>
-                  </div>
-                  <ol className="caps stack" aria-label="How I help">
-                    <li className="cap" data-step="1">
-                      <span className="lab">
-                        <span className="num">{HOME.steps[0].num}</span> · {HOME.steps[0].lab}
-                      </span>
-                      <CapTitle text={HOME.steps[0].title} mark={KEYS[0]} />
-                      <span className="sr-only">{HOME.problems.map((p) => p.problem).join(". ")}.</span>
-                    </li>
-                    <li className="cap" data-step="2">
-                      <span className="lab">
-                        <span className="num">{HOME.steps[1].num}</span> · {HOME.steps[1].lab}
-                      </span>
-                      <CapTitle text={HOME.steps[1].title} mark={KEYS[1]} />
-                      <span className="hand cap-note">{HOME.stepNote}</span>
-                    </li>
-                    <li className="cap" data-step="3">
-                      <span className="lab">
-                        <span className="num">{HOME.steps[2].num}</span> · {HOME.steps[2].lab}
-                      </span>
-                      <CapTitle text={HOME.steps[2].title} mark={KEYS[2]} />
-                      <span className="cap-s">{HOME.subLine}</span>
-                      <span className="sr-only">{HOME.problems.map((p) => p.fix).join(". ")}.</span>
-                    </li>
-                  </ol>
-                </div>
-                <div className="hud" aria-hidden="true" hidden>
-                  <p className="lab" id="hudRow1">
-                    Turn +00.0° · Tilt +00.0°
-                  </p>
-                  <p className="lab" id="hudRow2">
-                    Off 00.0°
-                  </p>
-                  <div className="meter">
-                    <i id="hudBar" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p className="sr-only" id="hookLive" aria-live="polite" />
-        </div>
-      </div>
-      <Stage problems={HOME.problems.map(({ problem, fix }) => ({ problem, fix }))} leads={LEADS} />
-
-      <Chapters counts={whoCounts} />
-
-      <section className="sect" id="map" aria-labelledby="map-h">
-        <div className="container gv">
-          <div className="sec-head">
-            <h2 id="map-h" className="t-h2" data-cons="text">
-              Where to next
-            </h2>
-            <p className="lab">{HOME.map.sub}</p>
-          </div>
-          <div className="map-root">
-            <span className="here" aria-hidden="true" />
-            <span className="lab">You are here · Home</span>
-            <span className="hand">{HOME.map.rootNote}</span>
-          </div>
-          <ul className="map-nodes">
-            {HOME.map.nodes.map((node) => {
-              const desc = node.desc ?? mapProjectsDesc(counts.featured, counts.earlier);
-              return (
-                <li key={node.heading}>
-                  <Link className="node" href={node.href} data-cons="box">
-                    <span className="node-top">
-                      <span className="lab">
-                        <span className="num">{node.num}</span> · {node.heading}
-                      </span>
-                      <svg className="node-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" aria-hidden="true">
-                        {NAV_ICONS[node.heading].map((d) => (
-                          <path key={d} pathLength={1} d={d} />
-                        ))}
-                      </svg>
-                    </span>
-                    <span className="node-t">{node.title}</span>
-                    {/* the sheet map (SheetMap) folds these away until its sheet is marked out */}
-                    <span className="node-more">
-                      <span>
-                        <span className="node-d">{desc}</span>
-                        <span className="node-go lab">
-                          {node.cta}
-                          <span aria-hidden="true">{node.cta === "Write" ? " ↓" : " →"}</span>
-                        </span>
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        <SheetMap />
-      </section>
-
-      <section className="foot end" id="contact">
-        <div className="container">
-          <div className="end-grid">
-            <div className="end-copy">
-              <p className="end-t" data-cons="text">
-                {HOME.close.title}
-              </p>
-              <p className="hand end-note">{HOME.close.note}</p>
-              <p className="lab end-reply">
-                I usually reply within <span className="num">{HOME.close.replyHours}</span> hours
-              </p>
-            </div>
-            <ContactForm subjects={HOME.subjects} replyHours={HOME.close.replyHours} />
-          </div>
-        </div>
-      </section>
-    </>
+    <Abyss scene={SCENE}>
+      <h1 className="t-display">Rajat</h1>
+      <p className="lead">{HOME.lead}</p>
+    </Abyss>
   );
 }
